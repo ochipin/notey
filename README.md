@@ -322,6 +322,10 @@ Hugo の `transform.ToMath` で HTML と MathML を生成するため、閲覧�
 | `params.og.font` | `fonts/og.ttf` | OG 自動生成に使う TTF（assets 配下） |
 | `params.fonts.google` | `true` | Google Fonts（Murecho / Source Code Pro）の読み込み |
 | `params.mermaid.url` | 同梱の Mermaid 12.0.0 | 別の Mermaid ESM URL を使う場合に指定 |
+| `params.storage.prefix` | `/storage` | サイトの外に置いた大きなファイルへのパスの頭。本文には `[data.bin](/storage/public/data.bin)` のように、ホスト名なしで書く |
+| `params.storage.base` | – | そのファイルを配る場所の頭（例 `https://files.example.com`）。空ならサイトと同じホスト。環境ごとに `HUGO_PARAMS_STORAGE_BASE` で渡せる |
+
+`params.storage` は、大きなファイル（Git に入れられないもの）をサイトの外に置くときに使います。本文のリンク・画像・`video` などのパスが `params.storage.prefix` で始まるとき、`params.storage.base` があればその前に付けます（`/storage/a.bin` → `https://files.example.com/storage/a.bin`）。`base` が空なら、ほかのサイト内パスと同じく `baseURL` の配下に解決するので、ファイルをサイトと同じ場所に置いて配れます。テスト環境と本番で置き場が違うときは、本文を変えずに、ビルドのときの環境変数 `HUGO_PARAMS_STORAGE_BASE` だけを変えます。
 
 OG 画像は、ページの `params.image`、ページバンドル内の `cover`・`og`・`thumbnail` 画像、自動生成画像、`params.og.default` の順に選びます。自動生成には `assets/og/base.png` と `assets/fonts/og.ttf`（または `params.og.font` の指定先）の両方が必要です。サンプルの既定画像は同梱の `/favicon.png` を使っています。`/images/share.png` のようなサイト内パスは `baseURL` の配下に解決されます。
 

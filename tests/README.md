@@ -37,6 +37,12 @@ from the middle of a word, and heading navigation into tabs and collapsed
 details. The index download is also replaced with a generated index, delayed
 or failed, to check retries, stale queries and empty results predictably.
 
+The storage link check (`python3 scripts/check-storage-links.py`) needs only
+Hugo and Python. It builds small sites and checks that paths starting with
+`params.storage.prefix` get `params.storage.base` in front (from the site
+configuration or from `HUGO_PARAMS_STORAGE_BASE`), that other paths are left
+alone, and that an empty base keeps the files under the site's `baseURL`.
+
 The navigation check builds a multilingual site with many categories and a long
 site title. It checks header overflow, mouse-wheel and keyboard navigation,
 localized links, and the mobile drawer on home, article, taxonomy, and 404 pages.

@@ -3,6 +3,19 @@
 {{- if or (strings.HasPrefix $dest "#") (strings.HasPrefix $dest "?") (strings.HasPrefix $dest "//") -}}
   {{- return $dest -}}
 {{- end -}}
+{{- /*
+  Large files kept outside the site (params.storage): authored paths start with
+  params.storage.prefix (default /storage) and carry no host name. When the files
+  are served from another origin, params.storage.base (usually set per environment
+  with HUGO_PARAMS_STORAGE_BASE) is put in front. With an empty base the path is
+  resolved like any other site path, so the files can live next to the site.
+*/ -}}
+{{- $storage := site.Params.storage | default dict -}}
+{{- $storagePrefix := strings.TrimSuffix "/" (printf "%s" (index $storage "prefix" | default "/storage")) -}}
+{{- $storageBase := strings.TrimSuffix "/" (printf "%s" (index $storage "base" | default "")) -}}
+{{- if and $storageBase $storagePrefix (strings.HasPrefix $dest (printf "%s/" $storagePrefix)) -}}
+  {{- return (printf "%s%s" $storageBase $dest) -}}
+{{- end -}}
 {{- if strings.HasPrefix $dest "/" -}}
   {{- $base := (urls.Parse site.BaseURL).Path | default "/" -}}
   {{- if and (ne $base "/") (or (strings.HasPrefix $dest $base) (eq $dest (strings.TrimSuffix "/" $base))) -}}
