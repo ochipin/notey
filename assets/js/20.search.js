@@ -23,6 +23,7 @@
     countOne: "{{ i18n "ui.search_count" (dict "Count" 1) }}"
   };
   var INDEX = dlg.getAttribute("data-search-index");
+  var LOGIN = dlg.getAttribute("data-search-login");
   var LIB = dlg.getAttribute("data-search-lib");
   var LANG = doc.documentElement.lang || "";
 
@@ -54,15 +55,35 @@
   }
   function same(t) { return t; }
 
+  function fetchJSON(url, opts) {
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) throw new Error("index " + r.status);
+      return r.json();
+    });
+  }
+  // Sites with a login-only edition (Hugo roles): this page belongs to the
+  // public edition, whose index leaves out the login-only pages. LOGIN points
+  // to the full edition's index, which the web server only serves to visitors
+  // who are logged in. Use it when it can be fetched (it replaces this
+  // edition's index, so results are not listed twice); otherwise fall back.
+  // redirect: "manual" keeps a redirect to the login page from being followed.
+  function fetchIndex() {
+    var own = function () { return fetchJSON(INDEX, { credentials: "same-origin" }); };
+    if (!LOGIN) return own();
+    return fetchJSON(LOGIN, { credentials: "same-origin", cache: "no-cache", redirect: "manual" })
+      .then(function (p) {
+        if (!p || typeof p.index !== "string") throw new Error("pointer");
+        return fetchJSON(p.index, { credentials: "same-origin", redirect: "manual" });
+      })
+      .catch(own);
+  }
+
   function load() {
     if (engine) return Promise.resolve(engine);
     if (loading) return loading;
     loading = Promise.all([
       import(LIB),
-      fetch(INDEX, { credentials: "same-origin" }).then(function (r) {
-        if (!r.ok) throw new Error("index " + r.status);
-        return r.json();
-      })
+      fetchIndex()
     ]).then(function (v) {
       var MiniSearch = v[0].default, data = v[1];
       data.docs.forEach(function (d, i) { d.i = i; });

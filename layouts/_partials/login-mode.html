@@ -1,0 +1,27 @@
+{{- /*
+Returns how this page takes part in the login-only edition:
+
+  ""       the site does not use it (the default)
+  "guest"  this page belongs to an edition that leaves out login-only pages
+  "full"   this page belongs to the full edition (every page; needs a login)
+
+Notey is a theme for sites without a login, so nothing here is on unless the
+site asks for it with params.showLogin: true. It also needs Hugo roles (roles
++ sites.matrix, Hugo 0.153+) with more than one role: the role listed first
+holds every page (for example /member/…), and the web server asks for a login
+there. Sites that use roles for something else leave showLogin off.
+
+Call with partialCached and the language and role as the variant.
+*/ -}}
+{{- $mode := "" -}}
+{{- if site.Params.showLogin -}}
+  {{- $roles := slice -}}
+  {{- range hugo.Sites -}}
+    {{- if eq .Language.Lang site.Language.Lang -}}{{- $roles = $roles | append .Role.Name -}}{{- end -}}
+  {{- end -}}
+  {{- $roles = $roles | uniq -}}
+  {{- if gt (len $roles) 1 -}}
+    {{- $mode = cond (eq (index $roles 0) site.Role.Name) "full" "guest" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $mode -}}

@@ -1,0 +1,29 @@
+{{- /*
+Login-only edition (params.showLogin; see login-mode.html). Runs before the
+page is painted, like theme-init.html. Prints nothing on other sites.
+
+A page of the full edition is only served to visitors who are logged in, so
+opening one is remembered in this browser ("notey-login"). On a page of the
+public edition that note means "probably logged in": the header's "Log in" is
+kept hidden until 10.ui.js has asked the web server, so someone who is logged
+in never sees "Log in". Browsers without the note make no extra request.
+
+The note is only a hint for what to show. What a visitor can read is decided
+by the web server.
+*/ -}}
+{{- $mode := partialCached "login-mode.html" . site.Language.Lang site.Role.Name -}}
+{{- if eq $mode "full" }}
+<script>
+(function () {
+  try { localStorage.setItem("notey-login", "1"); } catch (e) {}
+})();
+</script>
+{{- else if eq $mode "guest" }}
+<script>
+(function () {
+  try {
+    if (localStorage.getItem("notey-login") === "1") document.documentElement.dataset.login = "check";
+  } catch (e) {}
+})();
+</script>
+{{- end }}

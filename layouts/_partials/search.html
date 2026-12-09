@@ -1,4 +1,4 @@
-<dialog id="search-dialog" class="sdlg" aria-label="{{ i18n "ui.search" }}" data-search-index="{{ partialCached "search-index.html" . site.Language.Lang }}" data-search-lib="{{ partial "site-url.html" "/vendor/minisearch/7.2.0/minisearch.js" }}">
+<dialog id="search-dialog" class="sdlg" aria-label="{{ i18n "ui.search" }}" data-search-index="{{ partialCached "search-index.html" . site.Language.Lang }}"{{ with partialCached "search-login.html" . site.Language.Lang site.Role.Name }} data-search-login="{{ . }}"{{ end }} data-search-lib="{{ partial "site-url.html" "/vendor/minisearch/7.2.0/minisearch.js" }}">
   <div class="sdlg-box">
     <div class="sdlg-head">
       <span class="icon icon-search" aria-hidden="true"></span>

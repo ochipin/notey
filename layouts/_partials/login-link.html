@@ -1,0 +1,33 @@
+{{- /*
+"Log in" / "Log out" link of the header. Prints nothing unless the site turns
+the login-only edition on (params.showLogin; see login-mode.html).
+
+Which one is printed is decided when the site is built, not in the browser:
+
+  - a page of an edition that leaves out login-only pages gets "Log in", a
+    link to the same page in the full edition (for example /member/…). The web
+    server asks for a login there, so the theme needs no login URL.
+  - a page of the full edition gets "Log out", a link to params.logoutURL
+    (for example /oauth2/sign_out). Only the web server knows that URL; when
+    it is empty, nothing is printed.
+
+A visitor who is logged in can still open a page of the public edition (from a
+bookmark or a search engine). data-login-check lets 10.ui.js notice that and
+move to the same page in the full edition, so "Log in" is never shown to
+someone who is logged in. The 404 page has no counterpart to move to
+(data-login-stay): there the link just stays hidden for them.
+*/ -}}
+{{- $mode := partialCached "login-mode.html" . site.Language.Lang site.Role.Name -}}
+{{- if eq $mode "guest" -}}
+  {{- $check := partialCached "search-login.html" . site.Language.Lang site.Role.Name -}}
+  {{- $stay := eq .Kind "404" -}}
+  {{- range first 1 (.Rotate "role") -}}
+    {{- if ne .Site.Role.Name site.Role.Name -}}
+<a class="hdr-login" href="{{ .RelPermalink }}" data-login{{ with $check }} data-login-check="{{ . }}"{{ end }}{{ if $stay }} data-login-stay{{ end }}>{{ i18n "ui.login" }}</a>
+    {{- end -}}
+  {{- end -}}
+{{- else if eq $mode "full" -}}
+  {{- with site.Params.logoutURL -}}
+<a class="hdr-login" href="{{ . }}" data-logout>{{ i18n "ui.logout" }}</a>
+  {{- end -}}
+{{- end -}}

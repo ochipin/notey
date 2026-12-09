@@ -3,6 +3,8 @@ ui:
   diagram_load_error: "Could not load the files needed to display diagrams."
   math_error: "Unable to render formula"
   search: "Search"
+  login: "Log in"
+  logout: "Log out"
   credits: "Licenses & credits"
   licenses: "Licenses"
   search_placeholder: "Search the docs"

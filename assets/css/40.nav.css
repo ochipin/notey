@@ -50,6 +50,20 @@
   font-size: var(--step--1); cursor: pointer;
 }
 .picker-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+/* "Log in" / "Log out" link (login-link.html): same look as the pickers next
+   to it. Hidden while 10.ui.js asks the web server whether the visitor is
+   logged in (head/login-init.html), so "Log in" is not shown to someone who is. */
+.hdr-login {
+  display: flex; align-items: center; gap: 0.35rem;
+  white-space: nowrap;
+  height: 34px; padding: 0 0.55rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--ink-soft);
+  font-size: var(--step--1); cursor: pointer;
+}
+.hdr-login { text-decoration: none; white-space: nowrap; }
+.hdr-login:hover { color: var(--ink); border-color: var(--border-strong); }
+html[data-login="check"] .hdr-login { visibility: hidden; }
 .picker-btn > span:not(.icon) { min-width: 0; max-width: 8rem; overflow: hidden; text-overflow: ellipsis; }
 .picker-btn .icon-drop-arrow { font-size: 0.6em; }
 .picker-menu {

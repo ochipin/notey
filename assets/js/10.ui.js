@@ -20,6 +20,44 @@
     });
   });
 
+  /* ---- ログイン・ログアウト（params.showLogin。login-link.html） ---- */
+  // "Log in" and "Log out" are written into the page when the site is built.
+  // The one case left to the browser: a page of the public edition, opened by
+  // someone who is logged in (a bookmark, a search engine). head/login-init.html
+  // has then set data-login="check" and the "Log in" link is hidden. Ask the
+  // web server for a small file that only logged-in visitors get. If it comes,
+  // move to the same page in the full edition, where the header says "Log out".
+  // If not, the login has ended: forget the note and show "Log in".
+  // redirect: "manual" keeps a redirect to the login page from being followed.
+  var LOGIN_KEY = "notey-login";
+  function forgetLogin() { try { localStorage.removeItem(LOGIN_KEY); } catch (e) {} }
+  function revealLogin() { delete root.dataset.login; }
+  doc.querySelectorAll("a[data-logout]").forEach(function (a) {
+    a.addEventListener("click", forgetLogin);
+  });
+  if (root.dataset.login === "check") {
+    var loginLink = doc.querySelector("a[data-login]");
+    var loginCheck = loginLink && loginLink.getAttribute("data-login-check");
+    if (!loginCheck) revealLogin();
+    else {
+      // A slow server must not hide the link for good.
+      var loginTimer = setTimeout(revealLogin, 4000);
+      fetch(loginCheck, { credentials: "same-origin", cache: "no-store", redirect: "manual" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("login " + r.status);
+          return r.json();
+        })
+        .then(function (p) {
+          if (!p || typeof p.index !== "string") throw new Error("pointer");
+          clearTimeout(loginTimer);
+          // The 404 page has no counterpart: stay, with the link still hidden.
+          if (loginLink.hasAttribute("data-login-stay")) return;
+          location.replace(loginLink.href + location.search + location.hash);
+        })
+        .catch(function () { clearTimeout(loginTimer); forgetLogin(); revealLogin(); });
+    }
+  }
+
   /* ---- ヘッダーのカテゴリーナビゲーション ---- */
   var headerNav = doc.querySelector(".hdr-nav-scroll");
   function revealHeaderCurrent() {

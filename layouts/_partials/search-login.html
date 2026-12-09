@@ -1,0 +1,27 @@
+{{- /*
+Returns the URL of the pointer to the full edition's search index, or "" when
+this page already belongs to the full edition, or the site does not use the
+login-only edition (params.showLogin; see login-mode.html).
+
+The full edition holds every page (for example the login-only edition at
+/member/); the other editions leave out the pages that need a login. The
+search dialog of those editions tries this pointer first. If the web server
+answers (the visitor is logged in), search uses the full index; otherwise it
+falls back to the edition's own index. See search-index.html.
+
+The header's "Log in" link uses the same pointer to tell whether the visitor
+is logged in (login-link.html).
+*/ -}}
+{{- $url := "" -}}
+{{- if eq (partialCached "login-mode.html" . site.Language.Lang site.Role.Name) "guest" -}}
+  {{- $full := false -}}
+  {{- range hugo.Sites -}}
+    {{- if and (not $full) (eq .Language.Lang site.Language.Lang) -}}{{- $full = . -}}{{- end -}}
+  {{- end -}}
+  {{- with $full -}}
+    {{- $dir := "search" -}}
+    {{- if not .Role.IsDefault -}}{{- $dir = printf "%s/search" .Role.Name -}}{{- end -}}
+    {{- $url = printf "%s/index.%s.json" $dir .Language.Lang | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

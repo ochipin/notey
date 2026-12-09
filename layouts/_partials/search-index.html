@@ -12,6 +12,21 @@ Button labels (such as the code block's "Copy") are left out.
 JSON (keys are short to keep the file small):
   {"v":1,"pages":[{"u":URL,"t":title,"c":breadcrumb}],
    "docs":[{"p":page index,"a":anchor or "","h":heading or page title,"x":text}]}
+
+Sites that use Hugo roles (roles + sites.matrix, Hugo 0.153+) render one edition
+per role, e.g. a public edition at / and a login-only edition at /member/. The
+index of a role that is not the default lives under that role's directory
+(/member/search/ja.<hash>.json), next to its pages. Hugo publishes resources at
+the site root by default, which would leave the full index (titles and text of
+login-only pages) outside the directory the web server protects.
+
+When the site turns the login-only edition on (params.showLogin; see
+login-mode.html), the edition listed first (the one with every page) also
+publishes a small pointer, <role dir>/search/index.<lang>.json = {"index": URL}.
+Pages of the other editions try that pointer first (search-login.html,
+20.search.js): a visitor who is logged in gets the full index even while
+reading a public page. The header uses the same pointer to tell whether the
+visitor is logged in (login-link.html).
 */ -}}
 {{- $pages := slice -}}
 {{- $docs := slice -}}
@@ -45,5 +60,11 @@ JSON (keys are short to keep the file small):
   {{- end -}}
 {{- end -}}
 {{- $json := dict "v" 1 "pages" $pages "docs" $docs | jsonify -}}
-{{- $res := resources.FromString (printf "search/%s.json" site.Language.Lang) $json | fingerprint -}}
+{{- $dir := "search" -}}
+{{- if not site.Role.IsDefault -}}{{- $dir = printf "%s/search" site.Role.Name -}}{{- end -}}
+{{- $res := resources.FromString (printf "%s/%s.json" $dir site.Language.Lang) $json | fingerprint -}}
+{{- if eq (partialCached "login-mode.html" . site.Language.Lang site.Role.Name) "full" -}}
+  {{- $pointer := resources.FromString (printf "%s/index.%s.json" $dir site.Language.Lang) (dict "index" $res.RelPermalink | jsonify) -}}
+  {{- $published := $pointer.RelPermalink -}}
+{{- end -}}
 {{- return $res.RelPermalink -}}
