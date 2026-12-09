@@ -1,5 +1,5 @@
 name = 'Notey'
-version = '0.1'
+version = '0.3'
 license = 'MIT'
 licenselink = 'https://github.com/ochipin/notey/blob/main/LICENSE'
 description = 'ドキュメント指向の軽量 Hugo テーマ。全文検索（MiniSearch）、多言語、バージョン切替、ダークモード対応。'
