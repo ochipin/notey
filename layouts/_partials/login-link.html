@@ -16,14 +16,26 @@ bookmark or a search engine). data-login-check lets 10.ui.js notice that and
 move to the same page in the full edition, so "Login" is never shown to
 someone who is logged in. The 404 page has no counterpart to move to
 (data-login-stay): there the link just stays hidden for them.
+
+A page whose URL is fixed with a leading "/" (url: /about/) is written once,
+at the same place for every edition. Its counterpart is the page itself, so
+"Login" links to the full edition's home page instead, and the page is marked
+data-login-stay: moving a logged-in visitor to "the same page" would reload
+this page again and again.
 */ -}}
 {{- $mode := partialCached "login-mode.html" . site.Language.Lang site.Role.Name -}}
 {{- if eq $mode "guest" -}}
   {{- $check := partialCached "search-login.html" . site.Language.Lang site.Role.Name -}}
   {{- $stay := eq .Kind "404" -}}
+  {{- $here := .RelPermalink -}}
   {{- range first 1 (.Rotate "role") -}}
     {{- if ne .Site.Role.Name site.Role.Name -}}
-<a class="hdr-login" href="{{ .RelPermalink }}" data-login{{ with $check }} data-login-check="{{ . }}"{{ end }}{{ if $stay }} data-login-stay{{ end }}>{{ i18n "ui.login" }}</a>
+      {{- $href := .RelPermalink -}}
+      {{- if eq $href $here -}}
+        {{- $stay = true -}}
+        {{- $href = .Site.Home.RelPermalink -}}
+      {{- end -}}
+<a class="hdr-login" href="{{ $href }}" data-login{{ with $check }} data-login-check="{{ . }}"{{ end }}{{ if $stay }} data-login-stay{{ end }}>{{ i18n "ui.login" }}</a>
     {{- end -}}
   {{- end -}}
 {{- else if eq $mode "full" -}}

@@ -75,7 +75,7 @@ class Site:
         return hits
 
 
-def build(name, extra, site_prefix="/", english=False, secret=True):
+def build(name, extra, site_prefix="/", english=False, secret=True, fixed_url=False):
     work = Path(tempfile.mkdtemp(prefix="notey-login-"))
     config = {
         "baseURL": "https://notey.test" + site_prefix,
@@ -103,10 +103,17 @@ def build(name, extra, site_prefix="/", english=False, secret=True):
         (guide / "open.en.md").write_text("---\ntitle: open\n---\nfor everyone\n", encoding="utf-8")
     if secret:
         (guide / "secret.md").write_text("---\ntitle: %s\n%s---\n%s\n" % (SECRET_TITLE, LOCK, SECRET_BODY), encoding="utf-8")
+    if fixed_url:
+        # A URL fixed with a leading "/" is written once, at the same place for every edition.
+        (work / "content" / "about.md").write_text("---\ntitle: about\nurl: /about/\n---\nfor everyone\n", encoding="utf-8")
     done = subprocess.run([HUGO, "--source", str(work), "--destination", str(work / "public")],
                           capture_output=True, text=True)
     assert done.returncode == 0, name + ": hugo failed\n" + done.stdout + done.stderr
-    assert "WARN" not in done.stdout + done.stderr, name + ": hugo warned\n" + done.stdout + done.stderr
+    warned = [line for line in (done.stdout + done.stderr).splitlines() if "WARN" in line]
+    if fixed_url:
+        # Hugo reports that the editions share one target path. That is the case under test.
+        warned = [line for line in warned if "Duplicate target paths" not in line]
+    assert not warned, name + ": hugo warned\n" + done.stdout + done.stderr
     site = Site(name, work / "public")
     site.work = work
     site.check_clean()
@@ -182,6 +189,24 @@ def main():
         assert site.link("guide/open/index.html")[1] == "Login", "bilingual: default language"
         assert not site.outside("member"), "bilingual: login-only text outside /member/: %s" % site.outside("member")
         print("PASS bilingual: per-language pointer and links")
+
+        # 6. A page whose URL is fixed with a leading "/": one file for every
+        #    edition. Its "Login" must not point back at the page itself, and a
+        #    logged-in visitor must stay (10.ui.js would otherwise reload the
+        #    page again and again).
+        site = build("fixed url", dict(ROLES, params={"showLogin": True, "logoutURL": "/oauth2/sign_out"}), fixed_url=True)
+        sites.append(site)
+        assert site.read("about/index.html") and not site.read("member/about/index.html"), "fixed url: expected one file at /about/"
+        link = site.link("about/index.html")
+        if link and link[1] == "Login":
+            attrs = link[0]
+            assert 'href="/about/"' not in attrs, "fixed url: Login links to the page itself: %r" % attrs
+            assert 'href="/member/"' in attrs and "data-login-stay" in attrs, "fixed url: Login link: %r" % attrs
+        ui = (THEME / "assets" / "js" / "10.ui.js").read_text(encoding="utf-8")
+        assert "loginTarget.pathname === location.pathname" in ui, "fixed url: 10.ui.js may reload the open page"
+        attrs, text = site.link("guide/open/index.html")
+        assert text == "Login" and 'href="/member/guide/open/"' in attrs and "data-login-stay" not in attrs, "fixed url: ordinary page: %r %r" % (attrs, text)
+        print("PASS fixed URL: Login does not link to the page itself, logged-in visitors stay")
     finally:
         for site in sites:
             shutil.rmtree(site.work, ignore_errors=True)

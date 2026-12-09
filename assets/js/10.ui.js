@@ -52,6 +52,10 @@
           clearTimeout(loginTimer);
           // The 404 page has no counterpart: stay, with the link still hidden.
           if (loginLink.hasAttribute("data-login-stay")) return;
+          // Never "move" to the page that is already open: it would be loaded
+          // again and again (a page written once for every edition links to itself).
+          var loginTarget = new URL(loginLink.href, location.href);
+          if (loginTarget.origin === location.origin && loginTarget.pathname === location.pathname) return;
           location.replace(loginLink.href + location.search + location.hash);
         })
         .catch(function () { clearTimeout(loginTimer); forgetLogin(); revealLogin(); });
