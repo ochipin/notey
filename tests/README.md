@@ -43,6 +43,15 @@ Hugo and Python. It builds small sites and checks that paths starting with
 configuration or from `HUGO_PARAMS_STORAGE_BASE`), that other paths are left
 alone, and that an empty base keeps the files under the site's `baseURL`.
 
+The login check (`python3 scripts/check-login.py`) needs only Hugo and Python.
+It builds small sites with and without Hugo roles. A site without roles must
+get no link, attribute or script of the login feature and keep its search index
+under `/search/`. A site with a login-only edition and `params.showLogin` must
+get "Login" on the public edition and "Logout" on the full edition (also under
+a sub-path and in two languages), and nothing of a login-only page may be
+written outside the full edition's directory. Any `ZgotmplZ` in the output
+fails the check.
+
 The navigation check builds a multilingual site with many categories and a long
 site title. It checks header overflow, mouse-wheel and keyboard navigation,
 localized links, and the mobile drawer on home, article, taxonomy, and 404 pages.

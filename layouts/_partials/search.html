@@ -1,4 +1,9 @@
-<dialog id="search-dialog" class="sdlg" aria-label="{{ i18n "ui.search" }}" data-search-index="{{ partialCached "search-index.html" . site.Language.Lang }}"{{ with partialCached "search-login.html" . site.Language.Lang site.Role.Name }} data-search-login="{{ . }}"{{ end }} data-search-lib="{{ partial "site-url.html" "/vendor/minisearch/7.2.0/minisearch.js" }}">
+{{- /* The pointer for logged-in visitors (search-login.html) is read into a
+       variable first. Written as {{ with partialCached ... }} inside the tag,
+       Hugo printed "ZgotmplZ" in place of the attribute whenever the partial
+       returned "" (every site that does not use params.showLogin). */ -}}
+{{- $login := partialCached "search-login.html" . site.Language.Lang site.Role.Name -}}
+<dialog id="search-dialog" class="sdlg" aria-label="{{ i18n "ui.search" }}" data-search-index="{{ partialCached "search-index.html" . site.Language.Lang }}"{{ with $login }} data-search-login="{{ . }}"{{ end }} data-search-lib="{{ partial "site-url.html" "/vendor/minisearch/7.2.0/minisearch.js" }}">
   <div class="sdlg-box">
     <div class="sdlg-head">
       <span class="icon icon-search" aria-hidden="true"></span>
