@@ -1,19 +1,19 @@
 {{- /*
-"Log in" / "Log out" link of the header. Prints nothing unless the site turns
+"Login" / "Logout" link of the header. Prints nothing unless the site turns
 the login-only edition on (params.showLogin; see login-mode.html).
 
 Which one is printed is decided when the site is built, not in the browser:
 
-  - a page of an edition that leaves out login-only pages gets "Log in", a
+  - a page of an edition that leaves out login-only pages gets "Login", a
     link to the same page in the full edition (for example /member/…). The web
     server asks for a login there, so the theme needs no login URL.
-  - a page of the full edition gets "Log out", a link to params.logoutURL
+  - a page of the full edition gets "Logout", a link to params.logoutURL
     (for example /oauth2/sign_out). Only the web server knows that URL; when
     it is empty, nothing is printed.
 
 A visitor who is logged in can still open a page of the public edition (from a
 bookmark or a search engine). data-login-check lets 10.ui.js notice that and
-move to the same page in the full edition, so "Log in" is never shown to
+move to the same page in the full edition, so "Login" is never shown to
 someone who is logged in. The 404 page has no counterpart to move to
 (data-login-stay): there the link just stays hidden for them.
 */ -}}

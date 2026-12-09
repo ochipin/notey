@@ -102,6 +102,12 @@
     background: var(--surface); box-shadow: var(--shadow-sm);
   }
   .hdr-nav-scroll, .hdr-tools { display: none; }
+  /* "Login" / "Logout" (login-link.html) stays in the header on small
+     screens. The pickers and the theme button move to the sidebar's footer,
+     but a visitor should find this link without opening the menu. */
+  .hdr-tools.hdr-tools--login { display: flex; }
+  .hdr-tools--login > :not(.hdr-login) { display: none; }
+  .hdr-tools--login .hdr-login { height: 36px; }
   .hdr .icon-btn { width: 36px; height: 36px; }
   .sidebar-mobile { display: block; }
   .sidebar--mobile-only { display: block; }

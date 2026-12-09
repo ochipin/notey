@@ -21,13 +21,13 @@
   });
 
   /* ---- ログイン・ログアウト（params.showLogin。login-link.html） ---- */
-  // "Log in" and "Log out" are written into the page when the site is built.
+  // "Login" and "Logout" are written into the page when the site is built.
   // The one case left to the browser: a page of the public edition, opened by
   // someone who is logged in (a bookmark, a search engine). head/login-init.html
-  // has then set data-login="check" and the "Log in" link is hidden. Ask the
+  // has then set data-login="check" and the "Login" link is hidden. Ask the
   // web server for a small file that only logged-in visitors get. If it comes,
-  // move to the same page in the full edition, where the header says "Log out".
-  // If not, the login has ended: forget the note and show "Log in".
+  // move to the same page in the full edition, where the header says "Logout".
+  // If not, the login has ended: forget the note and show "Login".
   // redirect: "manual" keeps a redirect to the login page from being followed.
   var LOGIN_KEY = "notey-login";
   function forgetLogin() { try { localStorage.removeItem(LOGIN_KEY); } catch (e) {} }

@@ -318,8 +318,8 @@ Hugo の `transform.ToMath` で HTML と MathML を生成するため、閲覧�
 | `params.images.maxWidth` | `1440` | 本文画像のリサイズ上限 |
 | `params.versions` | – | `[{name, url, current, label}]` |
 | `params.showVersion` | `true` | サイト全体のバージョン選択とサイト名横のバージョン表示。`versions` がある場合のみ表示 |
-| `params.showLogin` | `false` | ヘッダの「ログイン」「ログアウト」と、ログイン後の検索。Hugo の役割（roles）で版を分けたサイトだけで使う |
-| `params.logoutURL` | – | 「ログアウト」のリンク先（例 `/oauth2/sign_out`）。空なら「ログアウト」は表示しない |
+| `params.showLogin` | `false` | ヘッダの「Login」「Logout」と、ログイン後の検索。Hugo の役割（roles）で版を分けたサイトだけで使う |
+| `params.logoutURL` | – | 「Logout」のリンク先（例 `/oauth2/sign_out`）。空なら「Logout」は表示しない |
 | `params.og.default` | – | 既定の OG 画像 |
 | `params.og.font` | `fonts/og.ttf` | OG 自動生成に使う TTF（assets 配下） |
 | `params.fonts.google` | `true` | Google Fonts（Murecho / Source Code Pro）の読み込み |
@@ -354,13 +354,13 @@ PC・モバイルのバージョン選択と、サイト名横のバージョン
 
 ### ログイン・ログアウトの表示
 
-Notey はログインのいらないサイトのためのテーマなので、初期値では「ログイン」も「ログアウト」も表示しません。
+Notey はログインのいらないサイトのためのテーマなので、初期値では「Login」も「Logout」も表示しません。
 一部のページをログインした人だけに見せるサイトでは、`hugo.yaml` に以下を指定します。
 
 ```yaml
 params:
   showLogin: true
-  logoutURL: "/oauth2/sign_out"   # 省略すると「ログアウト」は表示しません
+  logoutURL: "/oauth2/sign_out"   # 省略すると「Logout」は表示しません
 ```
 
 この設定は、Hugo 0.153 以上の役割（`roles` と `sites.matrix`）で、サイトを「ログインしていない人の版」（例: `/…`）と
@@ -370,11 +370,17 @@ params:
 
 | 開いているページ | ヘッダ |
 |:--|:--|
-| ログインしていない人の版 | 「ログイン」。同じページの全ページ入りの版へのリンク |
-| 全ページ入りの版 | 「ログアウト」。`logoutURL` へのリンク |
+| ログインしていない人の版 | 「Login」。同じページの全ページ入りの版へのリンク |
+| 全ページ入りの版 | 「Logout」。`logoutURL` へのリンク |
+
+画面の幅が狭く、メニューをボタンに畳んでいるときも、「Login」「Logout」はヘッダに表示します
+（言語・バージョン・テーマの切り替えは、メニューの中に移ります）。
+
+文言は、どの言語でも「Login」「Logout」です（`i18n` の `ui.login`・`ui.logout`）。変えたいときは、サイトの
+`i18n/<言語>.yaml` に同じキーを書きます。
 
 どちらを表示するかは、サイトを組み立てたときに決まります。ログインした人が、ブックマークなどからログインしていない人の版の
-ページを開いたときは、同じページの全ページ入りの版へ自動で移ります。そのあいだ「ログイン」は表示しません。
+ページを開いたときは、同じページの全ページ入りの版へ自動で移ります。そのあいだ「Login」は表示しません。
 ログインしているかどうかは、全ページ入りの版を開いたことのあるブラウザだけが、その版の小さなファイル
 （`/member/search/index.<言語>.json`）を取りに行って確かめます。初めて来た人のページからは、この通信をしません。
 

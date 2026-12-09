@@ -50,9 +50,9 @@
   font-size: var(--step--1); cursor: pointer;
 }
 .picker-btn:hover { color: var(--ink); border-color: var(--border-strong); }
-/* "Log in" / "Log out" link (login-link.html): same look as the pickers next
+/* "Login" / "Logout" link (login-link.html): same look as the pickers next
    to it. Hidden while 10.ui.js asks the web server whether the visitor is
-   logged in (head/login-init.html), so "Log in" is not shown to someone who is. */
+   logged in (head/login-init.html), so "Login" is not shown to someone who is. */
 .hdr-login {
   display: flex; align-items: center; gap: 0.35rem;
   white-space: nowrap;

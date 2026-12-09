@@ -18,10 +18,14 @@
 
   <div class="hdr-search">{{ partial "search-button.html" . }}</div>
 
-  <div class="hdr-tools">
+  {{- /* "Login" / "Logout" (login-link.html). hdr-tools--login keeps the link
+         in the header on small screens, where the other tools move to the
+         sidebar's footer (30.layout.css). */ -}}
+  {{- $login := partial "login-link.html" . }}
+  <div class="hdr-tools{{ if strings.TrimSpace $login }} hdr-tools--login{{ end }}">
     {{ partial "version-switch.html" . }}
     {{ partial "lang-switch.html" . }}
-    {{ partial "login-link.html" . }}
+    {{ $login }}
     <button id="theme-btn" class="icon-btn" aria-label="{{ i18n "ui.toggle_theme" }}" title="{{ i18n "ui.toggle_theme" }}">
       <span class="icon icon-brightness only-light" aria-hidden="true"></span>
       <span class="icon icon-light only-dark" aria-hidden="true"></span>
