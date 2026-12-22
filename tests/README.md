@@ -52,7 +52,9 @@ list without a setting, that the sidebar of a news folder lists categories and
 no articles while other folders are unchanged, the line above an article's
 title, the older and newer article, and the `news` shortcode with its three
 ways to a summary (above `<!--more-->`, description, first paragraph). It also
-covers `params.news.newDays` and `newBy`. Whether "NEW" is shown is decided in
+covers `params.news.newDays` and `newBy`. It also reads the sample site
+(`exampleSite/content`): the first `<!--more-->` of a file must stand on a line
+of its own, because Hugo cuts the article there even inside inline code. Whether "NEW" is shown is decided in
 the browser and is not part of this check.
 
 The relative link check (`python3 scripts/check-relative-links.py`) needs only

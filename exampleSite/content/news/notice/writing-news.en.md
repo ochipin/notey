@@ -73,6 +73,8 @@ What the large panel shows is decided in this order:
 
 {{< warning >}}
 Write `<!--more-->` exactly like this, without spaces. `<!-- more -->` does not divide the article.
+
+The first `<!--more-->` of an article is the divider, even when it stands inside code. Do not write these characters in the text of an article that has no divider.
 {{< /warning >}}
 
 ## Show the latest news on the home page

@@ -15,4 +15,4 @@ Articles ordered by date can now be shown as a list, by category and as the late
 
 See [How to write news](/news/notice/writing-news/) for the details.
 
-This article has no `<!--more-->`, so the large panel of the latest news shows its `description`.
+This article has no divider, so the large panel of the latest news shows its `description`.

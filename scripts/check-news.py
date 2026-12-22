@@ -351,8 +351,29 @@ def check_site(name, languages, cascade=False, news_params=None):
             print("Failed fixture retained at %s" % work)
 
 
+def check_sample():
+    """The sample site must not write the summary divider inside its text.
+
+    Hugo takes the first <!--more--> of a file for the divider wherever it
+    stands, inside inline code too: a sample article that only mentioned the
+    divider was cut there, and its page showed stray backticks (2026-12-22).
+    The first one in a file has to be the divider itself, on a line of its own.
+    """
+    files = 0
+    for file in sorted((THEME / "exampleSite" / "content").rglob("*.md")):
+        lines = file.read_text(encoding="utf-8").splitlines()
+        first = next((line for line in lines if "<!--more-->" in line), None)
+        if first is None:
+            continue
+        files += 1
+        assert first.strip() == "<!--more-->", "%s: the first <!--more--> is inside the text and cuts the article there: %r" % (
+            file.relative_to(THEME), first.strip()[:80])
+    return files
+
+
 def main():
     print(subprocess.check_output([HUGO, "version"], text=True).strip())
+    print("PASS sample site: the summary divider stands on its own line (%d files)" % check_sample())
     for name, args in (
         ("Japanese-only root", dict(languages=("ja",))),
         ("bilingual /docs/, layout handed down", dict(languages=("ja", "en"), cascade=True)),
