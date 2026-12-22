@@ -1,0 +1,25 @@
+{{- /*
+Returns the category of a news page: the subfolder directly below the news
+folder that the page lives in (or is), or false for a page placed directly in
+the news folder. Called with (dict "page" . "root" <news folder>).
+
+Returns a dict: "page" (the category folder) and "tone" (0-3, the color of its
+label, from its place among the categories).
+*/ -}}
+{{- $found := false -}}
+{{- $root := .root -}}
+{{- with .page -}}
+  {{- if and .IsSection .Parent (eq .Parent.Path $root.Path) -}}{{- $found = . -}}{{- end -}}
+  {{- range .Ancestors -}}
+    {{- if and .IsSection .Parent (eq .Parent.Path $root.Path) -}}{{- $found = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := false -}}
+{{- with $found -}}
+  {{- $tone := 0 -}}
+  {{- range $i, $c := $root.Sections.ByWeight -}}
+    {{- if eq $c.Path $found.Path -}}{{- $tone = mod $i 4 -}}{{- end -}}
+  {{- end -}}
+  {{- $result = dict "page" $found "tone" $tone -}}
+{{- end -}}
+{{- return $result -}}

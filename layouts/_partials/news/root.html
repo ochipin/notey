@@ -1,0 +1,16 @@
+{{- /*
+Returns the news folder this page belongs to, or false.
+
+A folder becomes a news folder when its _index.md asks for the news layout
+(layout: news). Everything below it is news: its subfolders are categories,
+its pages are articles. Called with a page.
+
+The folder closest to the top wins, so a site that hands the layout down to
+subfolders (cascade) still has one news folder, not one per category.
+*/ -}}
+{{- $root := false -}}
+{{- if and .IsSection (eq .Layout "news") -}}{{- $root = . -}}{{- end -}}
+{{- range .Ancestors -}}
+  {{- if and .IsSection (eq .Layout "news") -}}{{- $root = . -}}{{- end -}}
+{{- end -}}
+{{- return $root -}}

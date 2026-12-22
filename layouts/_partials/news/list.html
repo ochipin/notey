@@ -1,0 +1,73 @@
+{{- /*
+The list of a news folder or of one of its categories: tabs for the
+categories, the articles newest first under their year, and Hugo's pagination
+(/news/page/2/). Called with (dict "page" . "root" <news folder>) from a list
+template (news.section.html, section.html): pagination only exists there, a
+shortcode cannot page (its output is rendered once and repeated on every page).
+
+The right-hand table of contents is left out by those templates.
+*/ -}}
+{{- $page := .page -}}
+{{- $root := .root -}}
+{{- $category := partial "news/category.html" (dict "page" $page "root" $root) -}}
+<article class="doc news">
+  {{ partial "breadcrumbs.html" $page }}
+  <h1 class="doc-title">{{ $page.Title }}</h1>
+  {{ with $page.Params.lead | default $page.Description }}<p class="doc-lead">{{ . | markdownify }}</p>{{ end }}
+  {{ with partial "render-content.html" $page }}<div class="prose">{{ . }}</div>{{ end }}
+  <nav class="news-tabs" aria-label="{{ i18n "news.categories" }}">
+    <a class="news-tab"{{ if not $category }} aria-current="{{ if eq $page.Path $root.Path }}page{{ else }}true{{ end }}"{{ end }} href="{{ $root.RelPermalink }}">{{ i18n "news.all" }}<span class="news-count">{{ len $root.RegularPagesRecursive }}</span></a>
+    {{- range $root.Sections.ByWeight }}
+    <a class="news-tab"{{ if and $category (eq $category.page.Path .Path) }} aria-current="{{ if eq $page.Path .Path }}page{{ else }}true{{ end }}"{{ end }} href="{{ .RelPermalink }}">{{ .LinkTitle }}<span class="news-count">{{ len .RegularPagesRecursive }}</span></a>
+    {{- end }}
+  </nav>
+  {{- $pager := $page.Paginate $page.RegularPagesRecursive.ByDate.Reverse 20 }}
+  {{- if $pager.Pages }}
+  <div class="news-list">
+    {{- $year := "" }}
+    {{- range $pager.Pages }}
+      {{- $y := .Date.Format "2006" }}
+      {{- if ne $y $year }}
+        {{- if $year }}
+    </ul>
+        {{- end }}
+        {{- $year = $y }}
+    <h2 class="news-year">{{ if .Date.IsZero }}{{ i18n "news.undated" }}{{ else }}{{ i18n "news.year" (dict "year" $y) }}{{ end }}</h2>
+    <ul class="news-rows">
+      {{- end }}
+      <li>
+        <a class="news-row" href="{{ .RelPermalink }}">
+          <span class="news-row-meta">{{ partial "news/meta.html" (dict "page" . "root" $root) }}</span>
+          <span class="news-row-title">{{ .LinkTitle }}</span>
+          <span class="icon icon-arrow-right news-row-arrow" aria-hidden="true"></span>
+        </a>
+      </li>
+    {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- if gt $pager.TotalPages 1 }}
+  <nav class="news-pager" aria-label="{{ i18n "news.pager" }}">
+    {{- if $pager.HasPrev }}
+    <a class="news-page news-page--step" href="{{ $pager.Prev.URL }}" rel="prev"><span class="icon icon-arrow-left" aria-hidden="true"></span>{{ i18n "news.newer" }}</a>
+    {{- end }}
+    {{- $current := $pager.PageNumber }}
+    {{- $total := $pager.TotalPages }}
+    {{- $gap := false }}
+    {{- range $pager.Pagers }}
+      {{- $n := .PageNumber }}
+      {{- if or (eq $n 1) (eq $n $total) (and (ge $n (sub $current 2)) (le $n (add $current 2))) }}
+        {{- $gap = false }}
+    <a class="news-page"{{ if eq $n $current }} aria-current="page"{{ end }} href="{{ .URL }}">{{ $n }}</a>
+      {{- else if not $gap }}
+        {{- $gap = true }}
+    <span class="news-page news-page--gap" aria-hidden="true">…</span>
+      {{- end }}
+    {{- end }}
+    {{- if $pager.HasNext }}
+    <a class="news-page news-page--step" href="{{ $pager.Next.URL }}" rel="next">{{ i18n "news.older" }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+    {{- end }}
+  </nav>
+  {{- end }}
+  {{ partial "footer.html" $page }}
+</article>

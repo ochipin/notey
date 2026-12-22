@@ -1,4 +1,9 @@
 {{ define "main" }}
+  {{- /* A page below a news folder is a news article. See _partials/news/. */}}
+  {{- $news := partial "news/root.html" . }}
+  {{- if $news }}
+  {{ partial "news/article.html" (dict "page" . "root" $news) }}
+  {{- else }}
   <article class="doc">
     {{ partial "breadcrumbs.html" . }}
     {{- $icon := partial "resolve-icon.html" . }}
@@ -12,6 +17,7 @@
     {{ partial "prev-next.html" . }}
     {{ partial "footer.html" . }}
   </article>
+  {{- end }}
 {{ end }}
 
 {{ define "aside" }}{{ partial "toc.html" . }}{{ end }}

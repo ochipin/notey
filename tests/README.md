@@ -43,6 +43,18 @@ Hugo and Python. It builds small sites and checks that paths starting with
 configuration or from `HUGO_PARAMS_STORAGE_BASE`), that other paths are left
 alone, and that an empty base keeps the files under the site's `baseURL`.
 
+The news check (`python3 scripts/check-news.py`) needs only Hugo and Python.
+It builds sites with a news folder (`layout: news`), categories and more
+articles than fit on one list page, in one language at the root and in two
+under `/docs/`. It checks Hugo's pagination and the order by date, the year
+headings, the category tabs and their counts, that a category shows the same
+list without a setting, that the sidebar of a news folder lists categories and
+no articles while other folders are unchanged, the line above an article's
+title, the older and newer article, and the `news` shortcode with its three
+ways to a summary (above `<!--more-->`, description, first paragraph). It also
+covers `params.news.newDays` and `newBy`. Whether "NEW" is shown is decided in
+the browser and is not part of this check.
+
 The relative link check (`python3 scripts/check-relative-links.py`) needs only
 Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to
 the same place wherever the content is shown: the fixture prints an article's

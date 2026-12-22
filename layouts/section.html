@@ -1,4 +1,10 @@
 {{ define "main" }}
+  {{- /* A folder below a news folder (a category) shows the news list, without
+       a setting of its own. See news.section.html and _partials/news/. */}}
+  {{- $news := partial "news/root.html" . }}
+  {{- if $news }}
+  {{ partial "news/list.html" (dict "page" . "root" $news) }}
+  {{- else }}
   <article class="doc">
     {{ partial "breadcrumbs.html" . }}
     {{- $icon := partial "resolve-icon.html" . }}
@@ -24,6 +30,7 @@
     {{ partial "prev-next.html" . }}
     {{ partial "footer.html" . }}
   </article>
+  {{- end }}
 {{ end }}
 
-{{ define "aside" }}{{ partial "toc.html" . }}{{ end }}
+{{ define "aside" }}{{ if not (partial "news/root.html" .) }}{{ partial "toc.html" . }}{{ end }}{{ end }}

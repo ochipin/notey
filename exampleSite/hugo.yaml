@@ -71,6 +71,10 @@ params:
     default: "/favicon.png"  # 同梱画像。サイト用の共有画像に置き換えられます
     # assets/og/base.png と assets/fonts/og.ttf を置くと、ページごとの OG 画像を自動生成します
     font: "fonts/og.ttf"
+  # お知らせ（_index.md に layout: news を指定したフォルダ）の「NEW」
+  news:
+    newDays: 30  # 「NEW」を表示する日数。0 で表示しない
+    newBy: date  # date（公開日）または lastmod（更新日。Git の履歴をすべて取得してビルドすること）
   showVersion: false  # バージョン選択とサイト名横のバージョン表示
   versions:
     - name: "v2"

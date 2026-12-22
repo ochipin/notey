@@ -1,0 +1,12 @@
+{{- /*
+The list of a news folder: content/<folder>/_index.md with "layout: news".
+Its subfolders (the categories) need no setting of their own; section.html
+shows the same list for them. The file name ends in ".section" so that the
+layout only applies to folders: a page that asks for it by mistake is still
+shown as a page.
+
+No "aside" block: a list page has no table of contents.
+*/ -}}
+{{ define "main" }}
+  {{ partial "news/list.html" (dict "page" . "root" (partial "news/root.html" .)) }}
+{{ end }}

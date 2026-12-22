@@ -1,0 +1,9 @@
+{{/*
+お知らせの新着を表示します。いちばん新しい記事を大きく、その次の記事を右に並べ、一覧へのリンクを添えます。トップページなどに置きます。大きい枠には、記事の本文の <!--more--> より上（無ければ説明、それも無ければ最初の段落）を表示します。
+
+@param {string} [section=/news] お知らせのフォルダ。_index.md に layout: news を指定したフォルダのパスを、言語の接頭辞なしで書きます。
+@param {int} [count=3] 右に並べる記事の数。0 にすると、いちばん新しい記事だけを表示します。
+@param {string} [title] 見出し。省略すると「新着情報」です。
+*/}}
+{{- $html := partial "shortcodes/blocks/news.html" . -}}
+{{- partial "shortcodes/emit.html" (dict "shortcode" . "html" $html) -}}

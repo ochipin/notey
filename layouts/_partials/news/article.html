@@ -1,0 +1,45 @@
+{{- /*
+A news article: the line with "NEW", category and date above the title, and
+below the text the older and the newer article (by date, across categories)
+and the way back to the list. Called with (dict "page" . "root" <news folder>)
+from page.html.
+*/ -}}
+{{- $page := .page -}}
+{{- $root := .root -}}
+<article class="doc news-article">
+  {{ partial "breadcrumbs.html" $page }}
+  <p class="news-meta">{{ partial "news/meta.html" (dict "page" $page "root" $root "link" true) }}</p>
+  <h1 class="doc-title">{{ $page.Title }}</h1>
+  {{ with $page.Params.lead }}<p class="doc-lead">{{ . | markdownify }}</p>{{ end }}
+  {{ partial "toc-inline.html" $page }}
+  <div class="prose">
+    {{ partial "render-content.html" $page }}
+  </div>
+  {{- $all := $root.RegularPagesRecursive.ByDate.Reverse }}
+  {{- $older := false }}{{ $newer := false }}
+  {{- range $i, $p := $all }}
+    {{- if eq $p.RelPermalink $page.RelPermalink }}
+      {{- if gt $i 0 }}{{ $newer = index $all (sub $i 1) }}{{ end }}
+      {{- if lt (add $i 1) (len $all) }}{{ $older = index $all (add $i 1) }}{{ end }}
+      {{- break }}
+    {{- end }}
+  {{- end }}
+  {{- if or $older $newer }}
+  <nav class="pager" aria-label="{{ i18n "ui.pager" }}">
+    {{ with $older }}
+      <a class="pager-card" href="{{ .RelPermalink }}" rel="prev">
+        <span class="pager-dir"><span class="icon icon-arrow-left" aria-hidden="true"></span>{{ i18n "news.prev" }}{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}</span>
+        <span class="pager-title">{{ .LinkTitle }}</span>
+      </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with $newer }}
+      <a class="pager-card pager-card--next" href="{{ .RelPermalink }}" rel="next">
+        <span class="pager-dir">{{ i18n "news.next" }}{{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}<span class="icon icon-arrow-right" aria-hidden="true"></span></span>
+        <span class="pager-title">{{ .LinkTitle }}</span>
+      </a>
+    {{ end }}
+  </nav>
+  {{- end }}
+  <p class="news-back"><a href="{{ $root.RelPermalink }}">{{ i18n "news.back" }}</a></p>
+  {{ partial "footer.html" $page }}
+</article>

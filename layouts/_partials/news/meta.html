@@ -1,0 +1,39 @@
+{{- /*
+The small line of a news article: "NEW", the category, the date.
+Called with (dict "page" <article> "root" <news folder>); "link" true makes the
+category a link to its list.
+
+"NEW" is written hidden and shown by the browser (assets/js/40.news.js): the
+page is built once but read for weeks, so only the reader's clock can tell
+whether the article is still new. Which date counts and for how long comes from
+the site configuration:
+
+  params:
+    news:
+      newDays: 30      # 0 turns "NEW" off
+      newBy: date      # or lastmod (needs the full Git history when building)
+
+Dates are written the same way in every language (2026.12.09 Wed).
+*/ -}}
+{{- $days := site.Params.news.newDays | default 30 -}}
+{{- /* "default" takes 0 for "not set", and 0 is how a site turns "NEW" off. */ -}}
+{{- with site.Params.news -}}
+  {{- if and (isset . "newdays") (eq (int (index . "newdays")) 0) -}}{{- $days = 0 -}}{{- end -}}
+{{- end -}}
+{{- $by := site.Params.news.newBy | default "date" -}}
+{{- $page := .page -}}
+{{- $since := $page.Date -}}
+{{- if eq $by "lastmod" -}}{{- $since = $page.Lastmod -}}{{- end -}}
+{{- if and (gt (int $days) 0) (not $since.IsZero) -}}
+<span class="news-new" data-news-new="{{ $since.Format "2006-01-02T15:04:05Z07:00" }}" data-news-days="{{ int $days }}" hidden>{{ i18n "news.new" }}</span>
+{{- end -}}
+{{- with partial "news/category.html" (dict "page" $page "root" .root) -}}
+  {{- if $.link -}}
+<a class="news-cat news-cat--{{ .tone }}" href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }}</a>
+  {{- else -}}
+<span class="news-cat news-cat--{{ .tone }}">{{ .page.LinkTitle }}</span>
+  {{- end -}}
+{{- end -}}
+{{- if not $page.Date.IsZero -}}
+<time class="news-date" datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $page.Date.Format "2006.01.02 Mon" }}</time>
+{{- end -}}

@@ -1,0 +1,5 @@
+schema_version: 1
+usage: |
+  {{< news section="/news" count=3 >}}
+snippet: |
+  {{< news section="/news" >}}

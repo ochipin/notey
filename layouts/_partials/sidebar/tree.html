@@ -1,7 +1,20 @@
 <ul class="tree tree--d{{ .Depth }}">
   {{- $cur := .Current }}
+  {{- /* A news folder can hold hundreds of articles, and this tree is printed
+       on every one of them. There it lists the categories only, each a link
+       to its list with the number of articles; the articles are reached from
+       the lists. */}}
+  {{- $news := partial "news/root.html" .Node }}
   {{- range .Node.Pages.ByWeight }}
-    {{- if .IsSection }}
+    {{- if and $news .IsSection }}
+      <li>
+        <a class="tree-link" href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ else if .IsAncestor $cur }} aria-current="true"{{ end }}>
+          <span>{{ .LinkTitle }}</span>
+          <span class="badge">{{ len .RegularPagesRecursive }}</span>
+        </a>
+      </li>
+    {{- else if $news }}
+    {{- else if .IsSection }}
       {{- $open := or (.IsAncestor $cur) (eq .RelPermalink $cur.RelPermalink) (.Params.open | default false) }}
       <li class="tree-group">
         <details{{ if $open }} open{{ end }}>

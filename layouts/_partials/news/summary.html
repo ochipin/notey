@@ -1,0 +1,26 @@
+{{- /*
+Returns what a news article shows of itself on another page (the home page):
+
+  1. the text above <!--more-->, with its shortcodes, when the article has one;
+  2. else its description;
+  3. else its first paragraph.
+
+Hugo's own automatic summary is not used: without hasCJKLanguage it takes the
+whole of a Japanese article, tables and headings included.
+
+Returns a dict: "html" and "auto" (true for 3, which the style sheet cuts to a
+few lines). Called with the article.
+*/ -}}
+{{- $html := "" -}}
+{{- $auto := false -}}
+{{- if strings.Contains .RawContent "<!--more-->" -}}
+  {{- $html = .Summary -}}
+{{- else if .Description -}}
+  {{- $html = printf "<p>%s</p>" (.Description | htmlEscape) | safeHTML -}}
+{{- else -}}
+  {{- with findRE `(?s)<p\b[^>]*>.*?</p>` (printf "%s" .Content) 1 -}}
+    {{- $html = index . 0 | safeHTML -}}
+    {{- $auto = true -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "html" $html "auto" $auto) -}}

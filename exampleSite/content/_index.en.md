@@ -23,8 +23,12 @@ params:
 {{< spec value="v0.166+" >}}Hugo (extended not required){{< /spec >}}
 {{< spec value="0" >}}npm dependencies (no build step){{< /spec >}}
 {{< spec value="ja / en" >}}Bundled language files{{< /spec >}}
-{{< spec value="22" >}}Shortcodes{{< /spec >}}
+{{< spec value="23" >}}Shortcodes{{< /spec >}}
 {{< /specs >}}
+
+{{< section >}}
+{{< news section="/news" >}}
+{{< /section >}}
 
 {{< section title="What your documentation needs" >}}
 {{< card-grid variant="feature" >}}

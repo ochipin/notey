@@ -1,0 +1,178 @@
+/* ============ News: list, article, latest (layouts/_partials/news/) ============ */
+
+:root[data-theme="light"] {
+  --news-new: oklch(0.83 0.125 82);
+  --news-new-ink: oklch(0.32 0.06 70);
+  --news-feature: oklch(0.42 0.074 205);
+  --news-feature-ink: oklch(0.985 0.005 205);
+  --news-feature-soft: oklch(0.985 0.005 205 / 0.14);
+  --news-feature-line: oklch(0.985 0.005 205 / 0.55);
+  --news-feature-accent: oklch(0.88 0.11 85);
+  --news-feature-btn: oklch(1 0 0);
+  --news-feature-btn-ink: oklch(0.32 0.06 205);
+  --news-tone-3: oklch(0.945 0.02 300);
+  --news-tone-3-ink: oklch(0.45 0.09 300);
+}
+:root[data-theme="dark"] {
+  --news-new: oklch(0.8 0.12 82);
+  --news-new-ink: oklch(0.24 0.04 70);
+  --news-feature: oklch(0.33 0.058 205);
+  --news-feature-ink: oklch(0.96 0.006 205);
+  --news-feature-soft: oklch(0.96 0.006 205 / 0.1);
+  --news-feature-line: oklch(0.96 0.006 205 / 0.45);
+  --news-feature-accent: oklch(0.86 0.1 85);
+  --news-feature-btn: oklch(0.95 0.006 205);
+  --news-feature-btn-ink: oklch(0.26 0.05 205);
+  --news-tone-3: oklch(0.3 0.04 300);
+  --news-tone-3-ink: oklch(0.82 0.08 300);
+}
+
+/* ---- "NEW", category, date ---- */
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; margin: 0; font-size: var(--step--1); color: var(--ink-muted); }
+.news-new, .news-cat {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 0.08rem 0.6rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.6; white-space: nowrap;
+}
+.news-new { background: var(--news-new); color: var(--news-new-ink); letter-spacing: 0.04em; }
+.news-new[hidden] { display: none; }
+.news-cat { background: var(--accent-wash); color: var(--accent-ink); font-weight: 600; }
+a.news-cat:hover { text-decoration: none; box-shadow: inset 0 0 0 1px currentColor; }
+.news-cat--1 { background: var(--warn-wash); color: var(--warn); }
+.news-cat--2 { background: var(--ok-wash); color: var(--ok); }
+.news-cat--3 { background: var(--news-tone-3); color: var(--news-tone-3-ink); }
+.news-date { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-muted); }
+
+/* ---- List ---- */
+.doc.news { max-width: 58rem; }
+.news-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.news-tab {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.4rem 0.95rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--ink); font-size: var(--step--1); font-weight: 600; line-height: 1.5;
+}
+.news-tab:hover { background: var(--surface-2); text-decoration: none; }
+.news-tab[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.news-count { font-size: 0.72rem; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+.news-list { margin-top: 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--surface); overflow: hidden; }
+.news-year {
+  margin: 0; padding: 0.7rem 1.25rem;
+  background: var(--bg-sunken); color: var(--ink-soft);
+  font-size: var(--step--1); font-weight: 700; letter-spacing: 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-rows + .news-year { border-top: 1px solid var(--border); }
+.news-rows { list-style: none; margin: 0; padding: 0; }
+.news-rows > li + li { border-top: 1px solid var(--border); }
+.news-row {
+  display: grid; grid-template-columns: 19rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 1rem;
+  padding: 0.95rem 1.25rem; color: var(--ink);
+}
+.news-row:hover { background: var(--surface-2); text-decoration: none; }
+.news-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.55rem; min-width: 0; font-size: var(--step--1); }
+/* In a row the date leads, then the category, then "NEW": titles line up. */
+.news-row-meta .news-date { order: -2; min-width: 8.2em; }
+.news-row-meta .news-cat { order: -1; }
+.news-row-title { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.news-row-arrow { color: var(--accent); font-size: 0.95em; }
+.news-row:hover .news-row-title { color: var(--accent-ink); }
+
+.news-pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem; margin-top: 1.5rem; }
+.news-page {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  min-width: 2.25rem; height: 2.25rem; padding: 0 0.6rem; border-radius: var(--radius-sm);
+  border: 1px solid transparent; color: var(--ink-soft);
+  font-size: var(--step--1); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+a.news-page:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.news-page[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.news-page--step { border-color: var(--border); background: var(--surface); padding: 0 0.85rem; }
+.news-page--gap { min-width: 1.25rem; padding: 0; color: var(--ink-muted); }
+
+@container (max-width: 38rem) {
+  .news-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .news-row-meta { grid-column: 1 / -1; }
+}
+
+/* ---- Article ---- */
+.news-article .news-meta { margin-bottom: 0.7rem; }
+.news-article .pager-dir time { margin-left: 0.15rem; font-variant-numeric: tabular-nums; }
+.news-article .pager-dir time::before { content: "("; }
+.news-article .pager-dir time::after { content: ")"; }
+.news-back { margin: 1.5rem 0 0; text-align: center; font-size: var(--step--1); font-weight: 700; }
+.news-back a { color: var(--accent-ink); }
+
+/* The sidebar of a news folder lists categories; the one an article is in is marked. */
+.tree-link[aria-current="true"] { color: var(--accent-ink); font-weight: 600; }
+
+/* ---- Latest (the news shortcode) ---- */
+.news-latest { margin: 2.5rem 0; }
+.news-latest-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.prose .news-latest-title, .news-latest-title { margin: 0; padding: 0; border: 0; font-size: var(--step-2); }
+.news-latest-all, .news-recent-all {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  color: var(--accent-ink); font-size: var(--step--1); font-weight: 700; white-space: nowrap;
+}
+.news-latest-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.news-latest--single .news-latest-grid { grid-template-columns: minmax(0, 1fr); }
+
+.news-feature {
+  display: flex; flex-direction: column; gap: 0.8rem; min-width: 0;
+  padding: 1.6rem 1.75rem; border-radius: calc(var(--radius) + 8px);
+  background: var(--news-feature); color: var(--news-feature-ink);
+}
+.news-latest .news-feature > * { margin: 0; }
+.news-latest .news-feature > .news-feature-more { margin-top: auto; }
+.news-feature .news-meta, .news-feature .news-date { color: var(--news-feature-ink); }
+.news-feature .news-cat { background: transparent; color: var(--news-feature-ink); box-shadow: inset 0 0 0 1px var(--news-feature-line); }
+.prose .news-feature-title, .news-feature-title { margin: 0; font-size: var(--step-3); line-height: 1.35; letter-spacing: -0.01em; }
+.news-feature-title a, .news-feature-more { color: var(--news-feature-ink); }
+.news-feature-body { font-size: var(--step-0); }
+.news-feature-body > * { margin: 0; }
+.news-feature-body > * + * { margin-top: 0.8rem; }
+.news-feature-body a:not(.btn) { color: var(--news-feature-ink); text-decoration: underline; }
+.news-feature-body--auto > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.news-feature-more { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: auto; padding-top: 0.2rem; font-size: var(--step--1); font-weight: 700; }
+
+/* Parts written in the article look at home inside the dark panel: a card or
+   a note becomes a translucent box, buttons turn light. No part of its own is
+   needed for this. */
+.news-feature-body :is(.card, .note) {
+  padding: 0.85rem 1rem; border: 0; border-radius: var(--radius);
+  background: var(--news-feature-soft); color: var(--news-feature-ink); box-shadow: none;
+}
+.news-feature-body :is(.card-title, .note-title) { color: var(--news-feature-accent); font-size: var(--step--1); }
+.news-feature-body :is(.card-head, .note-title) .icon { color: var(--news-feature-accent); }
+.news-feature-body :is(.card-body, .note-body) { color: var(--news-feature-ink); }
+.news-feature-body .lp-actions { margin-top: 0.6rem; gap: 0.5rem; }
+.news-feature-body .btn, .news-feature-body .btn--ghost {
+  background: var(--news-feature-btn); border-color: var(--news-feature-btn); color: var(--news-feature-btn-ink);
+  padding-block: 0.4rem; font-size: var(--step--1);
+}
+.news-feature-body .btn:hover { opacity: 0.9; }
+
+.news-recent {
+  display: flex; flex-direction: column; min-width: 0;
+  border: 1px solid var(--border); border-radius: calc(var(--radius) + 8px); background: var(--surface); overflow: hidden;
+}
+.news-recent-title { margin: 0; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--ink-muted); font-size: var(--step--1); font-weight: 600; }
+.prose .news-recent-list, .news-recent-list { list-style: none; margin: 0; padding: 0; }
+.prose .news-recent-list > li, .news-recent-list > li { margin: 0; border-bottom: 1px solid var(--border); }
+.prose .news-recent-list > li::before { content: none; }
+.news-recent-item { display: grid; gap: 0.4rem; padding: 0.9rem 1.25rem; color: var(--ink); }
+.news-recent-item:hover { background: var(--surface-2); text-decoration: none; }
+.news-recent-item .news-date { order: -2; }
+.news-recent-item .news-cat { order: -1; }
+.news-recent-item-title { font-weight: 600; overflow-wrap: anywhere; }
+.news-recent-all { margin-top: auto; padding: 0.9rem 1.25rem; }
+
+@media (max-width: 860px) {
+  .news-latest-grid { grid-template-columns: minmax(0, 1fr); }
+  .news-feature { padding: 1.25rem; }
+}
+
+/* Links and buttons keep their light color on the dark panel when pointed at. */
+.news-feature-title a:hover, .news-feature-more:hover, .news-feature-body a:not(.btn):hover { color: var(--news-feature-ink); }
+.news-feature-body .btn:hover, .news-feature-body .btn--ghost:hover { background: var(--news-feature-btn); color: var(--news-feature-btn-ink); }

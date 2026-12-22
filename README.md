@@ -3,6 +3,7 @@
 ドキュメント専用サイトのための Hugo テーマ。Starlight 系のレイアウト（左サイドバー + 本文 + 右目次）を、素の CSS / JavaScript だけで構成しています。
 
 - **トップページ** — ヒーロー、スペック帯、カード、段組み、CTA を Markdown とショートコードで自由に組み立て
+- **お知らせ** — 日付順の一覧（ページ送り・年ごとの見出し）、フォルダで分けるカテゴリ、「NEW」、トップページ用の新着
 - **全文検索（MiniSearch）** — 記事の総件数、一致した見出しを記事ごとに最大3件表示。Ctrl/⌘ + K、`/`、キーボード操作、日本語対応
 - **多言語（i18n）** — `/ja/` `/en/` のサブディレクトリ構成、言語切替
 - **バージョン切替** — `params.versions` からドロップダウンを生成。`params.showVersion` で表示切替
@@ -10,7 +11,7 @@
 - **モバイル** — 左からのドロワー、スクリム、リンク選択で自動クローズ
 - **画像** — 段幅に自動リサイズ + WebP srcset + 遅延読み込み + クリックで拡大ライトボックス
 - **コードブロック** — 言語ラベル、タイトル、コピーボタン、Chroma のライト/ダーク配色
-- **ショートコード** — 注意書き・カード・タブ・手順・動画に加え、ヒーロー・段組み・ボタンなど全22種類
+- **ショートコード** — 注意書き・カード・タブ・手順・動画に加え、ヒーロー・段組み・ボタン・新着のお知らせなど全23種類
 - **Mermaid** — v12.0.0 を同梱し、図のあるページだけローカルから遅延読み込み
 - **数式** — LaTeX 記法を Hugo 内蔵の KaTeX でビルド時に描画。CSS・フォントも同梱
 - **OG 画像** — 背景画像とフォントを配置するとページごとに自動生成、または既定画像
@@ -205,6 +206,82 @@ hugo server
 
 以前のメタデータ中心のトップページから移行する場合、`hero` の `title`・`eyebrow`・`lead`・`image`・`imageAlt` は `params.hero` に移します。`hero.buttons`・`hero.install` は `actions` / `button` / `command`、`specs` は `specs` / `spec`、`features` は `section` / `card-grid` / `card`、`showcase` は `columns` / `column` と Markdown、`cta` は `section variant="cta"` として本文に書き直してください。旧メタデータのブロックは自動描画しません。
 
+## お知らせ
+
+日付の順に並べる記事（お知らせ・更新情報など）を、一覧・カテゴリ・新着として表示できます。
+
+使用例は `exampleSite/content/news/` にあります。[お知らせの書き方](exampleSite/content/news/notice/writing-news.ja.md) が、書き方の説明を兼ねたサンプルの記事です。
+
+```
+content/
+  news/
+    _index.md          # layout: news を指定する（お知らせのフォルダ）
+    notice/
+      _index.md        # カテゴリ。title がカテゴリ名、weight が並び順
+      opened.md        # 記事
+    release/
+      _index.md
+      v2/
+        index.md       # ページバンドルでもよい
+```
+
+```yaml
+# content/news/_index.md
+title: "お知らせ"
+layout: news
+description: "更新やメンテナンスの情報です。"
+```
+
+- **一覧**: `_index.md` に `layout: news` を指定したフォルダは、配下の記事を新しい順に、年ごとの見出しを付けて 20 件ずつ表示します。2 ページ目以降は `/news/page/2/` です。一覧のページに、右側の目次は表示しません。
+- **カテゴリ**: 直下のフォルダがカテゴリです。一覧に、カテゴリごとのタブと件数が付きます。カテゴリのフォルダに設定は要りません。同じ形の一覧を、そのカテゴリの記事だけで表示します。多言語のサイトでは、`_index.en.md` の `title` がその言語でのカテゴリ名になり、一覧にはその言語の記事だけが並びます。カテゴリのフォルダに入れずに置いた記事は、カテゴリなしで「すべて」に表示します。
+- **記事**: 題の上に「NEW」・カテゴリ・日付を、本文の下に前後のお知らせ（日付の順）と一覧へのリンクを表示します。
+- **サイドバー**: お知らせのフォルダでは、記事を並べず、カテゴリと件数だけを表示します。
+- **日付**: どの言語でも `2026.12.09 Wed` の形で表示します。並び順と表示には、記事の `date` を使います。
+- **NEW**: 記事の `date` から 30 日のあいだ表示します。ページを開いたときにブラウザーが判定するので、サイトを組み立て直さなくても、期限を過ぎれば消えます。
+
+| キー | 既定 | 説明 |
+|:--|:--|:--|
+| `params.news.newDays` | `30` | 「NEW」を表示する日数。`0` にすると表示しない |
+| `params.news.newBy` | `date` | `lastmod` にすると、公開日ではなく更新日から数える |
+
+`newBy: lastmod` は、更新日を Git の履歴から取るサイト（`enableGitInfo: true`）では、ビルドする環境が履歴をすべて取得している必要があります。履歴を 1 件だけ取得してビルドすると、すべての記事の更新日が最新のコミットの日になり、すべての記事に「NEW」が付きます。
+
+### 新着をトップページに表示する
+
+```markdown
+{{< news section="/news" >}}
+```
+
+いちばん新しい記事を大きい枠に、その次の 3 件を右に並べ、一覧へのリンクを添えます。`count` で右に並べる件数、`title` で見出し（既定は「新着情報」）を変えられます。
+
+大きい枠に表示する文章は、次の順で決まります。
+
+1. 記事の本文の `<!--more-->` より上。ショートコードも表示します。
+2. `<!--more-->` が無ければ、記事の `description`。
+3. どちらも無ければ、本文の最初の段落（長いときは 3 行で省略）。
+
+`<!--more-->` は、空白を入れずにこのとおり書きます（`<!-- more -->` は区切りになりません）。
+
+```markdown
+---
+title: "ドキュメントを公開しました"
+date: 2026-12-09T10:00:00+09:00
+---
+導入から運用までの手順をまとめました。
+
+{{< card title="まずはここから" icon="star" >}}
+{{< actions >}}
+{{< button href="/guides/getting-started/" >}}はじめる{{< /button >}}
+{{< /actions >}}
+{{< /card >}}
+
+<!--more-->
+
+ここから下は、記事のページにだけ表示します。
+```
+
+`<!--more-->` より上に書いた `card`・`info`・`button` は、大きい枠の中では、枠の色に合わせた見た目（半透明の枠・明るいボタン）に変わります。記事のページでは、ふつうの見た目です。
+
 ## 画像の生成ファイル名
 
 本文画像を縮小・WebP 化するときは、加工用のコピーを `img/<画像内容から作った32桁のID>.<拡張子>` に置いてから処理します。公開する加工画像と Hugo の画像キャッシュが、元の長いファイル名や深いフォルダー階層を引き継がないようにしています。同名でも画像内容が違えば別の生成名になり、同一内容の画像は加工結果を共有できます。元画像・Markdown の参照・ライトボックスで開く原寸画像は変更しません。
@@ -326,6 +403,8 @@ Hugo の `transform.ToMath` で HTML と MathML を生成するため、閲覧�
 | `params.og.font` | `fonts/og.ttf` | OG 自動生成に使う TTF（assets 配下） |
 | `params.fonts.google` | `true` | Google Fonts（Murecho / Source Code Pro）の読み込み |
 | `params.mermaid.url` | 同梱の Mermaid 12.0.0 | 別の Mermaid ESM URL を使う場合に指定 |
+| `params.news.newDays` | `30` | お知らせの「NEW」を表示する日数。`0` で表示しない（「お知らせ」を参照） |
+| `params.news.newBy` | `date` | 「NEW」を数え始める日。`date`（公開日）または `lastmod`（更新日） |
 | `params.storage.prefix` | `/storage` | サイトの外に置いた大きなファイルへのパスの頭。本文には `[data.bin](/storage/public/data.bin)` のように、ホスト名なしで書く |
 | `params.storage.base` | – | そのファイルを配る場所の頭（例 `https://files.example.com`）。空ならサイトと同じホスト。環境ごとに `HUGO_PARAMS_STORAGE_BASE` で渡せる |
 
@@ -426,9 +505,9 @@ GitHub 専用の機能ではなく、指定した `editURL` にコンテンツ�
 
 ## HuPongo のショートコード補完
 
-`layouts/_shortcodes/` の全22種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
+`layouts/_shortcodes/` の全23種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
 
-- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`checklist`、`column`、`columns`、`command`、`danger`、`hero`、`icon`、`info`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`tips`、`video`、`warning`
+- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`checklist`、`column`、`columns`、`command`、`danger`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`tips`、`video`、`warning`
 - `<名前>.html` の先頭 Hugo コメント: 説明と `@param` による引数の案内。
 - `hupongo/shortcodes/<名前>.yaml`: `schema_version: 1`、詳細に表示する `usage`、選択時に挿入する `snippet`。
 - `hupongo/shortcodes/<名前>.preview.png`: 同じ使用例を Notey の CSS・JavaScript・Material Symbols アイコンフォントで描画した、ライト配色の見本。
