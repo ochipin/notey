@@ -43,6 +43,15 @@ Hugo and Python. It builds small sites and checks that paths starting with
 configuration or from `HUGO_PARAMS_STORAGE_BASE`), that other paths are left
 alone, and that an empty base keeps the files under the site's `baseURL`.
 
+The relative link check (`python3 scripts/check-relative-links.py`) needs only
+Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to
+the same place wherever the content is shown: the fixture prints an article's
+summary on the home page and compares the links there with those on the article
+itself, at the site root and under `/docs/`, in one and in two languages. Paths
+from the site root, fragments, queries, URLs with a scheme and destinations that
+are not URLs must stay as they were, and so must `button` and menu entries
+(a path without a leading `/` is a path from the site root there).
+
 The login check (`python3 scripts/check-login.py`) needs only Hugo and Python.
 It builds small sites with and without Hugo roles. A site without roles must
 get no link, attribute or script of the login feature and keep its search index

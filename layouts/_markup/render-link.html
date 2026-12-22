@@ -3,5 +3,25 @@
 {{- $dest := .Destination -}}
 {{- if and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
   {{- $dest = partial "page-url.html" (dict "page" .Page "href" $dest) -}}
+{{- else if not (or (eq $dest "") (strings.HasPrefix $dest "/") (strings.HasPrefix $dest "#") (strings.HasPrefix $dest "?")) -}}
+  {{- /*
+    A relative destination (../other/, file.pdf) is relative to the page it
+    was written on. Printed as written, it breaks wherever the same content is
+    shown on another page (a summary on the home page, a list): the browser
+    resolves it from that page instead. Resolve it from the page's own URL and
+    print a path from the site root. On the page itself the link leads where it
+    did before. URLs with a scheme (https:, mailto:) and destinations that
+    cannot be read as a URL stay as written. button, card and menu entries do
+    not come through here: there a path without a leading "/" is a path from
+    the site root (site-url.html). See scripts/check-relative-links.py.
+  */ -}}
+  {{- with .Page.RelPermalink -}}
+    {{- $from := urls.Parse . -}}
+    {{- with try (urls.Parse $dest) -}}
+      {{- if and (not .Err) (not .Value.Scheme) -}}
+        {{- $dest = ($from.ResolveReference .Value).String -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $ext (not $same) }} target="_blank" rel="noopener noreferrer" class="ext-link"{{ end }}>{{ .Text | safeHTML }}{{ if and $ext (not $same) }}<span class="icon icon-link ext-mark" aria-hidden="true"></span>{{ end }}</a>
