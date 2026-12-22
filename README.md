@@ -524,6 +524,15 @@ HuPongo の本文で `{{<` を入力し、候補の詳細を開くと確認で�
 
 本文を表示するテンプレートを上書きする場合は、`.Content` の代わりに `{{ partial "render-content.html" . }}` を使ってください。ページ全体でショートコード内の見出し ID を確定し、対応する見出しリンクも調整します。
 
+## HuPongo のレイアウトの名前
+
+HuPongo の「ページの設定」→「表示・一覧」の「レイアウト」に出す名前と説明を、同梱しています。
+
+- 対象: `news`（お知らせの一覧。`layouts/news.section.html`）
+- `hupongo/layouts/<名前>.yaml`: `schema_version: 1`、画面に出す名前の `label`、マウスを載せたときに出す 1 行の説明の `description`。
+
+`<名前>` は、フロントマターの `layout` に書く名前（レイアウトのファイル名の、最初の「.」より前）です。ファイルを置いていないレイアウトは、HuPongo では、ファイル名のまま表示されます。ショートコードの説明用ファイルと同じく、Hugo のテンプレート領域の外にあるので、通常の Hugo ビルドには影響しません。
+
 ## v1（旧 Notey）からの移行
 
 - ショートコード名は互換です（`info` `tips` `warning` `danger` `card` `card-grid` `tab` `num` `icon`）。`tab` の `active` 指定もそのまま使えます。
