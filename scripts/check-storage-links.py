@@ -5,7 +5,7 @@ Authored paths start with params.storage.prefix and carry no host name. With
 params.storage.base (or HUGO_PARAMS_STORAGE_BASE) the base is put in front;
 with an empty base the path stays under the site's baseURL.
 
-Requires Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 """
 

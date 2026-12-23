@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check short generated image names without changing source image references.
 
-Requires Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 """
 

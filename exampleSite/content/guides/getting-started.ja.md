@@ -9,7 +9,7 @@ params:
 
 ## 必要なもの
 
-- Hugo v0.166.0 以上（extended 不要）
+- Hugo v0.173.0 以上（extended 不要）
 - Git（更新日時の表示に使用）
 
 ## インストール

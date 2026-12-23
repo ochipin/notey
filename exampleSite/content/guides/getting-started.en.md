@@ -9,7 +9,7 @@ params:
 
 ## Requirements
 
-- Hugo v0.166.0 or later (the extended edition is not required)
+- Hugo v0.173.0 or later (the extended edition is not required)
 - Git (used to display the last updated date)
 
 ## Installation

@@ -13,7 +13,7 @@ On the page itself the destination must not change. Paths that start with "/",
 are left as they were. button, card and menu entries keep their own rule: a
 path without a leading "/" is a path from the site root.
 
-Requires Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 """
 

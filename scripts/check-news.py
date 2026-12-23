@@ -17,7 +17,7 @@ sites and reads the generated HTML:
   - dates read the same in every language (2026.12.09 Wed);
   - params.news.newDays / newBy change what "NEW" counts from.
 
-Requires Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 Whether "NEW" is shown is decided in the browser (assets/js/40.news.js) and is
 not covered here.

@@ -11,7 +11,7 @@ Also fails on "ZgotmplZ" anywhere in the output. Hugo prints it in place of a
 value it refuses to write; the search dialog once carried it on every page of
 sites without params.showLogin.
 
-Requires Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 """
 

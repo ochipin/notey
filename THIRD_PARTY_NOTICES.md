@@ -112,7 +112,7 @@ upstream notices are preserved. Notey does not modify the vendor code.
 
 The font notices are read from the original font files rather than inferred
 from the npm package's MIT license field. The fonts are unchanged. This
-stylesheet matches the KaTeX version embedded in Hugo 0.166.0. Mermaid's
+stylesheet matches the KaTeX version embedded in Hugo 0.173.0. Mermaid's
 own bundled KaTeX JavaScript version is recorded separately in its manifest.
 
 Hugo publishes both versioned vendor directories, including their notices,

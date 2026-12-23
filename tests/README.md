@@ -1,7 +1,7 @@
 # Theme regression checks
 
 Normal theme use needs no Node.js build step. The optional browser checks
-require Hugo 0.166.0, Node.js, Playwright and Chromium.
+require Hugo 0.173.0, Node.js, Playwright and Chromium.
 
 With Playwright installed and its Chromium downloaded, run from the theme:
 
@@ -79,7 +79,7 @@ The navigation check builds a multilingual site with many categories and a long
 site title. It checks header overflow, mouse-wheel and keyboard navigation,
 localized links, and the mobile drawer on home, article, taxonomy, and 404 pages.
 
-The pager check needs only Python 3 and Hugo 0.166.0 or later:
+The pager check needs only Python 3 and Hugo 0.173.0 or later:
 
 ```sh
 python3 scripts/check-pager.py

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build small Hugo sites and check flattened pages and previous/next links.
 
-Run with Python 3 and Hugo 0.166.0 or later. Set NOTEY_HUGO to select Hugo.
+Run with Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 No browser, Node.js packages, or network access is needed.
 """
 
