@@ -72,6 +72,11 @@ news:
   prev: "Previous article"
   next: "Next article"
   back: "Back to {{ .title }}"
+# faq: the wording of a folder with "layout: faq" (the list of questions). The way back names the folder by its title, as news does.
+faq:
+  kinds: "Kinds of questions"
+  more: "Read more"
+  back: "Back to {{ .title }}"
 error:
   404_title: "Page not found"
   404_description: "The page may have moved or been removed. Try searching for it."

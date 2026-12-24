@@ -1,0 +1,32 @@
+{{- /*
+One question in the list of an FAQ folder: the question (the title), the short
+answer, and a link to the page when the page has more to say.
+
+The short answer is found the same way as the summary of a news article
+(news/summary.html): the text above <!--more--> with its shortcodes, else the
+description, else the first paragraph. "More to say" follows from which of the
+three was used: text below <!--more-->, any body text, or body text beyond the
+first paragraph.
+
+Called with (dict "page" <question> "root" <FAQ folder>).
+*/ -}}
+{{- $root := .root -}}
+{{- with .page -}}
+{{- $s := partial "news/summary.html" . -}}
+{{- $more := false -}}
+{{- if strings.Contains .RawContent "<!--more-->" -}}
+  {{- $more = .Truncated -}}
+{{- else if .Description -}}
+  {{- $more = ne (strings.TrimSpace .Plain) "" -}}
+{{- else -}}
+  {{- $more = gt (len (strings.TrimSpace .Plain)) (len (strings.TrimSpace ($s.html | plainify | htmlUnescape))) -}}
+{{- end -}}
+{{- $id := replace (strings.TrimPrefix (printf "%s/" $root.Path) .Path) "/" "-" | anchorize -}}
+<li class="faq-item" id="{{ $id }}">
+  <h3 class="faq-q"><span class="faq-mark" aria-hidden="true">Q</span><span class="faq-q-text">{{ .LinkTitle }}</span></h3>
+  {{ with $s.html }}<div class="faq-a prose">{{ . }}</div>{{ end }}
+  {{- if $more }}
+  <p class="faq-more"><a href="{{ .RelPermalink }}">{{ i18n "faq.more" }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a></p>
+  {{- end }}
+</li>
+{{- end -}}

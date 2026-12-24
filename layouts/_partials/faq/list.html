@@ -1,0 +1,51 @@
+{{- /*
+The list of an FAQ folder, or of one kind of questions (a subfolder directly
+below it). The questions are in the order of the sidebar (weight), not by date,
+and all on one page: an FAQ is read as one page.
+
+  - the FAQ folder: the questions placed directly in it, then one block per
+    kind, with links to the blocks at the top;
+  - a kind: its own questions (subfolders below it included), and the way back.
+
+Called with (dict "page" . "root" <FAQ folder>) from faq.section.html and
+section.html. The right-hand table of contents is left out by those templates.
+*/ -}}
+{{- $page := .page -}}
+{{- $root := .root -}}
+{{- $isRoot := eq $page.Path $root.Path -}}
+<article class="doc faq">
+  {{ partial "breadcrumbs.html" $page }}
+  <h1 class="doc-title">{{ $page.Title }}</h1>
+  {{ with $page.Params.lead | default $page.Description }}<p class="doc-lead">{{ . | markdownify }}</p>{{ end }}
+  {{ with partial "render-content.html" $page }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if $isRoot }}
+    {{- $kinds := slice }}
+    {{- range $root.Sections.ByWeight }}{{ if .RegularPagesRecursive }}{{ $kinds = $kinds | append . }}{{ end }}{{ end }}
+    {{- with $kinds }}
+  <nav class="faq-kinds" aria-label="{{ i18n "faq.kinds" }}">
+      {{- range . }}
+    <a class="faq-kind" href="#{{ path.Base .Path | anchorize }}">{{ .LinkTitle }}<span class="faq-count">{{ len .RegularPagesRecursive }}</span></a>
+      {{- end }}
+  </nav>
+    {{- end }}
+    {{- with $root.RegularPages.ByWeight }}
+  <section class="faq-group">
+    <ul class="faq-items">{{ range . }}{{ partial "faq/item.html" (dict "page" . "root" $root) }}{{ end }}</ul>
+  </section>
+    {{- end }}
+    {{- range $kinds }}
+  <section class="faq-group" id="{{ path.Base .Path | anchorize }}">
+    <h2 class="faq-kind-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+    <ul class="faq-items">{{ range .RegularPagesRecursive.ByWeight }}{{ partial "faq/item.html" (dict "page" . "root" $root) }}{{ end }}</ul>
+  </section>
+    {{- end }}
+  {{- else }}
+    {{- with $page.RegularPagesRecursive.ByWeight }}
+  <section class="faq-group">
+    <ul class="faq-items">{{ range . }}{{ partial "faq/item.html" (dict "page" . "root" $root) }}{{ end }}</ul>
+  </section>
+    {{- end }}
+  <p class="faq-back"><a href="{{ $root.RelPermalink }}">{{ i18n "faq.back" (dict "title" $root.LinkTitle) }}</a></p>
+  {{- end }}
+  {{ partial "footer.html" $page }}
+</article>

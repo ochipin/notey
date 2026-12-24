@@ -1,0 +1,15 @@
+{{- /*
+Returns the FAQ folder this page belongs to, or false.
+
+A folder becomes an FAQ folder when its _index.md asks for the faq layout
+(layout: faq). Everything below it belongs to it: its subfolders are kinds of
+questions, its pages are questions. Called with a page.
+
+The folder closest to the top wins (as in news/root.html).
+*/ -}}
+{{- $root := false -}}
+{{- if and .IsSection (eq .Layout "faq") -}}{{- $root = . -}}{{- end -}}
+{{- range .Ancestors -}}
+  {{- if and .IsSection (eq .Layout "faq") -}}{{- $root = . -}}{{- end -}}
+{{- end -}}
+{{- return $root -}}

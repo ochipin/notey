@@ -1,6 +1,9 @@
+{{- /* Body text: Noto Sans JP. Display (--font-display: the hero title, the site name in the header, the title in
+     the large news panel): M PLUS Rounded 1c, extra bold only. Code: Source Code Pro. Until 2026-12-25 the body
+     text was Murecho; it read thin in cards and small text. */ -}}
 {{ if site.Params.fonts.google | default true }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&family=M+PLUS+Rounded+1c:wght@800&family=Source+Code+Pro:wght@400;600&display=swap">
 {{ end }}
 {{ with site.Params.favicon | default "/favicon.png" }}<link rel="icon" href="{{ . | partial "site-url.html" }}">{{ end }}

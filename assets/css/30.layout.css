@@ -16,7 +16,7 @@
 .brand-mark { flex: none; border-radius: 6px; }
 .brand-name {
   min-width: 0; overflow: hidden; text-overflow: ellipsis;
-  font-size: var(--step-1); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+  font-family: var(--font-display); font-size: var(--step-1); font-weight: 800; letter-spacing: 0; white-space: nowrap;
 }
 .brand-ver {
   flex: none; white-space: nowrap;

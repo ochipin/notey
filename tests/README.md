@@ -57,6 +57,13 @@ covers `params.news.newDays` and `newBy`. It also reads the sample site
 of its own, because Hugo cuts the article there even inside inline code. Whether "NEW" is shown is decided in
 the browser and is not part of this check.
 
+The FAQ check (`python3 scripts/check-faq.py`) needs only Hugo and Python.
+It builds an FAQ folder (`layout: faq`) in one and in two languages and reads
+the generated HTML: the questions in the order of their weights, the short
+answer (above `<!--more-->`, else the description, else the first paragraph),
+the link to a question's page only when the page has more, the kinds, the
+way back, and the sidebar.
+
 The relative link check (`python3 scripts/check-relative-links.py`) needs only
 Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to
 the same place wherever the content is shown: the fixture prints an article's

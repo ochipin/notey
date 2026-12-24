@@ -4,7 +4,9 @@
        on every one of them. There it lists the categories only, each a link
        to its list with the number of articles; the articles are reached from
        the lists. */}}
-  {{- $news := partial "news/root.html" .Node }}
+  {{- /* An FAQ folder does the same: its questions are long, and they are all
+       on its list. It lists the kinds of questions only. */}}
+  {{- $news := or (partial "news/root.html" .Node) (partial "faq/root.html" .Node) }}
   {{- range .Node.Pages.ByWeight }}
     {{- if and $news .IsSection }}
       <li>

@@ -1,5 +1,8 @@
 :root {
-  --font-sans: "Murecho", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-sans: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  /* Display: the few places that should stand out (hero title, site name in the header, title of the large news
+     panel). Without the web font it falls back to the body font. M PLUS Rounded 1c has no weight 600: use 800. */
+  --font-display: "M PLUS Rounded 1c", var(--font-sans);
   --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --maxw: 1460px;

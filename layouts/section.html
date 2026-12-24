@@ -2,8 +2,13 @@
   {{- /* A folder below a news folder (a category) shows the news list, without
        a setting of its own. See news.section.html and _partials/news/. */}}
   {{- $news := partial "news/root.html" . }}
+  {{- /* A folder below an FAQ folder (a kind of questions) shows the list of its
+       questions. See faq.section.html and _partials/faq/. */}}
+  {{- $faq := partial "faq/root.html" . }}
   {{- if $news }}
   {{ partial "news/list.html" (dict "page" . "root" $news) }}
+  {{- else if $faq }}
+  {{ partial "faq/list.html" (dict "page" . "root" $faq) }}
   {{- else }}
   <article class="doc">
     {{ partial "breadcrumbs.html" . }}
@@ -33,4 +38,4 @@
   {{- end }}
 {{ end }}
 
-{{ define "aside" }}{{ if not (partial "news/root.html" .) }}{{ partial "toc.html" . }}{{ end }}{{ end }}
+{{ define "aside" }}{{ if not (or (partial "news/root.html" .) (partial "faq/root.html" .)) }}{{ partial "toc.html" . }}{{ end }}{{ end }}

@@ -1,0 +1,35 @@
+/* ---- FAQ (layout: faq): the list of questions of a folder ----
+   Every page below the folder is one question. The list shows the question, the short answer (the text above
+   <!--more-->) and, when the page has more, a link to it. The answers stay open: an FAQ is searched with Ctrl+F.
+   See layouts/_partials/faq/. */
+.faq-kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
+.faq-kind {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-soft);
+  font-size: var(--step--1); font-weight: 600;
+}
+.faq-kind:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.faq-count { color: var(--ink-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.faq-group { margin-top: 2rem; scroll-margin-top: calc(var(--hdr-h) + 1rem); }
+.prose .faq-kind-title, .faq-kind-title { margin: 0 0 0.75rem; padding: 0; border: 0; font-size: var(--step-2); }
+.faq-kind-title a { color: inherit; }
+.faq-kind-title a:hover { color: var(--accent-ink); text-decoration: none; }
+.faq-items { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.faq-item { padding: 1.1rem 1.25rem 1.15rem; scroll-margin-top: calc(var(--hdr-h) + 1rem); }
+.faq-item + .faq-item { border-top: 1px solid var(--border); }
+.prose .faq-q, .faq-q { display: flex; align-items: flex-start; gap: 0.7rem; margin: 0; font-size: var(--step-1); font-weight: 700; line-height: 1.5; letter-spacing: 0; }
+.faq-mark {
+  flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-top: 0.02rem; border-radius: 50%;
+  background: var(--accent-wash); color: var(--accent-ink); border: 1px solid var(--accent-line);
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+}
+.faq-q-text { min-width: 0; overflow-wrap: anywhere; }
+.faq-a { margin: 0.45rem 0 0 2.3rem; color: var(--ink-soft); }
+.faq-a > :first-child { margin-top: 0; }
+.faq-a > :last-child { margin-bottom: 0; }
+.faq-more { margin: 0.6rem 0 0 2.3rem; font-size: var(--step--1); font-weight: 700; }
+.faq-more a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--accent-ink); }
+.faq-more a:hover { color: var(--accent-hover); }
+/* The way back to the list: below the questions of one kind, and below a question's own page. */
+.faq-back { margin: 1.5rem 0 0; text-align: center; font-size: var(--step--1); font-weight: 700; }
+.faq-back a { color: var(--accent-ink); }

@@ -130,7 +130,7 @@ a.news-page:hover { background: var(--surface-2); color: var(--ink); text-decora
 .news-latest .news-feature > .news-feature-more { margin-top: auto; }
 .news-feature .news-meta, .news-feature .news-date { color: var(--news-feature-ink); }
 .news-feature .news-cat { background: transparent; color: var(--news-feature-ink); box-shadow: inset 0 0 0 1px var(--news-feature-line); }
-.prose .news-feature-title, .news-feature-title { margin: 0; font-size: var(--step-3); line-height: 1.35; letter-spacing: -0.01em; }
+.prose .news-feature-title, .news-feature-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: var(--step-3); line-height: 1.35; letter-spacing: 0; }
 .news-feature-title a, .news-feature-more { color: var(--news-feature-ink); }
 .news-feature-body { font-size: var(--step-0); }
 .news-feature-body > * { margin: 0; }

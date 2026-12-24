@@ -1,0 +1,13 @@
+{{- /*
+The list of an FAQ folder: content/<folder>/_index.md with "layout: faq".
+Every page below it is one question: its title is the question, the text
+above <!--more--> the short answer shown in the list, the rest the details on
+the page itself. Its subfolders (the kinds of questions) need no setting of
+their own; section.html shows the list of one kind for them. The file name
+ends in ".section" so that the layout only applies to folders.
+
+No "aside" block: the list has no table of contents.
+*/ -}}
+{{ define "main" }}
+  {{ partial "faq/list.html" (dict "page" . "root" (partial "faq/root.html" .)) }}
+{{ end }}

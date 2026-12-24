@@ -40,7 +40,7 @@
 .lp-eyebrow .icon { flex: none; font-size: 0.85em; }
 .lp-title {
   margin: 0; font-size: clamp(2.35rem, 5.2vw, 3.75rem);
-  font-weight: 700; letter-spacing: -0.03em; line-height: 1.18;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
 }
 .lp-title em { font-style: normal; color: var(--accent-ink); }
 .lp-lead { margin: 1.1rem 0 0; font-size: var(--step-1); color: var(--ink-soft); max-width: 40ch; }

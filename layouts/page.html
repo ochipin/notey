@@ -15,6 +15,10 @@
       {{ partial "render-content.html" . }}
     </div>
     {{ partial "prev-next.html" . }}
+    {{- /* A page below an FAQ folder is a question: an ordinary page, with the way back to the list. See _partials/faq/. */}}
+    {{- with partial "faq/root.html" . }}
+    <p class="faq-back"><a href="{{ .RelPermalink }}">{{ i18n "faq.back" (dict "title" .LinkTitle) }}</a></p>
+    {{- end }}
     {{ partial "footer.html" . }}
   </article>
   {{- end }}
