@@ -1,0 +1,18 @@
+schema_version: 1
+usage: |
+  {{< timeline open=true >}}
+  {{< event time="12/24 17:00" status="予定" >}}
+  12/25 の 9:00 から 12:00 まで、点検を行います。
+  {{< /event >}}
+  {{< event time="12/25 9:00" status="点検中" kind="warning" >}}
+  点検を始めました。状態は、次のコマンドで確認できます。
+
+  ```bash
+  systemctl status example
+  ```
+  {{< /event >}}
+  {{< /timeline >}}
+snippet: |
+  {{< event time="12:00" status="対応中" >}}
+  ここに、経過を書きます。
+  {{< /event >}}

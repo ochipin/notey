@@ -11,7 +11,7 @@
 - **モバイル** — 左からのドロワー、スクリム、リンク選択で自動クローズ
 - **画像** — 段幅に自動リサイズ + WebP srcset + 遅延読み込み + クリックで拡大ライトボックス
 - **コードブロック** — 言語ラベル、タイトル、コピーボタン、Chroma のライト/ダーク配色
-- **ショートコード** — 注意書き・カード・タブ・手順・動画に加え、ヒーロー・段組み・ボタン・フォルダの新着など全23種類
+- **ショートコード** — 注意書き・カード・タブ・手順・動画に加え、ヒーロー・段組み・ボタン・フォルダの新着・タイムラインなど全25種類
 - **Mermaid** — v12.0.0 を同梱し、図のあるページだけローカルから遅延読み込み
 - **数式** — LaTeX 記法を Hugo 内蔵の KaTeX でビルド時に描画。CSS・フォントも同梱
 - **OG 画像** — 背景画像とフォントを配置するとページごとに自動生成、または既定画像
@@ -329,6 +329,49 @@ title: "パスワードを忘れました"
 - **サイドバー**: FAQ のフォルダでは、質問を並べず、種類と件数だけを表示します。
 - 一覧の質問には、`#login-password`（種類のフォルダ名-記事のファイル名）の形でリンクできます。
 
+## タイムライン
+
+障害の対応状況や、作業の進み具合のような「経過」を、時刻つきで並べて表示します。`timeline` の中に、1 件ごとに `event` を書きます。
+
+```markdown
+{{< timeline >}}
+{{< event time="10:52" status="発生" >}}
+共有フォルダで、ファイルの書き込みが遅くなっています。
+{{< /event >}}
+{{< event time="11:10" status="調査中" >}}
+原因を調査しています。
+{{< /event >}}
+{{< event time="12:40" status="復旧" >}}
+復旧しました。通常どおり利用できます。
+{{< /event >}}
+{{< /timeline >}}
+```
+
+- **並び順**: 時刻（`time`）の新しいものが、上に並びます。新しい経過は、下に書き足しても、上に書き足しても、同じ表示になります。
+- **最新**: いちばん新しい 1 件を、「最新」として大きく表示します。それより前の経過は、「これまでの経過（○ 件）を表示」のボタンの中にたたみます（JavaScript は使いません）。`{{< timeline open=true >}}` と書くと、たたまずに全部を表示します。
+- **時刻の書き方**: `time` は、`11:50`・`12/25 11:50`・`2026-12-25 11:50`・`2026-12-25T02:50:00Z` など、好きな書き方で書けます。並べ替えは、日付として読むのではなく、`time` の中の数字を、左から順に比べます。そのため、同じ `timeline` の中では、時刻を同じ書き方にそろえてください。
+  - 書き方がそろっていないとき（`11:50` と `12/25 11:50` が混ざっている・`time` の無い `event` がある）は、並べ替えずに、書いた順のまま表示し、Hugo が警告を出します。
+  - 年を書かずに年をまたぐとき（`12/31 23:50` と `1/1 0:10`）と、午前・午後で書くときは、正しく並びません。年から書くか、`{{< timeline sort=false >}}` で並べ替えを止めて、新しいものを上に書いてください。
+  - 同じ時刻の `event` は、新しい側に書いたほうを、上に表示します。
+- **状態と色**: `status` は、状態を表す短い言葉です（色つきの札になります）。色は、`kind` で決めます。名前と色は、ノート枠と同じです。`kind` を省くと、`status` の言葉から決めます。
+
+  | `kind` | 色 | `kind` を省いたときに、この色になる `status` |
+  |---|---|---|
+  | `danger` | 赤系 | 発生・障害・停止・中断（outage・incident・down） |
+  | `warning` | 橙系 | 調査中・対応中・作業中・監視中・一部復旧（investigating・identified・in progress・monitoring） |
+  | `tips` | 緑系 | 復旧・解決・完了・再開（resolved・restored・done・completed） |
+  | `info` | 青系 | お知らせ・予定・開始・更新（notice・scheduled・started・update） |
+  | （なし） | 灰色 | それ以外の言葉・`status` を書かないとき |
+
+  ```markdown
+  {{< event time="11:50" status="切り分け中" kind="warning" >}}
+  原因を特定しました。
+  {{< /event >}}
+  ```
+
+- **本文**: `event` の本文は Markdown です。コード・箇条書き・ノート枠などのショートコードも書けます。`timeline` の中の、`event` の外に書いた文字は、表示しません。
+- `event` を `timeline` の外に書くと、その 1 件だけを表示します（「最新」は付きません）。
+
 ## 画像の生成ファイル名
 
 本文画像を縮小・WebP 化するときは、加工用のコピーを `img/<画像内容から作った32桁のID>.<拡張子>` に置いてから処理します。公開する加工画像と Hugo の画像キャッシュが、元の長いファイル名や深いフォルダー階層を引き継がないようにしています。同名でも画像内容が違えば別の生成名になり、同一内容の画像は加工結果を共有できます。元画像・Markdown の参照・ライトボックスで開く原寸画像は変更しません。
@@ -552,14 +595,14 @@ GitHub 専用の機能ではなく、指定した `editURL` にコンテンツ�
 
 ## HuPongo のショートコード補完
 
-`layouts/_shortcodes/` の全23種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
+`layouts/_shortcodes/` の全25種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
 
-- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`checklist`、`column`、`columns`、`command`、`danger`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`tips`、`video`、`warning`
+- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`checklist`、`column`、`columns`、`command`、`danger`、`event`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`timeline`、`tips`、`video`、`warning`
 - `<名前>.html` の先頭 Hugo コメント: 説明と `@param` による引数の案内。
 - `hupongo/shortcodes/<名前>.yaml`: `schema_version: 1`、詳細に表示する `usage`、選択時に挿入する `snippet`。
 - `hupongo/shortcodes/<名前>.preview.png`: 同じ使用例を Notey の CSS・JavaScript・Material Symbols アイコンフォントで描画した、ライト配色の見本。
 
-HuPongo の本文で `{{<` を入力し、候補の詳細を開くと確認できます。`card-grid`・`columns`・`specs`・`tab` のひな形は、子要素を含みます。`spec` の候補には親の `specs` も含めています。`column` は `columns` の内側に挿入してください。`card` と `column` の本文には Markdown を使えます。既存の `card` や `columns` に書いた `<p>`・`<div>` などの HTML も引き続き利用できます。
+HuPongo の本文で `{{<` を入力し、候補の詳細を開くと確認できます。`card-grid`・`columns`・`specs`・`tab`・`timeline` のひな形は、子要素を含みます。`spec` の候補には親の `specs` も含めています。`column` は `columns` の内側に、`event` は `timeline` の内側に挿入してください。`card` と `column` の本文には Markdown を使えます。既存の `card` や `columns` に書いた `<p>`・`<div>` などの HTML も引き続き利用できます。
 
 `video` の `/media/demo.webm` と `/media/demo-poster.png` は置き換え用の見本パスです。動画ファイルは同梱していないので、実際の動画・画像を `static/media/` などに配置してパスを変更してください。プレビュー画像のデモ映像は説明用に作成したものです。
 

@@ -1,0 +1,12 @@
+{{- /* The markup of one event: time, mark, labels and text. Expects
+     time, status, kind, html and, for the newest one, latest. */ -}}
+<div class="timeline-event timeline-event--{{ .kind }}{{ if .latest }} timeline-event--latest{{ end }}">
+  <div class="timeline-time">{{ .time }}</div>
+  <div class="timeline-mark" aria-hidden="true"></div>
+  <div class="timeline-body">
+    {{- if or .status .latest }}
+    <p class="timeline-tags">{{ with .status }}<span class="timeline-status">{{ . }}</span>{{ end }}{{ if .latest }}<span class="timeline-latest">{{ i18n "timeline.latest" }}</span>{{ end }}</p>
+    {{- end }}
+    <div class="timeline-text prose">{{ .html }}</div>
+  </div>
+</div>

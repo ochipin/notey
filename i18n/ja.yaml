@@ -75,6 +75,10 @@ faq:
   kinds: "質問の種類"
   more: "詳しく見る"
   back: "「{{ .title }}」の一覧へ戻る"
+timeline:
+  latest: "最新"
+  show: "これまでの経過（{{ .count }} 件）を表示"
+  hide: "これまでの経過を隠す"
 error:
   404_title: "ページが見つかりません"
   404_description: "URL が変更または削除された可能性があります。検索から目的のページを探してください。"

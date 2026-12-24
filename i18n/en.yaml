@@ -77,6 +77,10 @@ faq:
   kinds: "Kinds of questions"
   more: "Read more"
   back: "Back to {{ .title }}"
+timeline:
+  latest: "Latest"
+  show: "Show earlier updates ({{ .count }})"
+  hide: "Hide earlier updates"
 error:
   404_title: "Page not found"
   404_description: "The page may have moved or been removed. Try searching for it."

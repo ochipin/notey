@@ -1,0 +1,57 @@
+{{- /*
+The events have run before this template and left their parts in the store
+(blocks/event.html), keyed by their position: ranging over the map gives the
+written order. Text between the events is not shown.
+
+Order: the newest first, by the time. The times are free text ("11:50",
+"12/25 11:50", "2026-12-25T11:50"), so they are not parsed as dates: the
+numbers in them are compared from the left, each padded to the same width.
+That is right whenever all events write the time the same way. When they do
+not (a different count of numbers, or no number at all), the order cannot be
+trusted: the events stay as written, with a warning. sort=false asks for the
+written order.
+
+Events with the same time: the later one is the one written nearer to the
+newest end. Which end that is, is read from the first and the last event.
+
+The newest event stays in view. The others go into a <details>, so they open
+without JavaScript, unless open=true.
+*/ -}}
+{{- $events := slice -}}
+{{- $counts := slice -}}
+{{- range $ordinal, $event := .Store.Get "notey-timeline-events" | default dict -}}
+  {{- $numbers := findRE `[0-9]+` $event.time -}}
+  {{- $key := "" -}}
+  {{- range $numbers }}{{ $key = print $key (substr (print "000000000000" .) -12) }}{{ end -}}
+  {{- $counts = $counts | append (len $numbers) -}}
+  {{- $events = $events | append (merge $event (dict "key" $key "ordinal" (int (strings.TrimLeft "0" $ordinal | default "0")))) -}}
+{{- end -}}
+{{- $sort := ne (lower (printf "%v" (.Get "sort"))) "false" -}}
+{{- if and $sort (gt (len $events) 1) -}}
+  {{- $counts = uniq $counts -}}
+  {{- if or (gt (len $counts) 1) (eq (index $counts 0) 0) -}}
+    {{- warnf "timeline: the times of the events are not written the same way, so the events are shown as written (%s)" .Position -}}
+  {{- else -}}
+    {{- $newestFirst := gt (index $events 0).key (index $events (sub (len $events) 1)).key -}}
+    {{- $keyed := slice -}}
+    {{- range $events -}}
+      {{- $tie := cond $newestFirst (sub 999999 .ordinal) .ordinal -}}
+      {{- $keyed = $keyed | append (merge . (dict "key" (printf "%s%06d" .key $tie))) -}}
+    {{- end -}}
+    {{- $events = sort $keyed "key" "desc" -}}
+  {{- end -}}
+{{- end -}}
+{{- $open := eq (lower (printf "%v" (.Get "open"))) "true" -}}
+<div class="timeline">
+  {{- range first 1 $events }}{{ partial "timeline/event.html" (merge . (dict "latest" true)) }}{{ end }}
+  {{- with after 1 $events }}
+  {{- if $open }}
+  <div class="timeline-rest">{{ range . }}{{ partial "timeline/event.html" . }}{{ end }}</div>
+  {{- else }}
+  <details class="timeline-more">
+    <summary class="timeline-toggle"><span class="timeline-toggle-show">{{ i18n "timeline.show" (dict "count" (len .)) }}</span><span class="timeline-toggle-hide">{{ i18n "timeline.hide" }}</span></summary>
+    <div class="timeline-rest">{{ range . }}{{ partial "timeline/event.html" . }}{{ end }}</div>
+  </details>
+  {{- end }}
+  {{- end }}
+</div>

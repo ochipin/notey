@@ -1,0 +1,43 @@
+{{- /*
+One update of a timeline. Inside a timeline it prints nothing itself: it hands
+its parts to the parent, which decides the order and which event is the newest
+(blocks/timeline.html). The key is the position among the parent's children,
+so the events come out in the written order, and rendering the page a second
+time replaces the same entries instead of adding them again.
+
+Anywhere else it is shown as it is, as a timeline of one event.
+
+The color follows kind. Its names are those of the note boxes (info, tips,
+warning, danger), so there is one set of names to remember. Without kind the
+color follows the status, from the words below; any other word is gray.
+*/ -}}
+{{- $words := dict
+  "発生" "danger" "障害" "danger" "停止" "danger" "中断" "danger"
+  "調査中" "warning" "対応中" "warning" "作業中" "warning" "監視中" "warning" "一部復旧" "warning"
+  "復旧" "tips" "解決" "tips" "完了" "tips" "再開" "tips"
+  "お知らせ" "info" "予定" "info" "開始" "info" "更新" "info"
+  "outage" "danger" "incident" "danger" "down" "danger"
+  "investigating" "warning" "identified" "warning" "in progress" "warning" "monitoring" "warning"
+  "resolved" "tips" "restored" "tips" "done" "tips" "completed" "tips"
+  "notice" "info" "scheduled" "info" "started" "info" "update" "info" -}}
+{{- $time := printf "%v" (.Get "time" | default "") | strings.TrimSpace -}}
+{{- $status := printf "%v" (.Get "status" | default "") | strings.TrimSpace -}}
+{{- $kind := printf "%v" (.Get "kind" | default "") | strings.TrimSpace | lower -}}
+{{- if not $kind -}}
+  {{- $kind = index $words (lower $status) | default "plain" -}}
+{{- else if not (in (slice "info" "tips" "warning" "danger") $kind) -}}
+  {{- errorf "event: kind must be info, tips, warning or danger (%s)" .Position -}}
+{{- end -}}
+{{- $body := partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) -}}
+{{- $event := dict "time" $time "status" $status "kind" $kind "html" $body -}}
+{{- $html := "" -}}
+{{- with .Parent -}}
+  {{- if eq .Name "timeline" -}}
+    {{- .Store.SetInMap "notey-timeline-events" (printf "%06d" $.Ordinal) $event -}}
+  {{- else -}}
+    {{- $html = printf `<div class="timeline">%s</div>` (partial "timeline/event.html" $event) -}}
+  {{- end -}}
+{{- else -}}
+  {{- $html = printf `<div class="timeline">%s</div>` (partial "timeline/event.html" $event) -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

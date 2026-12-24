@@ -1,0 +1,9 @@
+{{/*
+経過を、タイムラインで表示します（障害の対応状況・作業の進み具合など）。中に、1 件ごとに event を書きます。時刻（time）の新しいものが上に並び、いちばん新しい 1 件を「最新」として大きく表示します。それより前の経過は、「これまでの経過」のボタンの中にたたみます。
+
+@param {bool} [open=false] true にすると、たたまずに全部を表示します。
+@param {bool} [sort=true] false にすると、並べ替えずに、書いた順のまま表示します（いちばん上に書いたものが「最新」）。並べ替えは、time の中の数字を左から比べるので、すべての event で、時刻を同じ書き方にしてください（「11:50」と「12/25 11:50」を混ぜない）。書き方がそろっていないときも、書いた順のまま表示します。
+*/}}
+{{- $inner := .InnerDeindent -}}
+{{- $html := partial "shortcodes/blocks/timeline.html" . -}}
+{{- partial "shortcodes/emit.html" (dict "shortcode" . "html" $html) -}}

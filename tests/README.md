@@ -64,6 +64,17 @@ answer (above `<!--more-->`, else the description, else the first paragraph),
 the link to a question's page only when the page has more, the kinds, the
 way back, and the sidebar.
 
+The timeline check (`python3 scripts/check-timeline.py`) needs only Hugo and
+Python. It builds pages with the `timeline` and `event` shortcodes in one and
+in two languages and reads the generated HTML: the events newest first however
+they were written, with the numbers of the time compared as numbers, events
+with the same time, times that cannot be compared (the written order and a
+warning from Hugo), `sort=false`, the newest event and the fold of the earlier
+ones with their count, `open=true`, the color from `kind` or from the status
+word, time and status written as text, Markdown and other shortcodes in an
+event, an event outside a timeline, a timeline inside another shortcode, and
+that a wrong `kind` stops the build.
+
 The relative link check (`python3 scripts/check-relative-links.py`) needs only
 Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to
 the same place wherever the content is shown: the fixture prints an article's

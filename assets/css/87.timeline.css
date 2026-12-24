@@ -1,0 +1,60 @@
+/* ---- Timeline (the timeline / event shortcodes): updates, newest first ---- */
+.timeline { margin: 1.5rem 0; }
+.timeline-event {
+  --tl-ink: var(--ink-soft); --tl-wash: var(--surface-2); --tl-line: var(--border-strong); --tl-dot: var(--border-strong);
+  display: grid; grid-template-columns: 3.6rem 1.1rem minmax(0, 1fr); column-gap: 0.6rem; align-items: start;
+}
+/* The kinds carry the names and the colors of the note boxes (info, tips, warning, danger). */
+.timeline-event--tips { --tl-ink: var(--ok); --tl-wash: var(--ok-wash); --tl-dot: var(--ok); }
+.timeline-event--warning { --tl-ink: var(--warn); --tl-wash: var(--warn-wash); --tl-dot: var(--warn); }
+.timeline-event--danger { --tl-ink: var(--danger); --tl-wash: var(--danger-wash); --tl-dot: var(--danger); }
+.timeline-event--info { --tl-ink: var(--accent-ink); --tl-wash: var(--accent-wash); --tl-dot: var(--accent); }
+.timeline-time { padding-top: 0.1rem; color: var(--ink); font-size: var(--step--1); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.timeline-mark { position: relative; align-self: stretch; }
+.timeline-mark::before {
+  content: ""; position: absolute; left: 50%; top: 0.3rem; width: 0.65rem; height: 0.65rem; margin-left: -0.325rem;
+  border-radius: 50%; background: var(--border-strong);
+}
+/* The line down to the next event. */
+.timeline-rest .timeline-event:not(:last-child) .timeline-mark::after {
+  content: ""; position: absolute; left: 50%; top: 1.25rem; bottom: -0.1rem; width: 2px; margin-left: -1px; background: var(--border);
+}
+.timeline-body { min-width: 0; padding-bottom: 1.1rem; }
+.prose .timeline-tags, .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.35rem; }
+.timeline-status, .timeline-latest {
+  display: inline-flex; align-items: center; padding: 0.08rem 0.5rem; border-radius: 6px;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.5;
+}
+.timeline-status { background: var(--tl-wash); color: var(--tl-ink); }
+.timeline-latest { background: var(--ink); color: var(--bg); }
+/* Blocks in the text of an event (code, lists, note boxes) keep a small gap, smaller than in the page. */
+.timeline .timeline-text > * { margin-top: 0.6rem; margin-bottom: 0.6rem; }
+.timeline .timeline-text > :first-child { margin-top: 0; }
+.timeline .timeline-text > :last-child { margin-bottom: 0; }
+/* A .prose below .doc gets a top margin of its own: not here, the text follows its labels. */
+.timeline .timeline-text { margin: 0; color: var(--ink-soft); }
+
+/* The newest event: a larger mark and a tinted panel in the color of its kind. */
+.timeline-event--latest .timeline-time { padding-top: 0.85rem; }
+.timeline-event--latest .timeline-mark::before { top: 0.85rem; width: 0.95rem; height: 0.95rem; margin-left: -0.475rem; background: var(--tl-dot); box-shadow: 0 0 0 3px var(--tl-wash); }
+.timeline-event--latest .timeline-body { padding: 0.85rem 1.1rem 0.95rem; border-radius: var(--radius); background: var(--tl-wash); }
+.timeline-event--latest.timeline-event--plain .timeline-body { border: 1px solid var(--border); }
+.timeline-event--latest .timeline-status { background: color-mix(in oklch, var(--tl-ink) 16%, transparent); }
+.timeline-event--latest .timeline-text { color: var(--ink); }
+
+/* "Earlier updates": a <details>, so it opens without JavaScript. */
+.timeline-more { margin-top: 1rem; }
+.timeline-toggle {
+  display: inline-flex; align-items: center; margin-left: 5.3rem; padding: 0.45rem 1rem; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--accent-ink);
+  font-size: var(--step--1); font-weight: 700; cursor: pointer; list-style: none;
+}
+.timeline-toggle::-webkit-details-marker { display: none; }
+.timeline-toggle:hover { background: var(--surface-2); }
+.timeline-more[open] .timeline-toggle-show, .timeline-more:not([open]) .timeline-toggle-hide { display: none; }
+.timeline-rest { margin-top: 1.25rem; }
+.timeline > .timeline-rest { margin-top: 1rem; }
+@container (max-width: 30rem) {
+  .timeline-event { grid-template-columns: 3rem 1rem minmax(0, 1fr); column-gap: 0.4rem; }
+  .timeline-toggle { margin-left: 0; }
+}

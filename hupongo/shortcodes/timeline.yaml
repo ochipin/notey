@@ -1,0 +1,22 @@
+schema_version: 1
+usage: |
+  {{< timeline open=true >}}
+  {{< event time="10:52" status="発生" >}}
+  共有フォルダで、ファイルの書き込みが遅くなっています。
+  {{< /event >}}
+  {{< event time="11:10" status="調査中" >}}
+  原因を調査しています。
+  {{< /event >}}
+  {{< event time="12:40" status="復旧" >}}
+  復旧しました。通常どおり利用できます。
+  {{< /event >}}
+  {{< /timeline >}}
+snippet: |
+  {{< timeline >}}
+  {{< event time="10:00" status="発生" >}}
+  ここに、最初の経過を書きます。
+  {{< /event >}}
+  {{< event time="11:00" status="復旧" >}}
+  ここに、新しい経過を書き足します。
+  {{< /event >}}
+  {{< /timeline >}}

@@ -1,0 +1,10 @@
+{{/*
+タイムライン（timeline）の 1 件です。timeline の内側に書きます。本文には Markdown を使えます（コード・箇条書き・ノート枠なども）。
+
+@param {string} [time] 時刻。「11:50」「12/25 11:50」「2026-12-25 11:50」など、好きな書き方で書けます。同じ timeline の中では、同じ書き方にそろえてください（並べ替えに使います）。
+@param {string} [status] 状態を表す短い言葉（発生・調査中・対応中・復旧など）。色つきの札で表示します。
+@param {string} [kind] 色。info は青系、tips は緑系、warning は橙系、danger は赤系で、ノート枠（info・tips・warning・danger）と同じ色です。省略すると、status の言葉から決めます（発生・障害は赤、調査中・対応中は橙、復旧・完了は緑、予定・お知らせは青など）。当てはまる言葉が無ければ灰色です。
+*/}}
+{{- $inner := .InnerDeindent -}}
+{{- $html := partial "shortcodes/blocks/event.html" . -}}
+{{- with $html }}{{ partial "shortcodes/emit.html" (dict "shortcode" $ "html" .) }}{{ end -}}
