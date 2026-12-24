@@ -15,6 +15,10 @@ sites and reads the generated HTML:
   - the news shortcode shows the newest article with the text above
     <!--more-->, else its description, else its first paragraph;
   - dates read the same in every language (2026.12.09 Wed);
+  - the wording does not call the articles "news": a news folder also holds
+    notes, guides or release logs. Links to the list are named after the
+    folder ("All in <folder title>", "Back to <folder title>"), with the title
+    written as text, not as HTML;
   - params.news.newDays / newBy change what "NEW" counts from.
 
 Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
@@ -176,7 +180,8 @@ def fixture(work, languages, cascade, news_params):
         write(work, "described/_index%s.md" % suffix, {"title": "Described" + mark, "layout": "news"})
         write(work, "described/one%s.md" % suffix, {"title": "With description" + mark, "date": stamp(last), "description": "The <description> text."}, "First paragraph.\n\nSecond paragraph.\n")
         write(work, "described/two%s.md" % suffix, {"title": "Second" + mark, "date": stamp(last - datetime.timedelta(days=1))}, "Body.\n")
-        write(work, "plain/_index%s.md" % suffix, {"title": "Plain" + mark, "layout": "news"})
+        # A title with characters that mean something in HTML: the links named after the folder must print it as text.
+        write(work, "plain/_index%s.md" % suffix, {"title": "Plain <b>& simple</b>" + mark, "layout": "news"})
         write(work, "plain/one%s.md" % suffix, {"title": "Without either" + mark, "date": stamp(last)}, "First paragraph.\n\nSecond paragraph.\n")
 
         write(work, "guides/_index%s.md" % suffix, {"title": "Guides" + mark})
@@ -193,6 +198,33 @@ def hrefs(nodes):
     return [n.attrs.get("href") for n in nodes]
 
 
+# The wording around a news folder (i18n/*.yaml, "news"). It must fit any folder of dated articles, so it
+# says "article" and names the folder by its title. Until 2026-12-25 it said "news" ("All news",
+# "Back to the news list"), which read wrong on a folder of technical notes shown on a home page.
+WORDS = {
+    "ja": {
+        "latest": "新着情報", "view_all": "「%s」の一覧", "recent": "これまでの記事", "view_past": "過去の記事をすべて見る",
+        "newer": "新しい記事", "older": "過去の記事", "prev": "前の記事", "next": "次の記事", "back": "「%s」の一覧へ戻る",
+        "categories": "カテゴリ", "pager": "ページ送り",
+    },
+    "en": {
+        "latest": "What's new", "view_all": "See all in %s", "recent": "Earlier articles", "view_past": "See all earlier articles",
+        "newer": "Newer", "older": "Older", "prev": "Previous article", "next": "Next article", "back": "Back to %s",
+        "categories": "Categories", "pager": "Pages",
+    },
+}
+
+
+def check_words(name, node):
+    """Nothing that readers see or hear in a news block calls the articles "news"."""
+    labels = [n.attrs.get("aria-label") or "" for n in node.walk()]
+    for text in [node.text()] + labels:
+        assert "お知らせ" not in text, "%s: the wording still says お知らせ: %r" % (name, text[:80])
+    # The titles of the fixture say "News" ("News", "News en"), and those are not wording: in English, look at the labels only.
+    for label in labels:
+        assert "news" not in label.lower(), "%s: a label still says news: %r" % (name, label)
+
+
 def check_list(name, public, root, items, total_alpha, total_beta, mark):
     """The list of the news folder: two pages of 20, newest first."""
     seen = []
@@ -204,6 +236,9 @@ def check_list(name, public, root, items, total_alpha, total_beta, mark):
         assert not doc.find("aside", "toc-col"), name + ": a list page has a table of contents"
         assert article.one("h1").text() == "News" + mark, name + ": list title"
 
+        words = WORDS["en" if mark else "ja"]
+        assert article.one("nav", "news-tabs").attrs.get("aria-label") == words["categories"], name + ": label of the category tabs"
+        check_words(name + " list", article)
         tabs = article.one("nav", "news-tabs").find("a", "news-tab")
         want_tabs = ["%s %d" % ("All" if mark else "すべて", len(items)), "Alpha%s %d" % (mark, total_alpha), "Beta%s %d" % (mark, total_beta)]
         assert [t.text() for t in tabs] == want_tabs, "%s: tabs %r, want %r" % (name, [t.text() for t in tabs], want_tabs)
@@ -230,6 +265,9 @@ def check_list(name, public, root, items, total_alpha, total_beta, mark):
         pager = article.find("nav", "news-pager")
         if pages > 1:
             links = pager[0].find("a")
+            assert pager[0].attrs.get("aria-label") == words["pager"], name + ": label of the pager"
+            steps = {a.attrs.get("rel"): a.text() for a in links if a.attrs.get("rel")}
+            assert steps == {rel: words[key] for rel, key in (("prev", "newer"), ("next", "older")) if rel in steps}, "%s: pager wording %r" % (name, steps)
             rels = {a.attrs.get("rel"): a.attrs.get("href") for a in links if a.attrs.get("rel")}
             assert ("prev" in rels) == (number > 1) and ("next" in rels) == (number < pages), "%s: pager on page %d: %r" % (name, number, rels)
             if number < pages:
@@ -313,10 +351,16 @@ def check_site(name, languages, cascade=False, news_params=None):
             cards = article.find("a", "pager-card")
             assert hrefs(cards) == [root + "/" + items[1][1]], "%s: the newest article links to the one before it only: %r" % (name, hrefs(cards))
             assert cards[0].attrs.get("rel") == "prev" and items[1][0].strftime("%Y.%m.%d") in cards[0].text(), name + ": older article"
+            words = WORDS["en" if mark else "ja"]
+            assert cards[0].one("span", "pager-dir").text().startswith(words["prev"] + " "), "%s: older article wording %r" % (name, cards[0].one("span", "pager-dir").text())
             assert article.one("p", "news-back").one("a").attrs.get("href") == root + "/news/", name + ": back to the list"
+            assert article.one("p", "news-back").text() == words["back"] % ("News" + mark), "%s: back wording %r" % (name, article.one("p", "news-back").text())
+            check_words(name + " article", article)
             # An article in the middle: older and newer by date, across categories.
             middle = page(public / Path(items[1][1]) / "index.html").one("article", "news-article")
             assert hrefs(middle.find("a", "pager-card")) == [root + "/" + items[2][1], root + "/" + items[0][1]], name + ": older and newer of the second article"
+            dirs = [c.one("span", "pager-dir").text() for c in middle.find("a", "pager-card")]
+            assert dirs[0].startswith(words["prev"] + " ") and dirs[1].startswith(words["next"] + " "), "%s: older and newer wording %r" % (name, dirs)
             assert not middle.one("p", "news-meta").find(None, "news-cat"), name + ": an article outside the categories has no category"
             last = page(public / Path(items[-1][1]) / "index.html").one("article", "news-article")
             assert hrefs(last.find("a", "pager-card")) == [root + "/" + items[-2][1]], name + ": the oldest article links to the newer one only"
@@ -334,6 +378,18 @@ def check_site(name, languages, cascade=False, news_params=None):
             assert hrefs(first.find("a", "news-recent-item")) == [root + "/" + a[1] for a in items[1:4]], name + ": three articles beside it"
             for link in (first.one("a", "news-latest-all"), first.one("a", "news-recent-all")):
                 assert link.attrs.get("href") == root + "/news/", name + ": link to the list"
+            assert first.one("h2", "news-latest-title").text() == words["latest"], "%s: heading of the block %r" % (name, first.one("h2", "news-latest-title").text())
+            assert first.one("a", "news-latest-all").text() == words["view_all"] % ("News" + mark), "%s: link to the list is named after the folder: %r" % (name, first.one("a", "news-latest-all").text())
+            assert first.one("p", "news-recent-title").text() == words["recent"], "%s: heading of the earlier articles %r" % (name, first.one("p", "news-recent-title").text())
+            assert first.one("a", "news-recent-all").text() == words["view_past"], "%s: link below the earlier articles %r" % (name, first.one("a", "news-recent-all").text())
+            for block in blocks:
+                check_words(name + " shortcode", block)
+            # Each block names its own folder; a title is written as text, whatever characters it has.
+            assert described.one("a", "news-latest-all").text() == words["view_all"] % ("Described" + mark), name + ": the second block names its own folder"
+            named = plain.one("a", "news-latest-all")
+            assert named.text() == words["view_all"] % ("Plain <b>& simple</b>" + mark) and not named.find("b"), "%s: a folder title with HTML characters: %r" % (name, named.text())
+            back = page(public / "plain" / "one" / "index.html").one("p", "news-back").one("a")
+            assert back.text() == words["back"] % ("Plain <b>& simple</b>" + mark) and not back.find("b"), "%s: back link of a folder title with HTML characters: %r" % (name, back.text())
             assert first.one("a", "news-feature-more").attrs.get("href") == root + "/" + items[0][1], name + ": read more"
             assert described.one("h2", "news-latest-title").text() == "Custom heading", name + ": title of the block"
             body = described.one("div", "news-feature-body")

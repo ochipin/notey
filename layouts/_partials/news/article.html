@@ -40,6 +40,6 @@ from page.html.
     {{ end }}
   </nav>
   {{- end }}
-  <p class="news-back"><a href="{{ $root.RelPermalink }}">{{ i18n "news.back" }}</a></p>
+  <p class="news-back"><a href="{{ $root.RelPermalink }}">{{ i18n "news.back" (dict "title" $root.LinkTitle) }}</a></p>
   {{ partial "footer.html" $page }}
 </article>

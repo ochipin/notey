@@ -3,6 +3,9 @@ The newest article of a news folder, large, with the ones before it beside it.
 A shortcode can do this (unlike the paged list): nothing here needs a second
 page. The folder is found by its path; a folder that is missing in this
 language or has no articles prints nothing.
+
+The link to the list is named after the folder ("See all in <title>"), not
+"All news": the folder may hold notes or guides just as well.
 */ -}}
 {{- $path := .Get "section" | default "/news" -}}
 {{- $count := int (.Get "count" | default 3) -}}
@@ -17,7 +20,7 @@ language or has no articles prints nothing.
 <section class="news-latest{{ if not $rest }} news-latest--single{{ end }}">
   <div class="news-latest-head">
     <h2 class="news-latest-title">{{ $.Get "title" | default (i18n "news.latest") }}</h2>
-    <a class="news-latest-all" href="{{ $root.RelPermalink }}">{{ i18n "news.view_all" }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+    <a class="news-latest-all" href="{{ $root.RelPermalink }}">{{ i18n "news.view_all" (dict "title" $root.LinkTitle) }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
   </div>
   <div class="news-latest-grid">
     <article class="news-feature">

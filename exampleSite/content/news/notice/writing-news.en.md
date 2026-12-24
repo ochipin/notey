@@ -87,6 +87,8 @@ Write this shortcode in the text of the home page (or any page).
 
 The newest article is shown in the large panel and the next 3 on the right. `count` changes how many are listed on the right, `title` changes the heading.
 
+It is not only for news. Any folder of articles you want newest first — technical notes, guides, a release log — works the same way: write that folder in `section`. The links to the list are named after the folder: with the title "Notes" they read "See all in Notes" and "Back to Notes".
+
 ## Settings for "NEW"
 
 "NEW" is shown for 30 days from the `date` of the article. Change it in the `hugo.yaml` of the site.
