@@ -23,7 +23,7 @@ params:
 {{< spec value="v0.173+" >}}Hugo（extended 不要）{{< /spec >}}
 {{< spec value="0" >}}npm 依存（ビルド不要）{{< /spec >}}
 {{< spec value="ja / en" >}}同梱の言語ファイル{{< /spec >}}
-{{< spec value="23" >}}ショートコード{{< /spec >}}
+{{< spec value="25" >}}ショートコード{{< /spec >}}
 {{< /specs >}}
 
 {{< section >}}

@@ -2,7 +2,7 @@
 draft: false
 title: "ショートコード"
 weight: 10
-description: "ノート・タブ・カード・折り畳み"
+description: "ノート・タブ・タイムライン・カード・折り畳み"
 params:
   icon: "code"
 ---
@@ -52,6 +52,47 @@ sudo dnf install hugo
 winget install Hugo.Hugo.Extended
 ```
 {{< /tab >}}
+
+## タイムライン
+
+経過を、時刻つきで並べて表示します。`timeline` の中に、1 件ごとに `event` を書きます。時刻（`time`）の新しいものが上に並び、いちばん新しい 1 件を「最新」として大きく表示します。
+
+{{< timeline >}}
+{{< event time="10:52" status="発生" >}}
+共有フォルダで、ファイルの書き込みが遅くなる事象を確認しました。
+{{< /event >}}
+{{< event time="11:10" status="切り分け中" kind="warning" >}}
+原因を調査しています。状態は、次のコマンドで確認できます。
+
+```bash
+systemctl status example
+```
+{{< /event >}}
+{{< event time="12:40" status="復旧" >}}
+すべての機能が復旧しました。
+{{< /event >}}
+{{< /timeline >}}
+
+```markdown
+{{</* timeline */>}}
+{{</* event time="10:52" status="発生" */>}}
+共有フォルダで、ファイルの書き込みが遅くなる事象を確認しました。
+{{</* /event */>}}
+{{</* event time="11:10" status="切り分け中" kind="warning" */>}}
+原因を調査しています。
+{{</* /event */>}}
+{{</* event time="12:40" status="復旧" */>}}
+すべての機能が復旧しました。
+{{</* /event */>}}
+{{</* /timeline */>}}
+```
+
+- 新しい経過は、下に書き足しても、上に書き足しても、同じ表示になります。時刻は、同じ `timeline` の中で、同じ書き方にそろえてください（`11:50` と `12/25 11:50` を混ぜない）。
+- 「最新」より前の経過は、「これまでの経過」のボタンの中にたたみます。`{{</* timeline open=true */>}}` と書くと、たたまずに全部を表示します。
+- 色は `kind` で決めます。`info`（青）・`tips`（緑）・`warning`（橙）・`danger`（赤）で、ノート枠と同じ名前です。省くと、`status` の言葉（発生・調査中・対応中・復旧・予定など）から決めます。当てはまる言葉が無ければ、灰色です。
+- `event` の本文は Markdown です。コード・箇条書き・ノート枠も書けます。
+
+実際のページの例は、[障害情報](/status/) にあります。
 
 ## 折り畳み
 

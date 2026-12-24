@@ -2,7 +2,7 @@
 draft: false
 title: "Shortcodes"
 weight: 10
-description: "Notes, tabs, cards, and collapsible sections"
+description: "Notes, tabs, timelines, cards, and collapsible sections"
 params:
   icon: "code"
 ---
@@ -52,6 +52,47 @@ sudo dnf install hugo
 winget install Hugo.Hugo.Extended
 ```
 {{< /tab >}}
+
+## Timeline
+
+Shows updates with their times. Write one `event` for each update inside a `timeline`. The newest time (`time`) is shown at the top, and the newest update is shown large, as "Latest".
+
+{{< timeline >}}
+{{< event time="10:52" status="Incident" >}}
+We have confirmed that writing files to the shared folder is slow.
+{{< /event >}}
+{{< event time="11:10" status="Narrowing down" kind="warning" >}}
+We are looking into the cause. The state can be checked with this command:
+
+```bash
+systemctl status example
+```
+{{< /event >}}
+{{< event time="12:40" status="Resolved" >}}
+All functions have been restored.
+{{< /event >}}
+{{< /timeline >}}
+
+```markdown
+{{</* timeline */>}}
+{{</* event time="10:52" status="Incident" */>}}
+We have confirmed that writing files to the shared folder is slow.
+{{</* /event */>}}
+{{</* event time="11:10" status="Narrowing down" kind="warning" */>}}
+We are looking into the cause.
+{{</* /event */>}}
+{{</* event time="12:40" status="Resolved" */>}}
+All functions have been restored.
+{{</* /event */>}}
+{{</* /timeline */>}}
+```
+
+- A new update may be added at the bottom or at the top: the result is the same. Write the times the same way within one `timeline` (do not mix `11:50` and `12/25 11:50`).
+- Updates before the newest one are folded into the "Show earlier updates" button. `{{</* timeline open=true */>}}` shows them all.
+- The color follows `kind`: `info` (blue), `tips` (green), `warning` (orange) or `danger` (red), the names of the note boxes. Without it, the color follows the word in `status` (incident, investigating, identified, resolved, scheduled and so on). Any other word is gray.
+- The text of an `event` is Markdown. Code, lists and note boxes can be used.
+
+For real pages, see [Status](/status/).
 
 ## Collapsible sections
 

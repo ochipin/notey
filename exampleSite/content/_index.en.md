@@ -23,7 +23,7 @@ params:
 {{< spec value="v0.173+" >}}Hugo (extended not required){{< /spec >}}
 {{< spec value="0" >}}npm dependencies (no build step){{< /spec >}}
 {{< spec value="ja / en" >}}Bundled language files{{< /spec >}}
-{{< spec value="23" >}}Shortcodes{{< /spec >}}
+{{< spec value="25" >}}Shortcodes{{< /spec >}}
 {{< /specs >}}
 
 {{< section >}}
