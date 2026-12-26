@@ -2,18 +2,18 @@
      paths also work when Notey is installed as a Hugo module. */ -}}
 {{- $mermaidLicenses := slice
   "@braintree+sanitize-url@7.1.2/LICENSE"
-  "@chevrotain+gast@11.1.2/LICENSE.txt"
-  "@chevrotain+regexp-to-ast@11.1.2/LICENSE.txt"
-  "@chevrotain+utils@11.1.2/LICENSE.txt"
+  "@chevrotain+gast@13.2.0/LICENSE.txt"
+  "@chevrotain+regexp-to-ast@13.2.0/LICENSE.txt"
+  "@chevrotain+utils@13.2.0/LICENSE.txt"
   "@iconify+utils@3.0.2/license.txt"
-  "@mermaid-js+parser@2.0.0/LICENSE"
+  "@mermaid-js+parser@2.0.1/LICENSE"
   "@upsetjs+venn.js@2.0.0/LICENSE"
   "Apache-2.0.txt"
   "BUNDLED-LICENSE-COMMENTS.txt"
   "EPL-1.0.txt"
   "EPL-2.0.md"
-  "chevrotain-allstar@0.3.1/LICENSE"
-  "chevrotain@11.1.2/LICENSE.txt"
+  "chevrotain-allstar@0.5.0/LICENSE"
+  "chevrotain@13.2.0/LICENSE.txt"
   "cose-base@1.0.3/LICENSE"
   "cose-base@2.2.0/LICENSE"
   "cytoscape-cose-bilkent@4.1.0/LICENSE"
@@ -44,48 +44,48 @@
   "d3-zoom@3.0.0/LICENSE"
   "dagre-d3-es@7.0.14/LICENSE.md"
   "dayjs@1.11.21/LICENSE"
-  "dompurify@3.4.12/LICENSE"
-  "dompurify@3.4.12/LICENSE-MPL"
-  "elk-0.9.1-NOTICE.md"
+  "dompurify@3.4.17/LICENSE"
+  "dompurify@3.4.17/LICENSE-MPL"
+  "elk-0.12.0-DEPENDENCIES.txt"
+  "elk-0.12.0-NOTICE.md"
   "elk-emf-common-2.12.4-copyrights.txt"
   "elk-emf-ecore-2.12.4-copyrights.txt"
   "elk-guava-31.1-jre-copyrights.txt"
   "elk-guava-gwt-31.1-jre-copyrights.txt"
-  "elk-gwt-user-2.10.0-copyrights.txt"
-  "elk-org.eclipse.xtend.lib-2.28.0-copyrights.txt"
-  "elk-org.eclipse.xtext.xbase.lib-2.28.0-copyrights.txt"
+  "elk-gwt-user-2.11.0-copyrights.txt"
+  "elk-org.eclipse.xtend.lib-2.36.0-copyrights.txt"
+  "elk-org.eclipse.xtext.xbase.lib-2.36.0-copyrights.txt"
   "elkjs-bundled-copyrights.txt"
-  "elkjs@0.9.3/LICENSE.md"
+  "elkjs@0.12.0/LICENSE.md"
   "es-toolkit@1.45.1/LICENSE"
   "fastdom@1.0.12/LICENSE-from-README.txt"
-  "gwt-2.10.0-COPYING.txt"
+  "gwt-2.11.0-COPYING.txt"
   "hachure-fill@0.5.2/LICENSE"
   "internmap@2.0.3/LICENSE"
-  "js-yaml@4.3.0/LICENSE"
-  "katex@0.16.47/LICENSE"
+  "js-yaml@4.3.2/LICENSE"
+  "katex@0.18.11/LICENSE"
   "khroma@2.1.0/license"
-  "langium@4.2.1/LICENSE"
+  "langium@4.4.0/LICENSE"
   "layout-base@1.0.2/LICENSE"
   "layout-base@2.0.1/LICENSE"
-  "lodash-es@4.17.23/LICENSE"
   "lodash-es@4.18.1/LICENSE"
   "marked@16.3.0/LICENSE.md"
-  "mermaid@12.0.0/LICENSE"
+  "mermaid@12.4.1/LICENSE"
+  "mermaid@12.4.1/THIRD_PARTY_NOTICES"
   "path-data-parser@0.1.0/LICENSE"
   "points-on-curve@0.2.0/LICENSE"
   "points-on-path@0.2.1/LICENSE"
   "roughjs@4.6.6/LICENSE"
   "stylis@4.3.6/LICENSE"
   "ts-dedent@2.2.0/LICENSE"
-  "uuid@14.0.0/LICENSE.md"
-  "vscode-jsonrpc@8.2.0/License.txt"
-  "vscode-jsonrpc@8.2.0/thirdpartynotices.txt"
-  "vscode-languageserver-protocol@3.17.5/License.txt"
-  "vscode-languageserver-protocol@3.17.5/thirdpartynotices.txt"
-  "vscode-languageserver-textdocument@1.0.12/License.txt"
-  "vscode-languageserver-textdocument@1.0.12/thirdpartynotices.txt"
-  "vscode-languageserver-types@3.17.5/License.txt"
-  "vscode-languageserver-types@3.17.5/thirdpartynotices.txt"
+  "vscode-jsonrpc@9.0.3/License.txt"
+  "vscode-jsonrpc@9.0.3/thirdpartynotices.txt"
+  "vscode-languageserver-protocol@3.18.4/License.txt"
+  "vscode-languageserver-protocol@3.18.4/thirdpartynotices.txt"
+  "vscode-languageserver-textdocument@1.0.15/License.txt"
+  "vscode-languageserver-textdocument@1.0.15/thirdpartynotices.txt"
+  "vscode-languageserver-types@3.18.4/License.txt"
+  "vscode-languageserver-types@3.18.4/thirdpartynotices.txt"
 -}}
 
 <!DOCTYPE html>
@@ -145,19 +145,19 @@
         <span class="credits-toggle">{{ i18n "credits.details" }}</span>
       </summary>
       <div class="credits-detail">
-        <p class="credits-version">{{ i18n "credits.version" }} 12.0.0</p>
+        <p class="credits-version">{{ i18n "credits.version" }} 12.4.1</p>
         <p>{{ i18n "credits.mermaid" }}</p>
         <ul class="credits-links">
-          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.0.0/LICENSE" }}" target="_blank" rel="noopener">MIT · {{ i18n "credits.license" }}</a></li>
-          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.0.0/NOTICE.txt" }}" target="_blank" rel="noopener">{{ i18n "credits.notices" }}</a></li>
-          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.0.0/PROVENANCE.json" }}" target="_blank" rel="noopener">{{ i18n "credits.sources" }}</a></li>
+          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.4.1/LICENSE" }}" target="_blank" rel="noopener">MIT · {{ i18n "credits.license" }}</a></li>
+          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.4.1/NOTICE.txt" }}" target="_blank" rel="noopener">{{ i18n "credits.notices" }}</a></li>
+          <li><a href="{{ partial "site-url.html" "/vendor/mermaid/12.4.1/PROVENANCE.json" }}" target="_blank" rel="noopener">{{ i18n "credits.sources" }}</a></li>
           <li><a href="https://github.com/mermaid-js/mermaid" target="_blank" rel="noopener">{{ i18n "credits.source" }}</a></li>
         </ul>
         <details class="credits-dependencies">
           <summary>{{ i18n "credits.dependencies" }}</summary>
           <ul class="credits-links credits-dependency-links">
             {{- range $mermaidLicenses }}
-            <li><a href="{{ partial "site-url.html" (printf "/vendor/mermaid/12.0.0/LICENSES/%s" .) }}" target="_blank" rel="noopener">{{ . }}</a></li>
+            <li><a href="{{ partial "site-url.html" (printf "/vendor/mermaid/12.4.1/LICENSES/%s" .) }}" target="_blank" rel="noopener">{{ . }}</a></li>
             {{- end }}
           </ul>
         </details>

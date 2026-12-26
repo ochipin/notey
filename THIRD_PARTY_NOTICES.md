@@ -85,21 +85,23 @@ text there is identical to the copy in `LICENSES/`. Keep these files with
 redistributed copies of the font.
 
 
-## Mermaid 12.0.0 and bundled dependencies
+## Mermaid 12.4.1 and bundled dependencies
 
-- Unmodified official ESM distribution: [static/vendor/mermaid/12.0.0/](static/vendor/mermaid/12.0.0/)
+- Unmodified official ESM distribution: [static/vendor/mermaid/12.4.1/](static/vendor/mermaid/12.4.1/)
 - Mermaid license: [MIT](LICENSES/Mermaid-MIT.txt)
-- Complete notices and source availability: [NOTICE.txt](static/vendor/mermaid/12.0.0/NOTICE.txt)
-- Exact dependency versions, source URLs, and archive checksums: [PROVENANCE.json](static/vendor/mermaid/12.0.0/PROVENANCE.json)
-- Original dependency licenses and notices: [LICENSES/](static/vendor/mermaid/12.0.0/LICENSES/)
+- Complete notices and source availability: [NOTICE.txt](static/vendor/mermaid/12.4.1/NOTICE.txt)
+- Exact dependency versions, source URLs, and archive checksums: [PROVENANCE.json](static/vendor/mermaid/12.4.1/PROVENANCE.json)
+- Original dependency licenses and notices: [LICENSES/](static/vendor/mermaid/12.4.1/LICENSES/)
 
 The included libraries use MIT, ISC, BSD-3-Clause, Apache-2.0, EPL-1.0,
-and EPL-2.0 licenses. DOMPurify's Apache-2.0 option is used. Mermaid itself
-is MIT-licensed, but that does not relicense the embedded dependencies.
-ELK/elkjs and Eclipse runtime components retain their Eclipse licenses;
-the notice identifies their corresponding source repositories, release
-archives, additional upstream patch, and Maven source JARs. The original
-upstream notices are preserved. Notey does not modify the vendor code.
+and EPL-2.0 licenses. DOMPurify's Apache-2.0 option is used. elkjs and the
+Eclipse Layout Kernel are published as "EPL-2.0 OR GPL-3.0-or-later"; their
+EPL-2.0 option is used. Mermaid itself is MIT-licensed, but that does not
+relicense the embedded dependencies. ELK/elkjs and Eclipse runtime
+components retain their Eclipse licenses; the notice identifies their
+corresponding source repositories, release archives, and Maven source
+JARs. The original upstream notices are preserved. Notey does not modify
+the vendor code.
 
 ## KaTeX 0.18.4 stylesheet and fonts
 

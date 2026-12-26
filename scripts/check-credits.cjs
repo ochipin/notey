@@ -54,7 +54,7 @@ async function check(browser, language, prefix) {
   const creditsFile = path.join(output, decodeURIComponent(creditsPath.slice(prefix.length)));
   assert(fs.existsSync(creditsFile), 'The shared credits fragment is published');
   assert(!rawArticle.includes('class=credits-list') && !rawArticle.includes('class="credits-list"'), 'Article HTML omits the credits inventory');
-  for (const notice of ['/licenses/notey/LICENSE.txt', '/fonts/NOTICE.txt', '/vendor/mermaid/12.0.0/LICENSE', '/vendor/minisearch/7.2.0/LICENSE']) {
+  for (const notice of ['/licenses/notey/LICENSE.txt', '/fonts/NOTICE.txt', '/vendor/mermaid/12.4.1/LICENSE', '/vendor/minisearch/7.2.0/LICENSE']) {
     assert(!rawArticle.includes(notice), 'Article HTML does not embed license destinations: ' + notice);
   }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });

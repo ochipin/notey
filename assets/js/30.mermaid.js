@@ -8,7 +8,7 @@
   });
   if (!diagrams.length) return;
 
-  var src = {{ partial "site-url.html" (site.Params.mermaid.url | default "/vendor/mermaid/12.0.0/mermaid.esm.min.mjs") | jsonify | safeJS }};
+  var src = {{ partial "site-url.html" (site.Params.mermaid.url | default "/vendor/mermaid/12.4.1/mermaid.esm.min.mjs") | jsonify | safeJS }};
   var T = {
     invalid: {{ i18n "ui.diagram_error" | jsonify | safeJS }},
     unavailable: {{ i18n "ui.diagram_load_error" | jsonify | safeJS }}

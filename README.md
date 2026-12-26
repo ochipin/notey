@@ -12,7 +12,7 @@
 - **画像** — 段幅に自動リサイズ + WebP srcset + 遅延読み込み + クリックで拡大ライトボックス
 - **コードブロック** — 言語ラベル、タイトル、コピーボタン、Chroma のライト/ダーク配色
 - **ショートコード** — 注意書き・カード・タブ・手順・動画に加え、ヒーロー・段組み・ボタン・フォルダの新着・タイムラインなど全25種類
-- **Mermaid** — v12.0.0 を同梱し、図のあるページだけローカルから遅延読み込み
+- **Mermaid** — v12.4.1 を同梱し、図のあるページだけローカルから遅延読み込み
 - **数式** — LaTeX 記法を Hugo 内蔵の KaTeX でビルド時に描画。CSS・フォントも同梱
 - **OG 画像** — 背景画像とフォントを配置するとページごとに自動生成、または既定画像
 
@@ -406,7 +406,7 @@ Third line
 
 ### Mermaid
 
-`mermaid` のコードフェンスに図を書きます。Mermaid **12.0.0** と、各種の図・レイアウトに必要な ESM ファイルを同梱しています。図があるページだけ読み込み、ライト／ダーク切替に合わせて描画し直します。
+`mermaid` のコードフェンスに図を書きます。Mermaid **12.4.1** と、各種の図・レイアウトに必要な ESM ファイルを同梱しています。図があるページだけ読み込み、ライト／ダーク切替に合わせて描画し直します。
 
 ````markdown
 ```mermaid
@@ -509,7 +509,7 @@ Markdown の標準の書き方（`- [x]` と `- [ ]`）を、チェックリス�
 | `params.og.default` | – | 既定の OG 画像 |
 | `params.og.font` | `fonts/og.ttf` | OG 自動生成に使う TTF（assets 配下） |
 | `params.fonts.google` | `true` | Google Fonts（Noto Sans JP / M PLUS Rounded 1c / Source Code Pro）の読み込み |
-| `params.mermaid.url` | 同梱の Mermaid 12.0.0 | 別の Mermaid ESM URL を使う場合に指定 |
+| `params.mermaid.url` | 同梱の Mermaid 12.4.1 | 別の Mermaid ESM URL を使う場合に指定 |
 | `params.news.newDays` | `30` | お知らせの「NEW」を表示する日数。`0` で表示しない（「お知らせ」を参照） |
 | `params.news.newBy` | `date` | 「NEW」を数え始める日。`date`（公開日）または `lastmod`（更新日） |
 | `params.storage.prefix` | `/storage` | サイトの外に置いた大きなファイルへのパスの頭。本文には `[data.bin](/storage/public/data.bin)` のように、ホスト名なしで書く |

@@ -118,7 +118,7 @@ This is the content of a collapsible section. You can use Markdown here.
 
 ## Diagrams (Mermaid)
 
-The theme includes Mermaid 12.0.0. It loads locally only on pages with diagrams, so diagrams also display offline.
+The theme includes Mermaid 12.4.1. It loads locally only on pages with diagrams, so diagrams also display offline.
 
 ```mermaid
 flowchart LR
