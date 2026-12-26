@@ -94,6 +94,22 @@ All functions have been restored.
 
 For real pages, see [Status](/status/).
 
+## Checklists
+
+This is standard Markdown. `- [x]` shows a green check (done) and `- [ ]` an empty circle (not yet). No shortcode is needed.
+
+- [x] Write the article in Markdown
+- [x] Check it in the preview
+- [ ] Save the changes and publish
+
+```markdown
+- [x] Write the article in Markdown
+- [x] Check it in the preview
+- [ ] Save the changes and publish
+```
+
+The marks only show a state: readers cannot change them on the page. To put a green check on every item of a list, the `checklist` shortcode can be used too.
+
 ## Collapsible sections
 
 ```details {title="Show the full configuration"}

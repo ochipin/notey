@@ -58,6 +58,26 @@
 }
 .prose ul ul > li::before { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); }
 
+/* チェックリスト（- [x] / - [ ]）。Hugo が出す押せない input を、checklist と同じ印で見せる。
+   項目の間に空行があると、input は li > p の中に入る。 */
+.prose :where(li, li > p:first-child) > input[type="checkbox"]:disabled {
+  appearance: none; position: relative; width: 1em; height: 1em; margin: 0 0.2em 0 0;
+  font: inherit; line-height: 1; vertical-align: -0.12em; color: inherit;
+}
+/* まだ：空の丸。icon-checkbox-off は、チェックの入った灰色の丸なので使わない。 */
+.prose :where(li, li > p:first-child) > input[type="checkbox"]:disabled::before {
+  content: ""; position: absolute; inset: 0.07em; border: 1.5px solid; border-radius: 50%; opacity: 0.65;
+}
+/* 済み：icon-checkbox-on */
+.prose :where(li, li > p:first-child) > input[type="checkbox"]:disabled:checked::before {
+  content: "\e903"; inset: 0; border: 0; opacity: 1; font-family: "icomoon"; color: var(--ok);
+}
+/* 箇条書きでは、点の代わりに印を置く。番号付きでは、番号のあとに並べる。 */
+.prose ul:where(:has(> li > input[type="checkbox"]:disabled, > li > p:first-child > input[type="checkbox"]:disabled)) { padding-left: 1.55rem; }
+.prose ul > li:has(> input[type="checkbox"]:disabled, > p:first-child > input[type="checkbox"]:disabled)::before { content: none; }
+.prose :where(ul > li, ul > li > p:first-child) > input[type="checkbox"]:disabled { position: absolute; left: -1.55rem; top: 0.35em; margin: 0; }
+.prose .checklist > ul > li > input[type="checkbox"]:disabled, .prose .checklist > ul > li > p:first-child > input[type="checkbox"]:disabled { left: 0; }
+
 .prose :not(pre) > code {
   font-size: 0.86em; padding: 0.12em 0.36em;
   border: 1px solid var(--border); border-radius: 5px;

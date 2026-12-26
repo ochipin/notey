@@ -288,6 +288,10 @@
 
   /* ---- 見出し・コード行へのリンク（非表示のタブや折りたたみも開く） ---- */
   var fragmentFrame = 0;
+  // On a reload (F5, or the live reload while writing) the browser puts the reader
+  // back where they were. Scrolling to the hash again would pull them away from it.
+  var navigation = performance.getEntriesByType("navigation")[0];
+  var reloaded = !!navigation && navigation.type === "reload";
   var codeLineTargets = [];
   function highlightCodeLine(target) {
     codeLineTargets.forEach(function (el) { el.classList.remove("is-line-target"); });
@@ -309,7 +313,25 @@
     codeLineTargets = number ? [line, number] : [line];
     codeLineTargets.forEach(function (el) { el.classList.add("is-line-target"); });
   }
-  function revealFragment(hash) {
+  // Moves this page only. When the page is shown in a frame (such as the preview of
+  // an editor), scrollIntoView also scrolls the pages outside the frame.
+  // The scroll-margin of headings and code anchors keeps them beneath the header.
+  function scrollPageTo(target) {
+    // Boxes that scroll sideways (a wide table, a code block): bring the target into
+    // view by the shortest way, as scrollIntoView does ("nearest").
+    for (var box = target.parentElement; box && box !== doc.body; box = box.parentElement) {
+      if (box.scrollWidth <= box.clientWidth) continue;
+      var rect = target.getBoundingClientRect();
+      var start = rect.left - box.getBoundingClientRect().left - box.clientLeft;
+      var end = start + rect.width - box.clientWidth;
+      var fits = rect.width <= box.clientWidth;
+      if (start < 0 && end <= 0) box.scrollLeft += fits ? start : end;
+      else if (end > 0 && start >= 0) box.scrollLeft += fits ? end : start;
+    }
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    scrollTo({ top: scrollY + target.getBoundingClientRect().top - margin, behavior: "auto" });
+  }
+  function revealFragment(hash, keepPosition) {
     var id = hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     var target = id ? doc.getElementById(id) : null;
@@ -327,17 +349,17 @@
       var showTab = revealTab.get(ancestor);
       if (showTab) showTab();
     });
-    // scrollIntoView honors the heading or code anchor's scroll-margin beneath the header.
-    target.scrollIntoView({ block: "start", behavior: "auto" });
+    if (!keepPosition) scrollPageTo(target);
   }
-  function queueFragment(hash) {
+  function queueFragment(hash, keepPosition) {
     cancelAnimationFrame(fragmentFrame);
     fragmentFrame = requestAnimationFrame(function () {
-      if (location.hash === hash) revealFragment(hash);
+      if (location.hash === hash) revealFragment(hash, keepPosition);
     });
   }
-  queueFragment(location.hash);
-  addEventListener("load", function () { queueFragment(location.hash); }, { once: true });
+  // After a reload, open what encloses the target but leave the reader where they were.
+  queueFragment(location.hash, reloaded);
+  addEventListener("load", function () { queueFragment(location.hash, reloaded); }, { once: true });
   addEventListener("hashchange", function () { queueFragment(location.hash); });
   doc.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

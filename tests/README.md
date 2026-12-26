@@ -10,6 +10,8 @@ node scripts/check-offline-rendering.cjs
 python3 scripts/check-vendor-assets.py
 node scripts/check-search.cjs
 node scripts/check-navigation.cjs
+node scripts/check-fragment.cjs
+node scripts/check-tasklist.cjs
 node scripts/check-credits.cjs
 ```
 
@@ -36,6 +38,21 @@ article, pagination, keyboard navigation, stale searches, Japanese searches
 from the middle of a word, and heading navigation into tabs and collapsed
 details. The index download is also replaced with a generated index, delayed
 or failed, to check retries, stale queries and empty results predictably.
+
+The fragment check builds one page with long text, a tab group, a collapsed
+details element and a code block with line anchors, and follows links to each of
+them. The target must be opened and land beneath the header; a target in a table
+wider than the page must come into view sideways. Reloading the page
+must leave readers where they were instead of taking them back to the heading in
+the address bar, and must open again what the link had opened. When the page is
+shown in a frame on another site, only the framed page may scroll.
+
+The checklist check builds pages with Markdown task lists (`- [x]` / `- [ ]`):
+tight, loose, nested and numbered, mixed with ordinary items, in note boxes, in
+the `checklist` shortcode and in the large panel of the `news` shortcode. In the
+light and the dark theme, a box must show its mark instead of a bullet, stand
+beside the first line of its text without touching it, and be readable on its
+background. Ordinary items must keep their own marks.
 
 The storage link check (`python3 scripts/check-storage-links.py`) needs only
 Hugo and Python. It builds small sites and checks that paths starting with
