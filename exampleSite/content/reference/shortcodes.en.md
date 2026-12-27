@@ -9,29 +9,38 @@ params:
 
 ## Notes
 
-{{< info >}}
-Add supplementary information here.
-{{< /info >}}
+GitHub-style alerts written as Markdown blockquotes (`> [!NOTE]` `> [!TIP]` `> [!IMPORTANT]` `> [!WARNING]` `> [!CAUTION]`) render as coloured boxes. They are not shortcodes, so the same text also reads well in other themes and on GitHub.
 
-{{< tips >}}
-Share helpful tips here.
-{{< /tips >}}
+> [!NOTE]
+> Add supplementary information here.
 
-{{< warning >}}
-Highlight anything that needs extra care.
-{{< /warning >}}
+> [!TIP]
+> Share helpful tips here.
 
-{{< danger >}}
-Warn about actions that cannot be undone.
-{{< /danger >}}
-
-GitHub-style alerts written as Markdown blockquotes (`> [!NOTE]` `> [!TIP]` `> [!IMPORTANT]` `> [!WARNING]` `> [!CAUTION]`) render in the same boxes. Text after `[!NOTE]` on the same line becomes the title.
+> [!IMPORTANT]
+> Point out what must not be missed.
 
 > [!WARNING]
-> A blockquote alert renders as a warning box.
+> Highlight anything that needs extra care.
+
+> [!CAUTION]
+> Warn about actions that cannot be undone.
+
+Text after `[!TIP]` on the same line becomes the title. Start every line in the box with `> `. Code and lists work inside.
 
 > [!TIP] Custom title
 > The text after `[!TIP]` is used as the title.
+>
+> - A list item
+> - `code`
+
+```markdown
+> [!TIP] Custom title
+> The text after `[!TIP]` is used as the title.
+>
+> - A list item
+> - `code`
+```
 
 ## Tabs
 
@@ -89,8 +98,8 @@ All functions have been restored.
 
 - A new update may be added at the bottom or at the top: the result is the same. Write the times the same way within one `timeline` (do not mix `11:50` and `12/25 11:50`).
 - Updates before the newest one are folded into the "Show earlier updates" button. `{{</* timeline open=true */>}}` shows them all.
-- The color follows `kind`: `info` (blue), `tips` (green), `warning` (orange) or `danger` (red), the names of the note boxes. Without it, the color follows the word in `status` (incident, investigating, identified, resolved, scheduled and so on). Any other word is gray.
-- The text of an `event` is Markdown. Code, lists and note boxes can be used.
+- The color follows `kind`: `info` (blue), `tips` (green), `warning` (orange) or `danger` (red), the four colors of the note boxes. Without it, the color follows the word in `status` (incident, investigating, identified, resolved, scheduled and so on). Any other word is gray.
+- The text of an `event` is Markdown. Code, lists and note boxes (`> [!NOTE]` and so on) can be used.
 
 For real pages, see [Status](/status/).
 

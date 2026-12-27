@@ -4,9 +4,9 @@ title: "[Scheduled] Regular maintenance"
 date: 2026-12-22T15:00:00+09:00
 description: "The shared folder will be unavailable on Saturday, January 16, 2027, from 9:00 to 12:00 for regular maintenance."
 ---
-{{< info title="Current status: scheduled" >}}
-The shared folder will be unavailable on Saturday, January 16, 2027, from 9:00 to 12:00.
-{{< /info >}}
+
+> [!NOTE] Current status: scheduled
+> The shared folder will be unavailable on Saturday, January 16, 2027, from 9:00 to 12:00.
 
 <!--more-->
 

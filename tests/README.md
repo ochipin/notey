@@ -98,6 +98,17 @@ and as cards for the home page (`variant="feature"`), and reads the generated
 HTML: a card shows an icon only when the page asks for one, and a card with
 neither an icon nor a title has no heading row.
 
+The alert check (`python3 scripts/check-alerts.py`) needs only Hugo and
+Python. It builds pages with note boxes written as alerts (`> [!NOTE]`,
+`> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`) and reads the
+generated HTML: the color, the icon and the heading of each, a heading written
+after the mark, a mark in lower case, an unknown mark, what a box may contain
+(paragraphs, code, lists, task lists, a shortcode in the text), a box in a list
+item and inside `card`, `tab`, `steps` and `event`, and that an ordinary quote
+stays a quote. The four shortcodes that showed the same boxes until 2026-12
+(`info`, `tips`, `warning`, `danger`) must stay removed: no file of them is
+left, and a page that still uses one stops the build with a message naming it.
+
 The relative link check (`python3 scripts/check-relative-links.py`) needs only
 Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to
 the same place wherever the content is shown: the fixture prints an article's

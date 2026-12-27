@@ -4,9 +4,9 @@ title: "[Resolved] Some users could not log in"
 date: 2026-12-10T09:20:00+09:00
 description: "Some users were unable to log in. Service was restored at 10:05 on the same day."
 ---
-{{< tips title="Current status: resolved" >}}
-You can log in as usual.
-{{< /tips >}}
+
+> [!TIP] Current status: resolved
+> You can log in as usual.
 
 <!--more-->
 

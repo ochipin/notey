@@ -25,6 +25,5 @@ params:
 | `![](img.png#inline)` | 小さめ（最大 22rem） |
 | `![](img.png#wide)` | 段幅より広く |
 
-{{< tips >}}
-リサイズの上限は `params.images.maxWidth` で変更できます（既定 1440px）。SVG と GIF は変換せずそのまま表示します。
-{{< /tips >}}
+> [!TIP]
+> リサイズの上限は `params.images.maxWidth` で変更できます（既定 1440px）。SVG と GIF は変換せずそのまま表示します。

@@ -71,11 +71,10 @@ What the large panel shows is decided in this order:
 2. without `<!--more-->`, the `description` of the article
 3. without either, the first paragraph of the text
 
-{{< warning >}}
-Write `<!--more-->` exactly like this, without spaces. `<!-- more -->` does not divide the article.
-
-The first `<!--more-->` of an article is the divider, even when it stands inside code. Do not write these characters in the text of an article that has no divider.
-{{< /warning >}}
+> [!WARNING]
+> Write `<!--more-->` exactly like this, without spaces. `<!-- more -->` does not divide the article.
+>
+> The first `<!--more-->` of an article is the divider, even when it stands inside code. Do not write these characters in the text of an article that has no divider.
 
 ## Show the latest news on the home page
 

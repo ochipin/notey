@@ -20,13 +20,14 @@ function write(name, front, body) {
   fs.writeFileSync(file, '---\n' + front + '\n---\n' + body + '\n');
 }
 const tasks = '- [x] Done\n- [ ] Open\n- Plain';
-const inside = name => '{{< ' + name + ' >}}\n' + tasks + '\n{{< /' + name + ' >}}';
+// In a note box: an alert (until 2026-12 the shortcodes info, tips, warning and danger).
+const inside = name => '> [!' + name + ']\n' + tasks.split('\n').map(line => '> ' + line).join('\n');
 write('article.md', 'title: Article', [
   '- [x] Done ' + 'with a text that is long enough to wrap '.repeat(6) + '\n- [ ] Open with `code`\n  - [x] Done\n  - [ ] Open\n  - Plain\n- Plain',
   'Loose:', '- [x] Done\n\n- [ ] Open\n\n  A second paragraph.\n\n- Plain',
   'Numbered:', '1. [x] Done\n2. [ ] Open',
   'Ordinary:', '- Plain\n- Plain',
-  ...['info', 'tips', 'warning', 'danger'].map(inside)
+  ...['NOTE', 'TIP', 'WARNING', 'CAUTION'].map(inside)
 ].join('\n\n'));
 write('_index.md', 'title: Home', '{{< news section="/news" >}}');
 write('news/_index.md', 'title: News\nlayout: news', '');

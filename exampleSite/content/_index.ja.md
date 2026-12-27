@@ -54,7 +54,7 @@ Ctrl / ⌘ + K で開く検索ダイアログ。日本語も分割して検索�
 {{< /card >}}
 
 {{< card title="書き味はそのまま" icon="code" >}}
-note / tips / warning / card / tab / details など、v1 のショートコードをそのまま使えます。
+card / tab / details など、v1 のショートコードをそのまま使えます。注意書きの箱は、Markdown の「> [!NOTE]」で書きます。
 {{< /card >}}
 
 {{< /card-grid >}}

@@ -19,9 +19,8 @@ Text without spaces between words, such as Japanese, is indexed in two-character
 hugo --minify
 ```
 
-{{< info title="No extra step" >}}
-You do not need to run another command after the build. Search also works in the `hugo server` preview.
-{{< /info >}}
+> [!NOTE] No extra step
+> You do not need to run another command after the build. Search also works in the `hugo server` preview.
 
 ## What gets indexed
 

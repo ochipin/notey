@@ -123,7 +123,7 @@ QUESTIONS = [
     (None, "direct", 1, "One paragraph only.\n", None, "One paragraph only.", False),
     # Kind "alpha" (weight 1). The files are named against the order of their weights.
     ("alpha", "zz-divider", 1,
-     "Above the divider.\n\n{{< info title=\"Note in the answer\" >}}\nInside the note.\n{{< /info >}}\n\n<!--more-->\n\nBelow the divider.\n\n## Heading on the page\n\nMore.\n",
+     "Above the divider.\n\n> [!NOTE] Note in the answer\n> Inside the note.\n\n<!--more-->\n\nBelow the divider.\n\n## Heading on the page\n\nMore.\n",
      "Not used: the divider wins.", "Above the divider. Note in the answer Inside the note.", True),
     ("alpha", "mm-divider-last", 2, "Everything is above the divider.\n\n<!--more-->\n", None, "Everything is above the divider.", False),
     ("alpha", "aa-description", 3, "## Details\n\nThe body is only on the page.\n", "The description is the answer.", "The description is the answer.", True),
@@ -230,8 +230,8 @@ def check_site(name, languages):
                 checks += 1
             ids = [n.attrs["id"] for n in doc.walk() if "id" in n.attrs]
             assert len(ids) == len(set(ids)), "%s: an id is used twice: %r" % (label, sorted(i for i in ids if ids.count(i) > 1))
-            # The answer above the divider keeps its shortcode.
-            assert items[1].find("aside", "note--info"), label + ": the shortcode above the divider is not rendered"
+            # The answer above the divider keeps its note box (written as an alert; until 2026-12 as the `info` shortcode).
+            assert items[1].find("aside", "note--info"), label + ": the note box above the divider is not rendered"
             assert not article.find("p", "faq-back"), label + ": the list of the folder links back to itself"
 
             # ---- A kind: its own questions (nested ones included), no setting of its own, and the way back

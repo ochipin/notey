@@ -32,9 +32,8 @@ module:
 
 themes ディレクトリに直接置く場合は `theme: notey` を指定します。
 
-{{< tips >}}
-`enableGitInfo: true` を設定すると、記事の更新日時を Git のコミット日時から自動で表示します。
-{{< /tips >}}
+> [!TIP]
+> `enableGitInfo: true` を設定すると、記事の更新日時を Git のコミット日時から自動で表示します。
 
 ## 起動
 
@@ -48,6 +47,5 @@ themes ディレクトリに直接置く場合は `theme: notey` を指定しま
    ```
 3. http://localhost:1313 を開く
 
-{{< warning >}}
-`markup.goldmark.parser.autoHeadingID` は `true`（既定）のままにしてください。見出しの ID が目次とアンカーリンクに必要です。
-{{< /warning >}}
+> [!WARNING]
+> `markup.goldmark.parser.autoHeadingID` は `true`（既定）のままにしてください。見出しの ID が目次とアンカーリンクに必要です。

@@ -282,7 +282,7 @@ date: 2026-12-09T10:00:00+09:00
 ここから下は、記事のページにだけ表示します。
 ```
 
-`<!--more-->` より上に書いた `card`・`info`・`button` は、大きい枠の中では、枠の色に合わせた見た目（半透明の枠・明るいボタン）に変わります。記事のページでは、ふつうの見た目です。
+`<!--more-->` より上に書いた `card`・ノートの箱（`> [!NOTE]` など）・`button` は、大きい枠の中では、枠の色に合わせた見た目（半透明の枠・明るいボタン）に変わります。記事のページでは、ふつうの見た目です。
 
 ## よくある質問（FAQ）
 
@@ -353,7 +353,7 @@ title: "パスワードを忘れました"
   - 書き方がそろっていないとき（`11:50` と `12/25 11:50` が混ざっている・`time` の無い `event` がある）は、並べ替えずに、書いた順のまま表示し、Hugo が警告を出します。
   - 年を書かずに年をまたぐとき（`12/31 23:50` と `1/1 0:10`）と、午前・午後で書くときは、正しく並びません。年から書くか、`{{< timeline sort=false >}}` で並べ替えを止めて、新しいものを上に書いてください。
   - 同じ時刻の `event` は、新しい側に書いたほうを、上に表示します。
-- **状態と色**: `status` は、状態を表す短い言葉です（色つきの札になります）。色は、`kind` で決めます。名前と色は、ノート枠と同じです。`kind` を省くと、`status` の言葉から決めます。
+- **状態と色**: `status` は、状態を表す短い言葉です（色つきの札になります）。色は、`kind` で決めます。色は、ノートの箱（`> [!NOTE]` など）と同じ 4 つです。`kind` を省くと、`status` の言葉から決めます。
 
   | `kind` | 色 | `kind` を省いたときに、この色になる `status` |
   |---|---|---|
@@ -369,7 +369,7 @@ title: "パスワードを忘れました"
   {{< /event >}}
   ```
 
-- **本文**: `event` の本文は Markdown です。コード・箇条書き・ノート枠などのショートコードも書けます。`timeline` の中の、`event` の外に書いた文字は、表示しません。
+- **本文**: `event` の本文は Markdown です。コード・箇条書き・ノートの箱（`> [!NOTE]` など）・ほかのショートコードも書けます。`timeline` の中の、`event` の外に書いた文字は、表示しません。
 - `event` を `timeline` の外に書くと、その 1 件だけを表示します（「最新」は付きません）。
 
 サンプルは `exampleSite/content/status/` にあります。障害とメンテナンスの情報を、新しい順の一覧（`layout: news`。直下のフォルダが分類）にして、記事の中の経過を、タイムラインで書いています。
@@ -457,7 +457,7 @@ Hugo の `transform.ToMath` で HTML と MathML を生成するため、閲覧�
 
 ## 注意書き（GitHub 式のアラート）
 
-ショートコードの `info` `tips` `warning` `danger` のほかに、Markdown の引用で書く GitHub 式のアラートも同じ箱で表示します（`layouts/_markup/render-blockquote.html`。Hugo 0.132 以降）。
+Markdown の引用で書く GitHub 式のアラートを、色つきの箱（ノート）で表示します（`layouts/_markup/render-blockquote.html`。Hugo 0.132 以降）。ショートコードではないので、ほかのテーマや GitHub でも、そのまま読めます。
 
 ```markdown
 > [!WARNING]
@@ -467,15 +467,37 @@ Hugo の `transform.ToMath` で HTML と MathML を生成するため、閲覧�
 > `[!TIP]` の後ろに書いた文字が見出しになります。
 ```
 
-| 書き方 | 箱 | 見出しの初期値（i18n） |
+| 書き方 | 色 | 見出しの初期値（i18n） |
 |---|---|---|
-| `[!NOTE]` | info | `ui.note` |
-| `[!TIP]` | tips | `ui.tip` |
-| `[!IMPORTANT]` | info | `ui.important` |
-| `[!WARNING]` | warning | `ui.warning` |
-| `[!CAUTION]` | danger | `ui.danger` |
+| `[!NOTE]` | 青系 | `ui.note` |
+| `[!TIP]` | 緑系 | `ui.tip` |
+| `[!IMPORTANT]` | 青系 | `ui.important` |
+| `[!WARNING]` | 橙系 | `ui.warning` |
+| `[!CAUTION]` | 赤系 | `ui.danger` |
 
-ふつうの引用（`> 文`）はそのまま `<blockquote>` です。
+- 箱の中の行は、すべて `> ` で始めます。段落を分けるときは、`>` だけの行を挟みます。
+- コード・箇条書き・`icon` のような文中のショートコードは、中に書けます（どの行も `> ` で始めます）。
+- `steps`・`card` のように、中身を囲むショートコードは、箱の中には書けません（中身が、引用として表示されます）。
+- ふつうの引用（`> 文`）はそのまま `<blockquote>` です。
+- `info` `tips` `warning` `danger` ショートコードは、外しました（2026-12）。`{{< info >}}` と書いてあるページは、Hugo がエラーで止まります。次のように書き換えてください（`title="…"` は、`[!NOTE]` の後ろに書きます）。
+
+  | 外したショートコード | 書き換え |
+  |---|---|
+  | `{{< info >}}` | `> [!NOTE]` |
+  | `{{< tips >}}` | `> [!TIP]` |
+  | `{{< warning >}}` | `> [!WARNING]` |
+  | `{{< danger >}}` | `> [!CAUTION]` |
+
+  ```markdown
+  {{< warning title="変更する前に確認" >}}
+  設定を変えると、すぐに反映されます。
+  {{< /warning >}}
+  ```
+
+  ```markdown
+  > [!WARNING] 変更する前に確認
+  > 設定を変えると、すぐに反映されます。
+  ```
 
 ## チェックリスト
 
@@ -487,7 +509,7 @@ Markdown の標準の書き方（`- [x]` と `- [ ]`）を、チェックリス�
 ```
 
 - 表示だけです。ページの上で押して、付け外しすることはできません。
-- 入れ子、番号付きの箇条書き（`1. [x]`）、カードやノート枠の中でも使えます。
+- 入れ子、番号付きの箇条書き（`1. [x]`）、カードやノートの箱（`> [!NOTE]` など）の中でも使えます。
 - `checklist` ショートコードは、外しました（2026-12）。`{{< checklist >}}` と書いてあるページは、Hugo がエラーで止まります。囲みの 2 行を消して、各項目を `- [x] …` に書き換えてください。
 
 ## 主な params
@@ -610,9 +632,9 @@ GitHub 専用の機能ではなく、指定した `editURL` にコンテンツ�
 
 ## HuPongo のショートコード補完
 
-`layouts/_shortcodes/` の全24種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
+`layouts/_shortcodes/` の全20種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
 
-- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`column`、`columns`、`command`、`danger`、`event`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`timeline`、`tips`、`video`、`warning`
+- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`column`、`columns`、`command`、`event`、`hero`、`icon`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`timeline`、`video`
 - `<名前>.html` の先頭 Hugo コメント: 説明と `@param` による引数の案内。
 - `hupongo/shortcodes/<名前>.yaml`: `schema_version: 1`、詳細に表示する `usage`、選択時に挿入する `snippet`。
 - `hupongo/shortcodes/<名前>.preview.png`: 同じ使用例を Notey の CSS・JavaScript・Material Symbols アイコンフォントで描画した、ライト配色の見本。
@@ -640,7 +662,8 @@ HuPongo の「ページの設定」→「表示・一覧」の「レイアウト
 
 ## v1（旧 Notey）からの移行
 
-- ショートコード名は互換です（`info` `tips` `warning` `danger` `card` `card-grid` `tab` `num` `icon`）。`tab` の `active` 指定もそのまま使えます。
+- ショートコード名は互換です（`card` `card-grid` `tab` `num` `icon`）。`tab` の `active` 指定もそのまま使えます。
+- `info` `tips` `warning` `danger` ショートコードは、外しました（2026-12）。「注意書き（GitHub 式のアラート）」の書き方に書き換えてください。
 - 検索は Fuse.js + `search.json` から MiniSearch（Hugo が生成するインデックス）に置き換わりました。`outputs.home` の `JSON` と `outputFormats.JSON` の設定は削除できます。
 - `page.word.html`（Word 出力）と `outputs.page: [HTML, word]` は同梱していません。必要なら v1 の該当ファイルを `layouts/` に戻してください。
 - 見出し ID を使うため `autoHeadingID: false` は外してください。

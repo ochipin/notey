@@ -54,7 +54,7 @@ The theme follows your system preference on the first visit, then remembers your
 {{< /card >}}
 
 {{< card title="Keep writing the way you know" icon="code" >}}
-Keep using familiar v1 shortcodes such as note, tips, warning, card, tab, and details.
+Keep using familiar v1 shortcodes such as card, tab, and details. Note boxes are written in Markdown, as "> [!NOTE]".
 {{< /card >}}
 
 {{< /card-grid >}}

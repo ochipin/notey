@@ -57,6 +57,5 @@ HUGO_PARAMS_STORAGE_BASE=https://files.example.com hugo --minify
 - When `base` is empty, the path is resolved under `baseURL` like any other path inside the site, so the files can be served from the same place as the site.
 - A site that does not set `params.storage` is not affected.
 
-{{< info >}}
-Notey does not know which files anyone may read and which require sign-in. Split the storage into folders, and decide on the serving side which folders require sign-in.
-{{< /info >}}
+> [!NOTE]
+> Notey does not know which files anyone may read and which require sign-in. Split the storage into folders, and decide on the serving side which folders require sign-in.

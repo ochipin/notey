@@ -19,9 +19,8 @@ Notey は検索の画面と、検索に使う [MiniSearch](https://github.com/lu
 hugo --minify
 ```
 
-{{< info title="追加の手順は不要" >}}
-ビルドのあとに別のコマンドを実行する必要はありません。`hugo server` のプレビューでも検索できます。
-{{< /info >}}
+> [!NOTE] 追加の手順は不要
+> ビルドのあとに別のコマンドを実行する必要はありません。`hugo server` のプレビューでも検索できます。
 
 ## 検索対象
 

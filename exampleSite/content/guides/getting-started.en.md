@@ -32,9 +32,8 @@ module:
 
 If you place the theme directly in the `themes` directory, set `theme: notey`.
 
-{{< tips >}}
-Set `enableGitInfo: true` to automatically display each page's last updated date from its Git commit history.
-{{< /tips >}}
+> [!TIP]
+> Set `enableGitInfo: true` to automatically display each page's last updated date from its Git commit history.
 
 ## Start the site
 
@@ -48,6 +47,5 @@ Set `enableGitInfo: true` to automatically display each page's last updated date
    ```
 3. Open http://localhost:1313.
 
-{{< warning >}}
-Keep `markup.goldmark.parser.autoHeadingID` set to `true` (the default). Heading IDs are required for the table of contents and anchor links.
-{{< /warning >}}
+> [!WARNING]
+> Keep `markup.goldmark.parser.autoHeadingID` set to `true` (the default). Heading IDs are required for the table of contents and anchor links.

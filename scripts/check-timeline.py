@@ -179,9 +179,8 @@ BODY = """Above the code, with **bold**.
 squeue -u $USER
 ```
 
-{{< info title="Note in the event" >}}
-Inside the note.
-{{< /info >}}
+> [!NOTE] Note in the event
+> Inside the note.
 
 - one
 - two

@@ -25,6 +25,5 @@ Before resizing or converting an image to WebP, Notey copies it to a short name 
 | `![](img.png#inline)` | Smaller (up to 22rem) |
 | `![](img.png#wide)` | Wider than the column |
 
-{{< tips >}}
-Change the maximum resize width with `params.images.maxWidth` (default: 1440px). SVG and GIF images display as they are, without conversion.
-{{< /tips >}}
+> [!TIP]
+> Change the maximum resize width with `params.images.maxWidth` (default: 1440px). SVG and GIF images display as they are, without conversion.

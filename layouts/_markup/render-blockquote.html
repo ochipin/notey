@@ -1,5 +1,7 @@
 {{- /*
-GitHub 式のアラート（> [!NOTE] など）を、ショートコードの info / tips / warning / danger と同じ箱で表示します。
+GitHub 式のアラート（> [!NOTE] など）を、色つきの箱（ノート）で表示します。
+2026-12 までは、同じ箱を出すショートコード（info / tips / warning / danger）もありましたが、外しました：
+書き方を 1 つにして、ほかのテーマや GitHub でも読める Markdown に寄せるためです。箱の class は、そのときの名前のままです。
 Hugo 0.132 以降は、引用の先頭が [!NOTE] [!TIP] [!IMPORTANT] [!WARNING] [!CAUTION] のとき .Type が "alert" になります。
 同じ行の続きの文字（> [!NOTE] 見出し）は見出しになります（.AlertTitle。Hugo 0.134 以降）。ふつうの引用はそのままです。
 

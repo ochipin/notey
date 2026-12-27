@@ -33,11 +33,12 @@ $$ \frac{1}{2} $$
 {{< columns >}}
 {{< column >}}
 Inline \(\sqrt{a}\).
-{{< tips >}}
-Inline \(d = \sqrt{x^2 + y^2}\) inside a callout.
 
-$$\int_0^1 x^2\,dx = \frac{1}{3}$$
-{{< /tips >}}
+> [!TIP]
+> Inline \(d = \sqrt{x^2 + y^2}\) inside a callout.
+>
+> $$\int_0^1 x^2\,dx = \frac{1}{3}$$
+
 {{< /column >}}
 {{< column >}}
 $$\underbrace{a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a}_{\text{a deliberately wide formula}}$$

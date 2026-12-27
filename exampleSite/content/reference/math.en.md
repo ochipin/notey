@@ -43,6 +43,5 @@ $$
 A = \begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}
 \]
 
-{{< tips >}}
-Formulas also work inside notes and columns: \(\sqrt{9} = 3\). Currency such as `$500` and shell variables such as `$HOME` remain ordinary text.
-{{< /tips >}}
+> [!TIP]
+> Formulas also work inside notes and columns: \(\sqrt{9} = 3\). Currency such as `$500` and shell variables such as `$HOME` remain ordinary text.

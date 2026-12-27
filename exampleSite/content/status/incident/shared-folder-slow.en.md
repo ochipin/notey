@@ -4,9 +4,9 @@ title: "[Resolved] Slow writes to the shared folder"
 date: 2026-12-24T10:52:00+09:00
 description: "Writing files to the shared folder was slow. Service was restored at 12:40."
 ---
-{{< tips title="Current status: resolved" >}}
-All functions are available as usual.
-{{< /tips >}}
+
+> [!TIP] Current status: resolved
+> All functions are available as usual.
 
 <!--more-->
 
@@ -36,9 +36,8 @@ All functions have been restored. Files can be saved as usual. We apologize for 
 {{< /event >}}
 {{< /timeline >}}
 
-{{< warning title="A request to users" >}}
-A save that stopped halfway is not retried automatically. Please check your files and save them again.
-{{< /warning >}}
+> [!WARNING] A request to users
+> A save that stopped halfway is not retried automatically. Please check your files and save them again.
 
 ## Details
 
@@ -55,7 +54,7 @@ The notice sent to users:
 This page is a sample of an incident report.
 
 - **The list**: the `_index.md` of the folder (`content/status/`) asks for `layout: news`. Articles are listed newest first, and the folders directly below (Incidents, Maintenance) are the categories.
-- **Current status**: a note box, `tips` (green), `info` (blue), `warning` (orange) or `danger` (red), with a `title`. It stands above the divider of the text, so the latest news (the `news` shortcode) shows it in the large box as well.
+- **Current status**: a note box, `> [!TIP]` (green), `> [!NOTE]` (blue), `> [!WARNING]` (orange) or `> [!CAUTION]` (red), with a heading (`> [!TIP] Current status: resolved`). It stands above the divider of the text, so the latest news (the `news` shortcode) shows it in the large box as well.
 - **Updates**: a `timeline` with one `event` for each update. The newest time is shown at the top, so a new update is simply added at the bottom.
 
 ```markdown
