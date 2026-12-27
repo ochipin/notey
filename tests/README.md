@@ -48,8 +48,8 @@ the address bar, and must open again what the link had opened. When the page is
 shown in a frame on another site, only the framed page may scroll.
 
 The checklist check builds pages with Markdown task lists (`- [x]` / `- [ ]`):
-tight, loose, nested and numbered, mixed with ordinary items, in note boxes, in
-the `checklist` shortcode and in the large panel of the `news` shortcode. In the
+tight, loose, nested and numbered, mixed with ordinary items, in note boxes
+and in the large panel of the `news` shortcode. In the
 light and the dark theme, a box must show its mark instead of a bullet, stand
 beside the first line of its text without touching it, and be readable on its
 background. Ordinary items must keep their own marks.
@@ -91,6 +91,12 @@ ones with their count, `open=true`, the color from `kind` or from the status
 word, time and status written as text, Markdown and other shortcodes in an
 event, an event outside a timeline, a timeline inside another shortcode, and
 that a wrong `kind` stops the build.
+
+The card check (`python3 scripts/check-card.py`) needs only Hugo and Python.
+It builds cards with and without `icon` and `title`, alone, in a `card-grid`
+and as cards for the home page (`variant="feature"`), and reads the generated
+HTML: a card shows an icon only when the page asks for one, and a card with
+neither an icon nor a title has no heading row.
 
 The relative link check (`python3 scripts/check-relative-links.py`) needs only
 Hugo and Python. A relative Markdown link (`../other/`, `file.pdf`) must lead to

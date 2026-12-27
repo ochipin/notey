@@ -20,15 +20,24 @@
 {{- else -}}
 <article class="{{ $class }}">
 {{- end }}
+{{- /* icon を書かなければ、アイコンを出さない（2026-12-27。それまでは、省略すると tips＝ロケットの絵を出していて、
+     アイコンの無いカードを作れなかった）。通常のカードは、icon も title も無ければ、見出しの行ごと出さない
+     （空の行が残ると、本文の上に、すき間ができる）。 */ -}}
 {{- if $feature }}
-  <span class="lp-feature-icon icon icon-{{ .Get "icon" | default "tips" }}" aria-hidden="true"></span>
+  {{- with .Get "icon" }}
+  <span class="lp-feature-icon icon icon-{{ . }}" aria-hidden="true"></span>
+  {{- end }}
   {{ with .Get "title" }}<h3>{{ . }}</h3>{{ end }}
   <div class="lp-feature-body prose">{{ partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) }}</div>
 {{- else }}
+  {{- if or (.Get "icon") (.Get "title") }}
   <span class="card-head">
-    <span class="icon icon-{{ .Get "icon" | default "tips" }}" aria-hidden="true"></span>
+    {{- with .Get "icon" }}
+    <span class="icon icon-{{ . }}" aria-hidden="true"></span>
+    {{- end }}
     {{ with .Get "title" }}<span class="card-title">{{ . }}</span>{{ end }}
   </span>
+  {{- end }}
   <div class="card-body prose">{{ partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) }}</div>
 {{- end }}
 {{ if $href }}</a>{{ else }}</article>{{ end }}

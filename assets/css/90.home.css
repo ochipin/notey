@@ -125,16 +125,6 @@ a.lp-feature:hover { border-color: var(--accent-line); background: var(--accent-
 .prose .lp-hero-text > .lp-install { margin-top: 1.5rem; }
 .prose .lp-cta > .lp-actions { margin-top: 1.9rem; }
 .prose .lp-cta > p { margin-top: 0.6rem; }
-.prose .checklist > ul {
-  list-style: none; margin: 1.25rem 0 0; padding: 0;
-  display: grid; gap: 0.5rem;
-}
-.prose .checklist > ul > li { position: relative; margin: 0; padding-left: 1.55rem; color: var(--ink-soft); }
-.prose .checklist > ul > li::before {
-  content: "\e903"; font-family: "icomoon"; font-size: 1em; line-height: 1;
-  position: absolute; left: 0; top: 0.35em; width: 1em; height: 1em;
-  color: var(--ok); background: none; border-radius: 0; box-shadow: none;
-}
 
 @media (max-width: 900px) {
   /* 狭い画面ではキャラクターを先頭に、見出し以下をその下に積む */

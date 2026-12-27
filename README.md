@@ -172,10 +172,8 @@ params:
 {{< column >}}
 ### 編集してプレビュー
 
-{{< checklist >}}
-- 本文は Markdown で記述
-- カードや図もショートコードで追加
-{{< /checklist >}}
+- [x] 本文は Markdown で記述
+- [x] カードや図もショートコードで追加
 
 | ファイル | 用途 |
 | --- | --- |
@@ -490,7 +488,7 @@ Markdown の標準の書き方（`- [x]` と `- [ ]`）を、チェックリス�
 
 - 表示だけです。ページの上で押して、付け外しすることはできません。
 - 入れ子、番号付きの箇条書き（`1. [x]`）、カードやノート枠の中でも使えます。
-- すべての項目に緑のチェックを付ける `checklist` ショートコードも、これまでどおり使えます。
+- `checklist` ショートコードは、外しました（2026-12）。`{{< checklist >}}` と書いてあるページは、Hugo がエラーで止まります。囲みの 2 行を消して、各項目を `- [x] …` に書き換えてください。
 
 ## 主な params
 
@@ -612,9 +610,9 @@ GitHub 専用の機能ではなく、指定した `editURL` にコンテンツ�
 
 ## HuPongo のショートコード補完
 
-`layouts/_shortcodes/` の全25種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
+`layouts/_shortcodes/` の全24種類に、説明・引数の案内、使用例、挿入用ひな形、実際の表示を撮影したプレビュー画像を同梱しています。
 
-- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`checklist`、`column`、`columns`、`command`、`danger`、`event`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`timeline`、`tips`、`video`、`warning`
+- 対象: `actions`、`badge`、`button`、`card`、`card-grid`、`column`、`columns`、`command`、`danger`、`event`、`hero`、`icon`、`info`、`news`、`num`、`section`、`spec`、`specs`、`steps`、`tab`、`timeline`、`tips`、`video`、`warning`
 - `<名前>.html` の先頭 Hugo コメント: 説明と `@param` による引数の案内。
 - `hupongo/shortcodes/<名前>.yaml`: `schema_version: 1`、詳細に表示する `usage`、選択時に挿入する `snippet`。
 - `hupongo/shortcodes/<名前>.preview.png`: 同じ使用例を Notey の CSS・JavaScript・Material Symbols アイコンフォントで描画した、ライト配色の見本。

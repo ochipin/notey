@@ -68,11 +68,9 @@ Keep using familiar v1 shortcodes such as note, tips, warning, card, tab, and de
 
 Shortcodes and numbered lists turn your Markdown into neatly formatted pages.
 
-{{< checklist >}}
-- Numbered lists automatically appear as steps
-- Code blocks include a language label and a copy button
-- A table of contents is generated from h2 and h3 headings and shown on the right
-{{< /checklist >}}
+- [x] Numbered lists automatically appear as steps
+- [x] Code blocks include a language label and a copy button
+- [x] A table of contents is generated from h2 and h3 headings and shown on the right
 
 [Learn more →](/reference/shortcodes/)
 

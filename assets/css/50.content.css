@@ -58,8 +58,9 @@
 }
 .prose ul ul > li::before { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); }
 
-/* チェックリスト（- [x] / - [ ]）。Hugo が出す押せない input を、checklist と同じ印で見せる。
-   項目の間に空行があると、input は li > p の中に入る。 */
+/* チェックリスト（- [x] / - [ ]）。Hugo が出す押せない input を、緑のチェックと空の丸で見せる。
+   項目の間に空行があると、input は li > p の中に入る。
+   （checklist ショートコードは、2026-12-27 に外した：この書き方で足りる。） */
 .prose :where(li, li > p:first-child) > input[type="checkbox"]:disabled {
   appearance: none; position: relative; width: 1em; height: 1em; margin: 0 0.2em 0 0;
   font: inherit; line-height: 1; vertical-align: -0.12em; color: inherit;
@@ -76,7 +77,6 @@
 .prose ul:where(:has(> li > input[type="checkbox"]:disabled, > li > p:first-child > input[type="checkbox"]:disabled)) { padding-left: 1.55rem; }
 .prose ul > li:has(> input[type="checkbox"]:disabled, > p:first-child > input[type="checkbox"]:disabled)::before { content: none; }
 .prose :where(ul > li, ul > li > p:first-child) > input[type="checkbox"]:disabled { position: absolute; left: -1.55rem; top: 0.35em; margin: 0; }
-.prose .checklist > ul > li > input[type="checkbox"]:disabled, .prose .checklist > ul > li > p:first-child > input[type="checkbox"]:disabled { left: 0; }
 
 .prose :not(pre) > code {
   font-size: 0.86em; padding: 0.12em 0.36em;

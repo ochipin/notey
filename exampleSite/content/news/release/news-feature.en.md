@@ -6,12 +6,10 @@ description: "A list by date, categories by folder, \"NEW\" and the latest news 
 ---
 Articles ordered by date can now be shown as a list, by category and as the latest news.
 
-{{< checklist >}}
-- A list, newest first (a heading for each year, 20 articles a page)
-- Categories by folder, each with its own list
-- "NEW" for 30 days after publication
-- The latest news for the home page (the `news` shortcode)
-{{< /checklist >}}
+- [x] A list, newest first (a heading for each year, 20 articles a page)
+- [x] Categories by folder, each with its own list
+- [x] "NEW" for 30 days after publication
+- [x] The latest news for the home page (the `news` shortcode)
 
 See [How to write news](/news/notice/writing-news/) for the details.
 

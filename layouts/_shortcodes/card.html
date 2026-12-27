@@ -1,8 +1,8 @@
 {{/*
-アイコン・見出し・本文を持つカードを表示します。複数並べる場合は card-grid で囲みます。本文には Markdown または従来の HTML を書けます。カード全体をリンクにする場合、本文中にはリンクや操作ボタンを置かないでください。
+見出し・本文を持つカードを表示します。アイコンも付けられます。複数並べる場合は card-grid で囲みます。本文には Markdown または従来の HTML を書けます。カード全体をリンクにする場合、本文中にはリンクや操作ボタンを置かないでください。
 
 @param {string} [title] カードの見出し。
-@param {string} [icon=tips] Notey のアイコン名。例: tips、book、settings。
+@param {string} [icon] Notey のアイコン名。例: tips、book、settings。省略すると、アイコンを表示しません。
 @param {string} [href] カード全体のリンク先。/guides/ のようなページのパスは現在の言語の公開 URL に解決します。省略するとリンクのないカードになります。
 @param {string} [link] href の別名。両方指定した場合は href を優先します。
 @param {bool} [wide=false] card-grid 内で全列幅にする場合は true を指定します。文字列の "true" / "false" も利用できます。

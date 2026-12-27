@@ -108,7 +108,7 @@ This is standard Markdown. `- [x]` shows a green check (done) and `- [ ]` an emp
 - [ ] Save the changes and publish
 ```
 
-The marks only show a state: readers cannot change them on the page. To put a green check on every item of a list, the `checklist` shortcode can be used too.
+The marks only show a state: readers cannot change them on the page.
 
 ## Collapsible sections
 

@@ -12,7 +12,7 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'notey-tasklist-'));
 const output = path.join(work, 'public');
 const origin = 'https://notey.test';
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' };
-const check = '"\ue903"'; // icon-checkbox-on, the mark of the checklist shortcode
+const check = '"\ue903"'; // icon-checkbox-on
 
 function write(name, front, body) {
   const file = path.join(work, 'content', name);
@@ -26,11 +26,11 @@ write('article.md', 'title: Article', [
   'Loose:', '- [x] Done\n\n- [ ] Open\n\n  A second paragraph.\n\n- Plain',
   'Numbered:', '1. [x] Done\n2. [ ] Open',
   'Ordinary:', '- Plain\n- Plain',
-  ...['info', 'tips', 'warning', 'danger', 'checklist'].map(inside)
+  ...['info', 'tips', 'warning', 'danger'].map(inside)
 ].join('\n\n'));
 write('_index.md', 'title: Home', '{{< news section="/news" >}}');
 write('news/_index.md', 'title: News\nlayout: news', '');
-write('news/first.md', 'title: First\ndate: 2026-01-02', tasks + '\n\n' + inside('checklist') + '\n\n<!--more-->\n\nMore');
+write('news/first.md', 'title: First\ndate: 2026-01-02', tasks + '\n\n<!--more-->\n\nMore');
 fs.writeFileSync(path.join(work, 'hugo.json'), JSON.stringify({
   baseURL: origin + '/', title: 'Checklists', theme: path.basename(theme), themesDir: path.dirname(theme),
   params: { fonts: { google: false } }
@@ -66,7 +66,7 @@ const read = () => {
     const background = getComputedStyle(surface).backgroundColor;
     return {
       word: word(li), list: lists.indexOf(li.parentElement), numbered: li.parentElement.tagName === 'OL',
-      part: li.parentElement.parentElement.className === 'checklist', input: input && { checked: input.checked, disabled: input.disabled },
+      input: input && { checked: input.checked, disabled: input.disabled },
       bullet: bullet.content, mark: mark.content, ring: mark.borderTopStyle === 'solid' && mark.borderTopLeftRadius === '50%',
       box: box && { left: box.left, right: box.right, middle: box.top + box.height / 2 }, lines,
       edge: li.parentElement.getBoundingClientRect().left,
@@ -85,7 +85,7 @@ function verify(items, expected) {
     assert(item.textContrast >= 4.5, 'The text can be read' + about);
     if (item.word === 'Plain') {
       assert.equal(item.input, null);
-      assert.equal(item.bullet, item.part ? check : '""', 'An ordinary item keeps its mark' + about);
+      assert.equal(item.bullet, '""', 'An ordinary item keeps its mark' + about);
       continue;
     }
     const done = item.word === 'Done';
@@ -119,7 +119,7 @@ function verify(items, expected) {
       });
       const page = await context.newPage();
       page.on('pageerror', error => errors.push(error.message));
-      for (const [address, expected] of [['/article/', { done: 9, open: 9, plain: 10 }], ['/', { done: 2, open: 2, plain: 2 }]]) {
+      for (const [address, expected] of [['/article/', { done: 8, open: 8, plain: 9 }], ['/', { done: 1, open: 1, plain: 1 }]]) {
         await page.goto(origin + address);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('html').getAttribute('data-theme'), colorScheme);
