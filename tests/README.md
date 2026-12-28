@@ -12,6 +12,7 @@ node scripts/check-search.cjs
 node scripts/check-navigation.cjs
 node scripts/check-fragment.cjs
 node scripts/check-tasklist.cjs
+node scripts/check-table-in-box.cjs
 node scripts/check-credits.cjs
 ```
 
@@ -53,6 +54,14 @@ and in the large panel of the `news` shortcode. In the
 light and the dark theme, a box must show its mark instead of a bullet, stand
 beside the first line of its text without touching it, and be readable on its
 background. Ordinary items must keep their own marks.
+
+The table check builds a page with the same table on the page, in every kind
+of note box (`> [!NOTE]` …), in a quote inside a note, in a quote, in a card
+and in the large panel of the `news` shortcode. In the light and the dark
+theme, the rows of a table must be painted with the page background, so that
+the color of a note does not show through them; in the dark panel a table keeps
+the panel's colors. The header, every cell, inline code and links must be
+readable on what is painted behind them.
 
 The storage link check (`python3 scripts/check-storage-links.py`) needs only
 Hugo and Python. It builds small sites and checks that paths starting with

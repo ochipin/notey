@@ -89,7 +89,9 @@
   border-left: 2px solid var(--accent-line); color: var(--ink-soft);
 }
 
-.table-wrap { min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+/* 表は、ページの地の色で塗る。塗らないと、色の付いた箱（> [!TIP] などのノート）の中に置いたときに、箱の色が
+   行に透けて、読みにくい。地の文に置いた表は、今までと同じ見た目。 */
+.table-wrap { min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
 .prose table { width: 100%; border-collapse: collapse; font-size: var(--step--1); overflow-wrap: normal; }
 .prose th, .prose td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .prose th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }

@@ -153,6 +153,13 @@ a.news-page:hover { background: var(--surface-2); color: var(--ink); text-decora
 .news-feature-body :is(.card-body, .note-body) { color: var(--news-feature-ink); }
 /* Checklists (- [x]): a green that can be read on the dark panel. */
 .news-feature-body input { --ok: var(--news-feature-ok); }
+/* Tables keep the panel's colours. Elsewhere a table is painted with the page
+   background (50.content.css), which would hide the panel's light text here.
+   The header row gets no fill either: the light surface hid its text, and a
+   tint on top of a note's tint leaves too little contrast. */
+.news-feature-body .table-wrap { border-color: var(--news-feature-line); background: transparent; }
+.news-feature-body :is(th, td) { border-bottom-color: var(--news-feature-line); }
+.news-feature-body th { background: transparent; }
 .news-feature-body .lp-actions { margin-top: 0.6rem; gap: 0.5rem; }
 .news-feature-body .btn, .news-feature-body .btn--ghost {
   background: var(--news-feature-btn); border-color: var(--news-feature-btn); color: var(--news-feature-btn-ink);
