@@ -88,7 +88,7 @@
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--surface); color: var(--ink);
 }
-a.lp-feature:hover { border-color: var(--accent-line); background: var(--accent-wash); text-decoration: none; }
+a.lp-feature:hover, .lp-feature--link:hover { border-color: var(--accent-line); background: var(--accent-wash); text-decoration: none; }
 .lp-feature-icon {
   display: grid; place-items: center;
   width: 2.2rem; height: 2.2rem; margin-bottom: 0.35rem;

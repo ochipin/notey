@@ -86,7 +86,9 @@ def check_page(work, page, feature):
         icons = re.findall(r'class="((?:lp-feature-icon )?icon icon-[\w-]+)"', source)
         wanted = [("lp-feature-icon " if feature else "") + "icon icon-" + icon] if icon else []
         assert icons == wanted, "the icon is %s, not %s%s" % (icons, wanted, about)
-        titles = re.findall(r"<h3>(.*?)</h3>" if feature else r'<span class="card-title">(.*?)</span>', source)
+        # The title of a card that is a link is that link (see check-card-links.cjs): read the text of the title.
+        found = re.findall(r"<h3>(.*?)</h3>" if feature else r'<(?:span|a) class="card-title\b[^>]*>(.*?)</(?:span|a)>', source)
+        titles = [re.sub(r"<[^>]+>", "", item) for item in found]
         assert titles == ([title] if title else []), "the title is %s%s" % (titles, about)
         if not feature:
             assert ("card-head" in source) == bool(icon or title), "a heading row only when there is something to show" + about

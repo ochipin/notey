@@ -13,6 +13,7 @@ node scripts/check-navigation.cjs
 node scripts/check-fragment.cjs
 node scripts/check-tasklist.cjs
 node scripts/check-table-in-box.cjs
+node scripts/check-card-links.cjs
 node scripts/check-credits.cjs
 ```
 
@@ -62,6 +63,16 @@ theme, the rows of a table must be painted with the page background, so that
 the color of a note does not show through them; in the dark panel a table keeps
 the panel's colors. The header, every cell, inline code and links must be
 readable on what is painted behind them.
+
+The card link check builds a page with cards that are links (`href`) and have
+another link in their text, as ordinary cards, without a title and as cards
+for the home page (`variant="feature"`). Until 2026-12-28 such a card was an
+`<a>` around everything; a link inside a link is not valid HTML, and the browser
+split the card into several boxes. The generated HTML must have no link inside
+a link; every card must be one box that holds its own text and links; a click
+on the text of the card opens the page of the card and a click on the inner
+link opens the page of that link; the Tab key reaches both, and the card shows
+the focus around itself; a card without a title still has a link with a name.
 
 The storage link check (`python3 scripts/check-storage-links.py`) needs only
 Hugo and Python. It builds small sites and checks that paths starting with

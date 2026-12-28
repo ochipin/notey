@@ -15,11 +15,17 @@
 {{- $class := "card" -}}
 {{- if $feature }}{{ $class = "lp-feature" }}{{ end -}}
 {{- if eq (lower (printf "%v" (.Get "wide"))) "true" }}{{ $class = printf "%s card--wide" $class }}{{ end -}}
-{{- if $href -}}
-<a class="{{ $class }}{{ if not $feature }} card--link{{ end }}" href="{{ partial "page-url.html" (dict "page" .Page "href" $href) }}">
-{{- else -}}
+{{- /* カード全体をリンクにするとき（href）も、カードは article のまま。リンクは、見出しの字に付けて、その押せる範囲を
+     カード全体に広げる（CSS の .card-cover）。それまで（2026-12-28 まで）は、カードそのものを a にしていた：本文に
+     もう 1 つリンクを書くと、リンクの中にリンクが入る形になる。HTML では書けない形なので、ブラウザが、中のリンクの手前で
+     カードを閉じて、本文をカードの外へ出していた（カードが 2 つに割れて見える）。
+     見出しの無いカードは、字の無いリンクを、カード全体に重ねる（読み上げには、本文の字を渡す）。 */ -}}
+{{- $link := "" -}}
+{{- if $href }}{{ $link = partial "page-url.html" (dict "page" .Page "href" $href) }}{{ end -}}
+{{- $title := .Get "title" -}}
+{{- $body := partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) -}}
+{{- if $link }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--link" "card--link") }}{{ end -}}
 <article class="{{ $class }}">
-{{- end }}
 {{- /* icon を書かなければ、アイコンを出さない（2026-12-27。それまでは、省略すると tips＝ロケットの絵を出していて、
      アイコンの無いカードを作れなかった）。通常のカードは、icon も title も無ければ、見出しの行ごと出さない
      （空の行が残ると、本文の上に、すき間ができる）。 */ -}}
@@ -27,17 +33,20 @@
   {{- with .Get "icon" }}
   <span class="lp-feature-icon icon icon-{{ . }}" aria-hidden="true"></span>
   {{- end }}
-  {{ with .Get "title" }}<h3>{{ . }}</h3>{{ end }}
-  <div class="lp-feature-body prose">{{ partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) }}</div>
+  {{ with $title }}<h3>{{ if $link }}<a class="card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</h3>{{ end }}
+  <div class="lp-feature-body prose">{{ $body }}</div>
 {{- else }}
-  {{- if or (.Get "icon") (.Get "title") }}
+  {{- if or (.Get "icon") $title }}
   <span class="card-head">
     {{- with .Get "icon" }}
     <span class="icon icon-{{ . }}" aria-hidden="true"></span>
     {{- end }}
-    {{ with .Get "title" }}<span class="card-title">{{ . }}</span>{{ end }}
+    {{ with $title }}{{ if $link }}<a class="card-title card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}<span class="card-title">{{ . }}</span>{{ end }}{{ end }}
   </span>
   {{- end }}
-  <div class="card-body prose">{{ partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) }}</div>
+  <div class="card-body prose">{{ $body }}</div>
 {{- end }}
-{{ if $href }}</a>{{ else }}</article>{{ end }}
+{{- if and $link (not $title) }}
+  <a class="card-cover card-cover--bare" href="{{ $link }}" aria-label="{{ $body | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 80 | default $href }}"></a>
+{{- end }}
+</article>
