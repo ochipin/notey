@@ -1,0 +1,375 @@
+# English text for HuPongo (see "HuPongo" in the README).
+#
+# HuPongo shows the descriptions of this theme's shortcodes and layouts on its own screens. The text it shows by
+# default is the one written in the theme: the leading comment of layouts/_shortcodes/<name>.html (description and
+# @param), hupongo/shortcodes/<name>.yaml (usage, snippet) and hupongo/layouts/<name>.yaml (label, description).
+# When HuPongo's display language is English, it uses the text in this file instead, item by item. An item that is
+# not written here is shown with the default text.
+#
+# When you add or change a shortcode, an argument or a layout, change this file as well.
+schema_version: 1
+
+layouts:
+  faq:
+    label: "Frequently asked questions (FAQ)"
+    description: "Turns the pages in this folder into a list of questions and short answers. A page with more to read gets a link to it."
+  landing:
+    label: "Use the whole page (no sidebar or table of contents)"
+    description: "Shows only the body, across the full width of the screen, without the sidebar, breadcrumbs, title or table of contents. Lay out cards and sections as on the home page."
+  news:
+    label: "List, newest first (news and articles)"
+    description: "Lists the pages in this folder from the newest, under a heading for each year."
+
+shortcodes:
+  actions:
+    description: "An area that lays out buttons side by side. They wrap when the screen is narrow. It takes no arguments."
+    usage: |
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Read the docs{{< /button >}}
+      {{< button href="/" >}}See examples{{< /button >}}
+      {{< /actions >}}
+    snippet: |
+      {{< actions >}}
+      {{< button href="/" primary=true >}}Get started{{< /button >}}
+      {{< button href="/" >}}Read more{{< /button >}}
+      {{< /actions >}}
+  badge:
+    description: "Shows a short label within the text. You can also pass the text as the first positional argument instead of text."
+    params:
+      text: "The text shown on the badge. Leave it out when you use the positional argument."
+      kind: "The color scheme. default is the standard one, new is green, and beta uses the accent color."
+    usage: |
+      Default {{< badge text="Docs" >}}
+      New {{< badge text="NEW" kind="new" >}}
+      Beta {{< badge text="BETA" kind="beta" >}}
+    snippet: |
+      {{< badge text="NEW" kind="new" >}}
+  button:
+    description: "Shows a link as a button. The enclosed text becomes the label."
+    params:
+      href: "The link target. For a page in the site, leave out the language prefix, as in /guides/, and it resolves to the published URL in the current language."
+      primary: "Set to true to use the accent color."
+      arrow: "Set to true to add a right arrow."
+    usage: |
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Read the guide{{< /button >}}
+      {{< button href="/" >}}Back to the top{{< /button >}}
+      {{< /actions >}}
+    snippet: |
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Link label{{< /button >}}
+      {{< /actions >}}
+  card:
+    description: "Shows a card with a heading and a body. It can also have an icon. Wrap several cards in card-grid to lay them out. The body can be Markdown or plain HTML. Even when the whole card is a link, the links in the body go to their own targets."
+    params:
+      title: "The heading of the card."
+      icon: "A Notey icon name, such as tips, book or settings. Without it, no icon is shown."
+      href: "The link target of the whole card (of the button, when button is set). A page path such as /guides/ resolves to the published URL in the current language. Without it, the card has no link."
+      link: "An alias of href. When both are set, href is used."
+      button: "The text of a button shown at the bottom right of the card, such as Apply. Use it together with href. A card with a button goes to href only when the button is pressed (the whole card is not a link). On a regular card, the icon is shown large on the left."
+      wide: "Set to true to span all the columns inside card-grid. The strings \"true\" and \"false\" also work."
+      variant: "default is a regular card, and feature is a card for the home page. Without it, the card takes the variant of the surrounding card-grid."
+    usage: |
+      {{< card title="Getting started" icon="book" href="/" >}}
+      Go through the basics **step by step**.
+
+      Click anywhere on the card to open the guide.
+      {{< /card >}}
+    snippet: |
+      {{< card title="Card title" icon="book" variant="default" >}}
+      Write the description of the card here in Markdown.
+      {{< /card >}}
+  card-grid:
+    description: "A grid that lays out several cards to fit the screen width. Put card shortcodes inside. A card with wide=true spans all the columns."
+    params:
+      variant: "default is a regular list of cards, and feature is a list of cards for the home page. The cards inside take on the same look."
+    usage: |
+      {{< card-grid variant="feature" >}}
+      {{< card title="Learn the basics" icon="book" >}}
+      A guide for people using it for the first time.
+      {{< /card >}}
+      {{< card title="Check the settings" icon="settings" >}}
+      Find the settings that suit you.
+      {{< /card >}}
+      {{< card title="Tips for your work" icon="tips" wide=true >}}
+      A card with `wide=true` spans all the columns of the grid.
+      {{< /card >}}
+      {{< /card-grid >}}
+    snippet: |
+      {{< card-grid variant="default" >}}
+      {{< card title="First card" icon="book" >}}
+      Write the description here in Markdown.
+      {{< /card >}}
+      {{< card title="Second card" icon="tips" >}}
+      Write the description here in Markdown.
+      {{< /card >}}
+      {{< /card-grid >}}
+  column:
+    description: "One column inside columns. The body can hold Markdown such as headings, lists, tables, code and images, as well as other shortcodes. It takes no arguments."
+    usage: |
+      {{< columns >}}
+      {{< column >}}
+      ### Write a column in Markdown
+
+      Besides **headings and lists**, you can place images, tables and code.
+
+      - Edit the text
+      - Check how it looks
+      {{< /column >}}
+      {{< column >}}
+      ### Another column
+
+      On a narrow screen, the columns are stacked vertically.
+      {{< /column >}}
+      {{< /columns >}}
+    snippet: |
+      {{< column >}}
+      ### Column heading
+
+      Write the Markdown text here.
+      {{< /column >}}
+  columns:
+    description: "Lays out the column shortcodes directly inside it as columns that fit the screen width. Markdown can be written in each column. Plain HTML elements such as div also work."
+    params:
+      layout: "equal makes evenly sized columns automatically. With wide-right / wide-left, there are two columns with the right / left one wider, which become one column at screen widths of 900px or less."
+      align: "start aligns the columns at the top, and center centers each column vertically."
+    usage: |
+      {{< columns layout="wide-right" align="center" >}}
+      {{< column >}}
+      ### Prepare
+
+      Check the files and settings you need.
+
+      - Open the working folder
+      - Organize the content
+      {{< /column >}}
+      {{< column >}}
+      ### Publish
+
+      Check the result in the preview.
+
+      - Check the links
+      - Publish the changes
+      {{< /column >}}
+      {{< /columns >}}
+    snippet: |
+      {{< columns layout="equal" align="start" >}}
+      {{< column >}}
+      ### Left column
+
+      Write the Markdown text here.
+      {{< /column >}}
+      {{< column >}}
+      ### Right column
+
+      Write the Markdown text here.
+      {{< /column >}}
+      {{< /columns >}}
+  command:
+    description: "Shows a short command with a copy button. Write the command as it is in the enclosed text. For long code, use a regular Markdown code block."
+    usage: |
+      {{< command >}}hugo server{{< /command >}}
+    snippet: |
+      {{< command >}}hugo server{{< /command >}}
+  event:
+    description: "One entry of a timeline. Write it inside timeline. The body can be Markdown (including code, lists and note boxes written with \"> [!NOTE]\")."
+    params:
+      time: "The time. Write it any way you like, such as \"11:50\", \"12/25 11:50\" or \"2026-12-25 11:50\". Within one timeline, write every time the same way (it is used for sorting)."
+      status: "A short word for the state (Incident, Investigating, In progress, Resolved and so on). It is shown as a colored tag."
+      kind: "The color. info is blue, tips is green, warning is orange, and danger is red (the same four colors as the note boxes written with \"> [!NOTE]\" and so on). Without it, the color follows the word in status (incident and outage are red, investigating and in progress are orange, resolved and completed are green, scheduled and notice are blue, and so on). Any other word is gray."
+    usage: |
+      {{< timeline open=true >}}
+      {{< event time="12/24 17:00" status="Scheduled" >}}
+      A check will take place on 12/25, from 9:00 to 12:00.
+      {{< /event >}}
+      {{< event time="12/25 9:00" status="Checking" kind="warning" >}}
+      The check has started. You can see the state with this command:
+
+      ```bash
+      systemctl status example
+      ```
+      {{< /event >}}
+      {{< /timeline >}}
+    snippet: |
+      {{< event time="12:00" status="In progress" >}}
+      Write the update here.
+      {{< /event >}}
+  hero:
+    description: "Shows the headline and the image at the top. Arguments you leave out are read from the page's params.hero. The body can hold a description and actions / command, which are shown in the order they are written."
+    params:
+      title: "The headline. Without it, params.hero.title is used, then the page title."
+      eyebrow: "A short label above the heading."
+      lead: "The description."
+      image: "The image URL. Without it, params.hero.image, params.character and favicon.png are used, in that order."
+      imageAlt: "The alternative text of the image."
+    usage: |
+      {{< hero title="Collect, organize, and *find your documentation*" eyebrow="Notey · Documentation theme" lead="Bring together the information people need, and deliver it in a readable form." image="/favicon.png" imageAlt="A squirrel reading a book" >}}
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Read the docs{{< /button >}}
+      {{< button href="/" >}}See examples{{< /button >}}
+      {{< /actions >}}
+      {{< command >}}hugo server{{< /command >}}
+      {{< /hero >}}
+    snippet: |
+      {{< hero title="Headline" lead="Write a description of the site." image="/favicon.png" >}}
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Get started{{< /button >}}
+      {{< /actions >}}
+      {{< /hero >}}
+  icon:
+    description: "Shows an icon from the font bundled with Notey within the text. You can also give the name as the first positional argument instead of name. It is decorative, so put text that carries the meaning next to it."
+    params:
+      name: "The icon name, such as book, code, settings or tips. The icon- prefix is not needed."
+    usage: |
+      {{< icon name="book" >}} Guide&emsp;
+      {{< icon name="code" >}} Code&emsp;
+      {{< icon name="settings" >}} Settings&emsp;
+      {{< icon name="tips" >}} Tips
+    snippet: |
+      {{< icon name="book" >}} Guide
+  news:
+    description: "Shows what is new in a folder (news, updates, technical notes and other pages listed by date). The newest page is shown large, the next ones are listed on the right, and a link to the list is added. Put it on the home page, for example. The large box shows the part of the page's body above <!--more--> (the description if there is none, or the first paragraph if there is no description either)."
+    params:
+      section: "The folder whose new pages are shown. Write the path of a folder whose _index.md has layout: news, without the language prefix."
+      count: "The number of pages listed on the right. With 0, only the newest page is shown."
+      title: "The heading. Without it, it is \"What's new\"."
+    usage: |
+      {{< news section="/news" count=3 >}}
+    snippet: |
+      {{< news section="/news" >}}
+  num:
+    description: "Shows a regular numbered list instead of round step numbers. Write a Markdown numbered list in the body. It takes no arguments."
+    usage: |
+      {{< num >}}
+      1. Open the document
+      2. Add the information needed
+      3. Check the content and save
+      {{< /num >}}
+    snippet: |
+      {{< num >}}
+      1. First item
+      2. Second item
+      3. Third item
+      {{< /num >}}
+  section:
+    description: "Makes the body one section. Markdown and nested shortcodes can be used. The heading row can have an icon, and a link placed on the right."
+    params:
+      title: "The heading of the section."
+      icon: "A Notey icon name shown before the heading, such as user, settings or database. Without it, no icon is shown."
+      variant: "band turns the heading row into a colored band and narrows the space between sections (for pages that line up cards). Use cta for a centered call to action with a background."
+      more: "The target of the link shown on the right of the heading row. A page path such as /guides/ resolves to the published URL in the current language. Without it, no link is shown."
+      moreText: "The text of the more link. Without it, it is \"Read more\"."
+    usage: |
+      {{< section title="Start writing your docs" variant="cta" >}}
+      The guide takes you through the steps from setup to publishing.
+
+      {{< actions >}}
+      {{< button href="/" primary=true arrow=true >}}Read the guide{{< /button >}}
+      {{< /actions >}}
+      {{< /section >}}
+    snippet: |
+      {{< section title="Section heading" >}}
+      Write the Markdown text here.
+
+      - First item
+      - Second item
+      {{< /section >}}
+  spec:
+    description: "One item inside specs. The enclosed text becomes the description."
+    params:
+      value: "A number or a short text to highlight."
+    usage: |
+      {{< specs >}}
+      {{< spec value="ja / en" >}}Multilingual{{< /spec >}}
+      {{< spec value="Light / Dark" >}}Switch and compare color schemes{{< /spec >}}
+      {{< /specs >}}
+    snippet: |
+      {{< specs >}}
+      {{< spec value="Feature or number" >}}Write a short description here.{{< /spec >}}
+      {{< /specs >}}
+  specs:
+    description: "Lines up numbers and short features in a band. Put spec shortcodes inside. It takes no arguments."
+    usage: |
+      {{< specs >}}
+      {{< spec value="ja / en" >}}Multilingual{{< /spec >}}
+      {{< spec value="Light / Dark" >}}Switch and compare color schemes{{< /spec >}}
+      {{< spec value="Ctrl + K" >}}Search the docs{{< /spec >}}
+      {{< /specs >}}
+    snippet: |
+      {{< specs >}}
+      {{< spec value="First feature" >}}Short description{{< /spec >}}
+      {{< spec value="Second feature" >}}Short description{{< /spec >}}
+      {{< /specs >}}
+  steps:
+    description: "Shows a procedure as steps with round numbers. Write a Markdown numbered list in the body. It takes no arguments."
+    usage: |
+      {{< steps >}}
+      1. **Prepare** — Open the working folder.
+      2. **Edit** — Add content to the page.
+      3. **Check** — Check the result in the preview.
+      {{< /steps >}}
+    snippet: |
+      {{< steps >}}
+      1. **Step 1** — Write the description here.
+      2. **Step 2** — Write the description here.
+      3. **Step 3** — Write the description here.
+      {{< /steps >}}
+  tab:
+    description: "Groups consecutive tab shortcodes into switchable tabs. Do not put a heading or another element between the tabs. The body supports Markdown, and switching needs the theme's JavaScript."
+    params:
+      title: "The heading of the tab. Without it, the tabs are numbered Tab 1, Tab 2 and so on."
+      active: "Set to true only on the tab to show first. Without it, the first tab is selected (the string false also counts as set)."
+    usage: |
+      {{< tab title="Settings" active=true >}}
+      ```yaml
+      title: "Documentation site"
+      defaultContentLanguage: en
+      ```
+      {{< /tab >}}
+      {{< tab title="How to use" >}}
+      Write the settings in `hugo.yaml`, and check the result in the preview.
+      Click a tab to switch the content.
+      {{< /tab >}}
+    snippet: |
+      {{< tab title="Tab 1" active=true >}}
+      This is the text of the first tab.
+      {{< /tab >}}
+      {{< tab title="Tab 2" >}}
+      This is the text of the second tab.
+      {{< /tab >}}
+  timeline:
+    description: "Shows progress as a timeline (the handling of an incident, the progress of work and so on). Write one event inside for each update. Updates with a newer time come first, and the newest one is shown large, as \"Latest\". Earlier updates are folded into the \"Show earlier updates\" button."
+    params:
+      open: "Set to true to show everything without folding."
+      sort: "Set to false to keep the order as written, without sorting (the one written first is \"Latest\"). Sorting compares the numbers in time from the left, so write the time the same way in every event (do not mix \"11:50\" and \"12/25 11:50\"). When the times are not written the same way, the order as written is kept as well."
+    usage: |
+      {{< timeline open=true >}}
+      {{< event time="10:52" status="Incident" >}}
+      Writing files to the shared folder is slow.
+      {{< /event >}}
+      {{< event time="11:10" status="Investigating" >}}
+      We are looking into the cause.
+      {{< /event >}}
+      {{< event time="12:40" status="Resolved" >}}
+      It has been restored. You can use it as usual.
+      {{< /event >}}
+      {{< /timeline >}}
+    snippet: |
+      {{< timeline >}}
+      {{< event time="10:00" status="Incident" >}}
+      Write the first update here.
+      {{< /event >}}
+      {{< event time="11:00" status="Resolved" >}}
+      Add newer updates here.
+      {{< /event >}}
+      {{< /timeline >}}
+  video:
+    description: "Shows a video with the browser's standard playback controls. Give the URL of an MP4 or WebM file, not the URL of a page on YouTube or a similar site. The first positional argument can be used instead of src."
+    params:
+      src: "The URL of the video file. For example, /media/demo.webm when the file is placed at static/media/demo.webm."
+      poster: "The URL of an image shown before playback."
+      caption: "A description shown below the video. Markdown such as emphasis can be used."
+    usage: |
+      {{< video src="/media/demo.webm" poster="/media/demo-poster.png" caption="Demo — press the play button to watch the video." >}}
+    snippet: |
+      {{< video src="/media/demo.webm" caption="Description of the video" >}}
