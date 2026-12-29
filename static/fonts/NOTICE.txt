@@ -9,13 +9,13 @@ Google — Material Symbols Rounded
 
 File: icomoon.woff
 Font name: Notey Material Symbols
-Contents: 48 icons in U+E900 through U+E933, excluding U+E916, U+E917,
+Contents: 62 icons in U+E900 through U+E941, excluding U+E916, U+E917,
 U+E91D, and U+E91E.
-SHA-256: f6e1d325cb900934a863f272ecdbce89acdd0503347fbe999fcb4f989a367fb8
+SHA-256: bccf3e7083a0c4472ea0b4625b813bc1361435cc9f7fb2ec82c48d743c0397bc
 Per-icon source URLs, SHA-256 checksums, variants, and codepoint/name mappings
 are recorded in the accompanying icon-sources.json.
 
-All 48 icon glyphs were built from official Google SVGs at the revision
+All 62 icon glyphs were built from official Google SVGs at the revision
 above. The former mixed-source font was completely replaced; none of its
 outlines are included. Proxmox, Tux/Linux, Docker, and Windows remain excluded.
 
@@ -26,6 +26,15 @@ and transformed from SVG coordinates to the font's upward Y axis. Ascent is
 TrueType-compatible outlines, and the glyphs were assigned Notey's existing
 private-use codepoints and packed into WOFF. Original SVGs are preserved
 unchanged in the theme source.
+
+Modified by the Notey contributors on 2026-12-29: fourteen icons were added
+from the same revision and converted in the same way: database_search
+(U+E934), database_upload (U+E935), database_off (U+E936), person (U+E937),
+person_add (U+E938), person_search (U+E939), person_edit (U+E93A),
+person_check (U+E93B), person_cancel (U+E93C), lock (U+E93D), group
+(U+E93E), group_add (U+E93F), group_remove (U+E940), and group_search
+(U+E941). Their SVGs were retrieved on 2026-12-29. The 48 existing glyphs are unchanged. The CSS name calendar
+was added as a second name for date (U+E91A); no glyph was added for it.
 
 The icomoon.woff filename and icomoon CSS family name are retained for
 compatibility. The replacement font is generated with FontTools, not IcoMoon.

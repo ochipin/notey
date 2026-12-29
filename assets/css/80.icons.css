@@ -20,6 +20,20 @@
 .icon-save:before { content: "\e92b"; }
 .icon-cloud:before { content: "\e92c"; }
 .icon-database:before { content: "\e92d"; }
+.icon-database-search:before { content: "\e934"; }
+.icon-database-add:before { content: "\e935"; }
+.icon-database-off:before { content: "\e936"; }
+.icon-user:before, .icon-person:before, .icon-people:before { content: "\e937"; }
+.icon-user-add:before, .icon-person-add:before, .icon-people-add:before { content: "\e938"; }
+.icon-user-search:before, .icon-person-search:before, .icon-people-search:before { content: "\e939"; }
+.icon-user-edit:before, .icon-person-edit:before, .icon-people-edit:before { content: "\e93a"; }
+.icon-user-check:before, .icon-person-check:before, .icon-people-check:before { content: "\e93b"; }
+.icon-user-remove:before, .icon-person-remove:before, .icon-people-remove:before, .icon-user-delete:before, .icon-person-delete:before, .icon-people-delete:before { content: "\e93c"; }
+.icon-password:before, .icon-lock:before { content: "\e93d"; }
+.icon-group:before { content: "\e93e"; }
+.icon-group-add:before { content: "\e93f"; }
+.icon-group-remove:before, .icon-group-delete:before { content: "\e940"; }
+.icon-group-search:before { content: "\e941"; }
 .icon-deploy:before, .icon-module:before { content: "\e92e"; }
 .icon-security:before { content: "\e92f"; }
 .icon-settings:before, .icon-config:before { content: "\e930"; }
@@ -37,7 +51,7 @@
 .icon-git:before { content: "\e91f"; }
 .icon-mail:before { content: "\e918"; }
 .icon-terminal:before { content: "\e919"; }
-.icon-date:before { content: "\e91a"; }
+.icon-date:before, .icon-calendar:before { content: "\e91a"; }
 .icon-code:before { content: "\e91b"; }
 .icon-network:before { content: "\e91c"; }
 .icon-drop-arrow:before { content: "\e915"; }

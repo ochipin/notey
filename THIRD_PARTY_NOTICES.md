@@ -27,7 +27,7 @@ Attribution: Google, Material Symbols.
 - Source URLs, SHA-256 checksums, variants, and name/codepoint mappings:
   [icons/material-symbols/manifest.json](icons/material-symbols/manifest.json)
 
-Every one of the 48 bundled icon glyphs is built from an official Google SVG
+Every one of the 62 bundled icon glyphs is built from an official Google SVG
 at the pinned revision above. These assets replace the former mixed-source
 font in full; no outlines from that font are reused. Historical shape
 comparisons are not the provenance record for the replacement font.
@@ -37,9 +37,9 @@ comparisons are not the provenance record for the replacement font.
 - File: `static/fonts/icomoon.woff`
 - Font name: Notey Material Symbols
 - Generator: FontTools 4.65.0, using [scripts/build-icons.py](scripts/build-icons.py)
-- Contents: 48 icons in U+E900 through U+E933, excluding U+E916, U+E917,
+- Contents: 62 icons in U+E900 through U+E941, excluding U+E916, U+E917,
   U+E91D, and U+E91E
-- SHA-256: `f6e1d325cb900934a863f272ecdbce89acdd0503347fbe999fcb4f989a367fb8`
+- SHA-256: `bccf3e7083a0c4472ea0b4625b813bc1361435cc9f7fb2ec82c48d743c0397bc`
 - CSS names and codepoints: `assets/css/80.icons.css`
 
 Modified by the Notey contributors on 2026-09-16: selected SVG artwork was
@@ -48,6 +48,31 @@ from SVG coordinates to the font's upward Y axis. The font uses an ascent of
 960 and a descent of -64, normalized metrics, and TrueType-compatible curves.
 The glyphs were assigned Notey's existing private-use codepoints and packed
 into a WOFF file. Source SVG files are preserved without modification.
+
+Modified by the Notey contributors on 2026-12-29: fourteen icons were added from
+the same upstream revision and converted in the same way. Their SVGs were
+retrieved on 2026-12-29 and are recorded in the manifest like the others.
+
+| Codepoint | Material symbol | CSS names |
+|:--|:--|:--|
+| U+E934 | `database_search` | `database-search` |
+| U+E935 | `database_upload` | `database-add` |
+| U+E936 | `database_off` | `database-off` |
+| U+E937 | `person` | `user`, `person`, `people` |
+| U+E938 | `person_add` | `user-add`, `person-add`, `people-add` |
+| U+E939 | `person_search` | `user-search`, `person-search`, `people-search` |
+| U+E93A | `person_edit` | `user-edit`, `person-edit`, `people-edit` |
+| U+E93B | `person_check` | `user-check`, `person-check`, `people-check` |
+| U+E93C | `person_cancel` | `user-remove`, `person-remove`, `people-remove`, `user-delete`, `person-delete`, `people-delete` |
+| U+E93D | `lock` | `password`, `lock` |
+| U+E93E | `group` | `group` |
+| U+E93F | `group_add` | `group-add` |
+| U+E940 | `group_remove` | `group-remove`, `group-delete` |
+| U+E941 | `group_search` | `group-search` |
+
+The 48 existing glyphs, names, and codepoints are unchanged. The CSS name
+`calendar` was added as a second name for `date` (U+E91A, `calendar_month`);
+no glyph was added for it.
 
 The `icomoon.woff` filename and CSS family name `icomoon` are retained for
 compatibility. The replacement font is generated with FontTools, not IcoMoon.

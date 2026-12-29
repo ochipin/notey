@@ -58,7 +58,7 @@ def build(manifest):
     }
     entries = sorted(manifest["icons"], key=lambda icon: int(icon["codepoint"], 16))
     mapped = {int(icon["codepoint"], 16): icon["names"] for icon in entries}
-    require(len(entries) == len(mapped) == 48, "Expected 48 distinct icon codepoints.")
+    require(len(entries) == len(mapped) == 62, "Expected 62 distinct icon codepoints.")
     require(mapped == aliases, "Manifest and CSS icon names/codepoints differ.")
     require(not REMOVED.intersection(mapped), "Removed brand codepoints must remain absent.")
 

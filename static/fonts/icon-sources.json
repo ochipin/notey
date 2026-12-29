@@ -21,7 +21,7 @@
     "descent": -64,
     "generator": "FontTools",
     "generator_version": "4.65.0",
-    "sha256": "f6e1d325cb900934a863f272ecdbce89acdd0503347fbe999fcb4f989a367fb8"
+    "sha256": "bccf3e7083a0c4472ea0b4625b813bc1361435cc9f7fb2ec82c48d743c0397bc"
   },
   "icons": [
     {
@@ -315,7 +315,8 @@
     {
       "codepoint": "E91A",
       "names": [
-        "date"
+        "date",
+        "calendar"
       ],
       "symbol": "calendar_month",
       "variant": "outlined",
@@ -602,6 +603,205 @@
       "upstream_path": "symbols/web/history/materialsymbolsrounded/history_24px.svg",
       "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/history/materialsymbolsrounded/history_24px.svg",
       "sha256": "98a0aacd0f8de1393b7fd627f3a4958986c33009192d59f022269505df6dbe51"
+    },
+    {
+      "codepoint": "E934",
+      "names": [
+        "database-search"
+      ],
+      "symbol": "database_search",
+      "variant": "outlined",
+      "file": "svg/database_search_24px.svg",
+      "upstream_path": "symbols/web/database_search/materialsymbolsrounded/database_search_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/database_search/materialsymbolsrounded/database_search_24px.svg",
+      "sha256": "17075677f09934a3afb0e6d63cc863207885397e5fc0c67a730e736c6c186a8a",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E935",
+      "names": [
+        "database-add"
+      ],
+      "symbol": "database_upload",
+      "variant": "outlined",
+      "file": "svg/database_upload_24px.svg",
+      "upstream_path": "symbols/web/database_upload/materialsymbolsrounded/database_upload_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/database_upload/materialsymbolsrounded/database_upload_24px.svg",
+      "sha256": "07d90bf052a48f28d6278ab036dd5c198ee41009e3c210a40046ad706b16a8e4",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E936",
+      "names": [
+        "database-off"
+      ],
+      "symbol": "database_off",
+      "variant": "outlined",
+      "file": "svg/database_off_24px.svg",
+      "upstream_path": "symbols/web/database_off/materialsymbolsrounded/database_off_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/database_off/materialsymbolsrounded/database_off_24px.svg",
+      "sha256": "8ece3fb052104a052dfb9308c83c9be5e08cc85a3af80d1f5b783c90c4af36cc",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E937",
+      "names": [
+        "user",
+        "person",
+        "people"
+      ],
+      "symbol": "person",
+      "variant": "outlined",
+      "file": "svg/person_24px.svg",
+      "upstream_path": "symbols/web/person/materialsymbolsrounded/person_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person/materialsymbolsrounded/person_24px.svg",
+      "sha256": "b60e9574bc2566ea0e72710cd40e4f61a00449130bdc258c0a1006af6857d727",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E938",
+      "names": [
+        "user-add",
+        "person-add",
+        "people-add"
+      ],
+      "symbol": "person_add",
+      "variant": "outlined",
+      "file": "svg/person_add_24px.svg",
+      "upstream_path": "symbols/web/person_add/materialsymbolsrounded/person_add_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person_add/materialsymbolsrounded/person_add_24px.svg",
+      "sha256": "97df7216731fa7d7be9d2c10ed151572cf633716e814fee5cd53b92d3636e1d0",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E939",
+      "names": [
+        "user-search",
+        "person-search",
+        "people-search"
+      ],
+      "symbol": "person_search",
+      "variant": "outlined",
+      "file": "svg/person_search_24px.svg",
+      "upstream_path": "symbols/web/person_search/materialsymbolsrounded/person_search_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person_search/materialsymbolsrounded/person_search_24px.svg",
+      "sha256": "705ac68197acb2938b8be5e1f39b91a86ad81ec3e2452cb592199e6d662133dd",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93A",
+      "names": [
+        "user-edit",
+        "person-edit",
+        "people-edit"
+      ],
+      "symbol": "person_edit",
+      "variant": "outlined",
+      "file": "svg/person_edit_24px.svg",
+      "upstream_path": "symbols/web/person_edit/materialsymbolsrounded/person_edit_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person_edit/materialsymbolsrounded/person_edit_24px.svg",
+      "sha256": "1e38de3223220b5e424a681cdb7812108540985cee65cf91cc40ef14614a9535",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93B",
+      "names": [
+        "user-check",
+        "person-check",
+        "people-check"
+      ],
+      "symbol": "person_check",
+      "variant": "outlined",
+      "file": "svg/person_check_24px.svg",
+      "upstream_path": "symbols/web/person_check/materialsymbolsrounded/person_check_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person_check/materialsymbolsrounded/person_check_24px.svg",
+      "sha256": "39cd32ccd83777275993181d1d9227b4eabfd148f834a87dc95028f74646b97c",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93C",
+      "names": [
+        "user-remove",
+        "person-remove",
+        "people-remove",
+        "user-delete",
+        "person-delete",
+        "people-delete"
+      ],
+      "symbol": "person_cancel",
+      "variant": "outlined",
+      "file": "svg/person_cancel_24px.svg",
+      "upstream_path": "symbols/web/person_cancel/materialsymbolsrounded/person_cancel_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/person_cancel/materialsymbolsrounded/person_cancel_24px.svg",
+      "sha256": "6a6155e2744f6b7c026ca2bc95add39445449cb083d38ef881c7259c505a1d0c",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93D",
+      "names": [
+        "password",
+        "lock"
+      ],
+      "symbol": "lock",
+      "variant": "outlined",
+      "file": "svg/lock_24px.svg",
+      "upstream_path": "symbols/web/lock/materialsymbolsrounded/lock_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/lock/materialsymbolsrounded/lock_24px.svg",
+      "sha256": "148a3da500ee74920d4f80984e8f73830b1f4e613bac095502d854b9c700315c",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93E",
+      "names": [
+        "group"
+      ],
+      "symbol": "group",
+      "variant": "outlined",
+      "file": "svg/group_24px.svg",
+      "upstream_path": "symbols/web/group/materialsymbolsrounded/group_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/group/materialsymbolsrounded/group_24px.svg",
+      "sha256": "911624e04d36c60f9b1a8d9266df0eeb92fe764e852142e23d3f1a47489cd325",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E93F",
+      "names": [
+        "group-add"
+      ],
+      "symbol": "group_add",
+      "variant": "outlined",
+      "file": "svg/group_add_24px.svg",
+      "upstream_path": "symbols/web/group_add/materialsymbolsrounded/group_add_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/group_add/materialsymbolsrounded/group_add_24px.svg",
+      "sha256": "b5c4a1bcd0929e3590369c0a2538ca5d7f4e71f417863d67204ca8dfd77439cd",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E940",
+      "names": [
+        "group-remove",
+        "group-delete"
+      ],
+      "symbol": "group_remove",
+      "variant": "outlined",
+      "file": "svg/group_remove_24px.svg",
+      "upstream_path": "symbols/web/group_remove/materialsymbolsrounded/group_remove_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/group_remove/materialsymbolsrounded/group_remove_24px.svg",
+      "sha256": "6360a51bf6b67a154ca4176f90b4c56b111f3f27f183e5925b721bc4d733dd9a",
+      "retrieved_on": "2026-12-29"
+    },
+    {
+      "codepoint": "E941",
+      "names": [
+        "group-search"
+      ],
+      "symbol": "group_search",
+      "variant": "outlined",
+      "file": "svg/group_search_24px.svg",
+      "upstream_path": "symbols/web/group_search/materialsymbolsrounded/group_search_24px.svg",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/40a7a292a79d9394157e1ea24f83d52d5e17c556/symbols/web/group_search/materialsymbolsrounded/group_search_24px.svg",
+      "sha256": "fa7448a96ec65bbc0accfc588599e4c0d40136040b1049d1e3af5b8c27b7da21",
+      "retrieved_on": "2026-12-29"
     }
   ]
 }

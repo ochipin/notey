@@ -671,7 +671,7 @@ HuPongo の「ページの設定」→「表示・一覧」の「レイアウト
 
 ## ライセンス
 
-テーマ本体は [MIT](LICENSE) です。アイコンの元 SVG と、それらから生成したフォントには [Apache License 2.0](LICENSES/Apache-2.0.txt) が適用されます。48 個すべてを Google 公式の Material Symbols Rounded から取得し直し、出典が未確定だった旧フォントの図形は使用していません。
+テーマ本体は [MIT](LICENSE) です。アイコンの元 SVG と、それらから生成したフォントには [Apache License 2.0](LICENSES/Apache-2.0.txt) が適用されます。アイコンは 62 個です。旧 Notey から引き継いだ 48 個は、すべてを Google 公式の Material Symbols Rounded から取得し直し、出典が未確定だった旧フォントの図形は使用していません。2026-12 に追加した 14 個（`database-search`・`database-add`・`database-off`、`user`（`person`・`people`）とその `-add`・`-search`・`-edit`・`-check`・`-remove`（`-delete`）、`lock`（`password`）、`group` とその `-add`・`-remove`（`-delete`）・`-search`）も、同じ取得元の同じコミットから取得しています。
 
 各ページのフッターと検索画面の「ライセンス・クレジット」から、共通のダイアログを開けます。最初は Notey、Material Symbols、Mermaid、KaTeX、MiniSearch の名前・用途・ライセンスをコンパクトに表示し、各項目の「詳細」から説明・ライセンス原文・出典を確認できます。依存ライブラリの一覧は詳細内で展開できます。開き直すと一覧表示に戻ります。日英表示・モバイル・ダークモードに対応し、検索中に開いた場合も検索内容を保持します。Esc、閉じるボタン、背景のクリックで閉じられます。
 
