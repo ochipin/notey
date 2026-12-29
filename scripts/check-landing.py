@@ -14,8 +14,9 @@ the root and in two under /docs/, and reads the generated HTML:
   - a `section` without the new arguments is written exactly as before; `icon`
     and `more` add the heading row, `variant="band"` makes it a band, and a
     call-to-action (`variant="cta"`) shows neither;
-  - a `card` with `button` shows the button once, after its text, and the
-    button is no link of its own; a card without it is written as before;
+  - a `card` with `button` shows the button once, after its text; the button
+    is the only link of the card, which is no link as a whole (a click opens
+    the page only on the button); a card without it is written as before;
   - `button` without `href` stops the build and says so;
   - links (`more`, `href`) lead to the page in the language of the reader.
 
@@ -140,11 +141,11 @@ SECTIONS = {
 
 # name: (arguments, a link in the text, the classes of an ordinary card, button expected)
 CARDS = {
-    "action": (' title="Action" icon="user-add" href="/guide/first/" button="Apply"', False, "card card--link card--action card--action-icon", True),
-    "action-inner": (' title="Inner" icon="lock" href="/guide/first/" button="Apply"', True, "card card--link card--action card--action-icon", True),
-    "action-no-icon": (' title="No icon" href="/guide/first/" button="Apply"', False, "card card--link card--action", True),
-    "action-bare": (' href="/guide/first/" button="Apply"', False, "card card--link card--action", True),
-    "action-wide": (' title="Wide" icon="mail" link="/guide/first/" button="Apply" wide=true', False, "card card--wide card--link card--action card--action-icon", True),
+    "action": (' title="Action" icon="user-add" href="/guide/first/" button="Apply"', False, "card card--action card--action-icon", True),
+    "action-inner": (' title="Inner" icon="lock" href="/guide/first/" button="Apply"', True, "card card--action card--action-icon", True),
+    "action-no-icon": (' title="No icon" href="/guide/first/" button="Apply"', False, "card card--action", True),
+    "action-bare": (' href="/guide/first/" button="Apply"', False, "card card--action", True),
+    "action-wide": (' title="Wide" icon="mail" link="/guide/first/" button="Apply" wide=true', False, "card card--wide card--action card--action-icon", True),
     "linked": (' title="Linked" icon="book" href="/guide/first/"', True, "card card--link", False),
     "plain": (' title="Plain" icon="book"', False, "card", False),
 }
@@ -276,7 +277,7 @@ def check_cards(root, prefix, about):
     for feature, grid in ((False, "cards"), (True, "lp-features")):
         boxes = by_text(root.one("div", grid).find("article"))
         assert set(boxes) == set(CARDS), "cards %s%s" % (sorted(boxes), about)
-        for name, (_, inner, classes, button) in CARDS.items():
+        for name, (args, inner, classes, button) in CARDS.items():
             node, here = boxes[name][0], " (%s, %s)%s" % (grid, name, about)
             wanted = classes.split()
             if feature:
@@ -288,8 +289,9 @@ def check_cards(root, prefix, about):
             links = node.find("a")
             assert not any(a.inside("a") for a in links), "no link inside a link" + here
             covers = [a for a in links if "card-cover" in a.classes()]
-            assert len(covers) == (0 if name == "plain" else 1), "one link of the card" + here
-            assert len(links) == len(covers) + (1 if inner else 0), "the links are %s%s" % ([a.attrs.get("href") for a in links], here)
+            # The card is a link as a whole only without a button: with one, the button is its link.
+            assert len(covers) == (0 if name == "plain" or button else 1), "the link of the card" + here
+            assert len(links) == len(covers) + (1 if inner else 0) + (1 if button else 0), "the links are %s%s" % ([a.attrs.get("href") for a in links], here)
             if covers:
                 assert covers[0].attrs["href"] == prefix + "/guide/first/", "the card leads to %s%s" % (covers[0].attrs["href"], here)
             checks += 5
@@ -297,11 +299,15 @@ def check_cards(root, prefix, about):
                 continue
             foot = feet[0]
             assert foot.parent is node and node.children.index(foot) > node.children.index(node.one("div", "card-body" if not feature else "lp-feature-body")), "the button comes after the text" + here
-            btn = foot.one("span", "btn")
+            btn = foot.one("a", "btn")
             assert btn.classes() == ["btn", "card-btn"] and btn.text() == "Apply", "the button says %s%s" % (btn.text(), here)
             assert btn.one("span", "icon-arrow-right").attrs.get("aria-hidden") == "true", "the arrow" + here
-            assert not foot.inside("a") and not foot.find("a") and not foot.find("button"), "the button is no link of its own" + here
-            checks += 4
+            assert btn.attrs["href"] == prefix + "/guide/first/", "the button leads to %s%s" % (btn.attrs["href"], here)
+            assert not foot.inside("a") and foot.find("a") == [btn] and not foot.find("button"), "the button is one link" + here
+            # Buttons often say the same on every card: the title tells a reader of the links which is which.
+            title = re.search(r'title="([^"]*)"', args)
+            assert btn.attrs.get("aria-label") == ("Apply: " + title.group(1) if title else None), "the name of the button is %s%s" % (btn.attrs.get("aria-label"), here)
+            checks += 6
     return checks
 
 

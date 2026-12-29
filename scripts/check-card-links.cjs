@@ -11,6 +11,9 @@
 //   - every card is one box and holds its own text and links;
 //   - a click on the text of the card opens the page of the card, a click on
 //     the inner link opens the page of that link;
+//   - the same holds for the items of a list, their bullets, badges and headings
+//     inside the card; a card with a button is no link as a whole, and only
+//     its button opens the page;
 //   - the card can be reached with the keyboard and shows where the focus is;
 //   - a card without a title still has a link with a name;
 //   - a card without href, and the cards of a section's list, are as before.
@@ -43,6 +46,21 @@ write('article.md', 'title: Article', [
   '{{< card-grid variant="feature" >}}',
   card(' title="Feature" icon="tips" href="/target/"', 'Text of feature with [inner of feature](/inner/).'),
   card(' title="Feature plain"', 'Text of feature-plain.'),
+  '{{< /card-grid >}}'
+].join('\n'));
+// Lists, headings and badges inside cards that are links. The items of a list are
+// positioned (their bullets hang on them), so they used to lie above the link of
+// the card: a click on an item did nothing, while a click on a paragraph of the
+// same card opened its page (found 2026-12-29).
+write('lists.md', 'title: Lists', [
+  '{{< card-grid >}}',
+  card(' title="Listed" icon="book" href="/target/"', 'Text of listed.\n\n- Item one\n- Item with [inner of listed](/inner/)\n- Item with {{< badge "Tag" >}}\n\n1. Step one\n2. Step two\n   - Nested item\n\n#### Heading of listed'),
+  card(' title="Action" icon="book" href="/target/" button="Open"', '- Item of action\n- Item with [inner of action](/inner/)'),
+  card(' href="/target/"', '- Item of bare\n- Item with [inner of bare](/inner/)'),
+  card(' title="Unlinked"', '- Item of unlinked\n- Item with [inner of unlinked](/inner/)'),
+  '{{< /card-grid >}}',
+  '{{< card-grid variant="feature" >}}',
+  card(' title="Feature list" href="/target/"', '- Item of feature\n- Item with [inner of feature](/inner/)'),
   '{{< /card-grid >}}'
 ].join('\n'));
 write('_index.md', 'title: Home', 'Home.');
@@ -83,12 +101,33 @@ const read = () => [...document.querySelectorAll('.cards > *, .lp-features > *')
   };
 });
 
+// The points of the page with lists: where to click, and whether the click is on a link of its own.
+const readLists = () => [...document.querySelectorAll('.cards > *, .lp-features > *')].flatMap(box => {
+  const linked = !!box.querySelector('.card-cover');
+  // a card with a button is no link as a whole: only its button opens the page
+  const kind = linked ? '' : box.querySelector('a.card-btn') ? ' (button only)' : ' (no link)';
+  const name = (box.querySelector('.card-title, h3') || box).textContent.trim().split('\n')[0].slice(0, 24) + kind;
+  const points = [];
+  for (const element of box.querySelectorAll('.card-title, :scope > h3, li, .badge, :is(.card-body, .lp-feature-body) :is(h2, h3, h4, h5), .card-btn')) {
+    const r = element.getBoundingClientRect();
+    const own = [...element.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue.trim()).join(' ') || element.textContent.trim().split('\n')[0];
+    points.push({ card: name, linked, what: element.tagName.toLowerCase() + ' "' + own.slice(0, 24) + '"', point: [r.left + 4, r.top + Math.min(r.height / 2, 11)], inner: false, button: element.classList.contains('card-btn') });
+    // the bullet of an item hangs to the left of it
+    if (element.tagName === 'LI' && element.parentElement.tagName === 'UL') points.push({ card: name, linked, what: 'the bullet of "' + own.slice(0, 24) + '"', point: [r.left - 11, r.top + Math.min(r.height / 2, 11)], inner: false });
+  }
+  for (const element of box.querySelectorAll(':is(.card-body, .lp-feature-body) a:not(.anchor-link)')) {
+    const r = element.getBoundingClientRect();
+    points.push({ card: name, linked, what: 'a "' + element.textContent.trim() + '"', point: [r.left + r.width / 2, r.top + r.height / 2], inner: true });
+  }
+  return points;
+});
+
 (async () => {
   let browser;
   try {
     execFileSync(process.env.NOTEY_HUGO || 'hugo', ['--source', work, '--cacheDir', path.join(work, 'cache'), '--panicOnWarning'], { stdio: 'pipe' });
     let checks = 0;
-    for (const file of ['article/index.html', 'docs/index.html', 'index.html']) {
+    for (const file of ['article/index.html', 'lists/index.html', 'docs/index.html', 'index.html']) {
       assert(!nested(fs.readFileSync(path.join(output, file), 'utf8')), 'No link inside a link: ' + file);
       checks++;
     }
@@ -178,6 +217,23 @@ const read = () => [...document.querySelectorAll('.cards > *, .lp-features > *')
     const listed = await page.evaluate(() => [...document.querySelectorAll('.card--link')].map(box => [box.tagName, box.getAttribute('href'), box.querySelectorAll('a').length]));
     assert.deepEqual(listed, [['A', '/docs/one/', 0]]);
     checks++;
+
+    // Lists inside cards: a click on the title, an item, its bullet, a badge or a heading opens the
+    // page of the card, a click on a link inside an item opens the page of that link. A card
+    // with a button is no link as a whole: there only the button opens the page.
+    const openLists = async () => { await page.goto(origin + '/lists/'); await page.evaluate(() => document.fonts.ready); return page.evaluate(readLists); };
+    let points = await openLists();
+    assert.deepEqual([...new Set(points.map(p => p.card))], ['Listed', 'Action (button only)', 'Item of bare', 'Unlinked (no link)', 'Feature list']);
+    assert.equal(points.filter(p => p.inner).length, 5, 'One link inside an item in each card');
+    assert(points.filter(p => !p.inner).length >= 25, 'The items, bullets, badge, heading and button are found: ' + points.length);
+    checks += 3;
+    for (let index = 0; index < points.length; index++) {
+      const item = points[index];
+      const want = item.inner ? '/inner/' : item.linked || item.button ? '/target/' : '/lists/';
+      assert.equal(await clickTo(item.point), want, 'A click on ' + item.what + ' in the card "' + item.card + '"');
+      checks++;
+      points = await openLists();
+    }
 
     assert.deepEqual(errors, []);
     assert.deepEqual(missing, []);

@@ -15,7 +15,7 @@
 {{- $class := "card" -}}
 {{- if $feature }}{{ $class = "lp-feature" }}{{ end -}}
 {{- if eq (lower (printf "%v" (.Get "wide"))) "true" }}{{ $class = printf "%s card--wide" $class }}{{ end -}}
-{{- /* カード全体をリンクにするとき（href）も、カードは article のまま。リンクは、見出しの字に付けて、その押せる範囲を
+{{- /* カード全体をリンクにするとき（href。button を書かないとき）も、カードは article のまま。リンクは、見出しの字に付けて、その押せる範囲を
      カード全体に広げる（CSS の .card-cover）。それまで（2026-12-28 まで）は、カードそのものを a にしていた：本文に
      もう 1 つリンクを書くと、リンクの中にリンクが入る形になる。HTML では書けない形なので、ブラウザが、中のリンクの手前で
      カードを閉じて、本文をカードの外へ出していた（カードが 2 つに割れて見える）。
@@ -24,17 +24,21 @@
 {{- if $href }}{{ $link = partial "page-url.html" (dict "page" .Page "href" $href) }}{{ end -}}
 {{- $title := .Get "title" -}}
 {{- $body := partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) -}}
-{{- if $link }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--link" "card--link") }}{{ end -}}
-{{- /* button（2026-12-29）：リンクのカードの右下に、ボタンの形の字を出す（「申し込みへ →」のように、押す所だと分かる
-     ようにする。手続きの入り口のような、大きなカードを並べたページ向け）。ボタンは、リンクにしない：カード全体が、
-     もう、見出しのリンクの押せる範囲なので（上の .card-cover）、ボタンの上で押しても、カードの行き先へ進む。もう 1 つ
-     リンクにすると、同じ行き先のリンクが、Tab キーで 2 回止まる。
+{{- /* button（2026-12-29）：カードの右下に、ボタンを出す（「申し込みへ →」のように、押す所だと分かるようにする。
+     手続きの入り口のような、大きなカードを並べたページ向け）。行き先は、href。
+     ボタンのあるカードは、ボタンだけがリンク：カード全体は、リンクにしない（見出しも、ただの字）。ボタンを
+     押したときだけ、進む。ボタンの無いカードは、今までどおり、カード全体がリンク（下の $cover）。
+     同じ日の、最初の形（Notey v0.20）は、ボタンを、字だけの飾りにして、カード全体のリンクの下に置いていた
+     （どこを押しても進む）。利用者の決定で、変えた：「ボタンを配置しているときは、ボタンを押したときじゃないと
+     ページ遷移しないようにしたい」。
      通常のカードは、button を書くと、アイコンを、見出しと本文の左に、大きく出す（CSS の .card--action）。
      行き先（href）の無いカードに button を書いたら、止める：押しても何も起きないボタンを、黙って出さない。 */ -}}
 {{- $button := .Get "button" -}}
 {{- if and $button (not $link) -}}
-  {{- errorf "card: button needs href, the page the card leads to (%s)" .Position -}}
+  {{- errorf "card: button needs href, the page the button leads to (%s)" .Position -}}
 {{- end -}}
+{{- $cover := and $link (not $button) -}}
+{{- if $cover }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--link" "card--link") }}{{ end -}}
 {{- if $button }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--action" "card--action") }}{{ end -}}
 {{- if and $button (not $feature) (.Get "icon") }}{{ $class = printf "%s card--action-icon" $class }}{{ end -}}
 <article class="{{ $class }}">
@@ -45,7 +49,7 @@
   {{- with .Get "icon" }}
   <span class="lp-feature-icon icon icon-{{ . }}" aria-hidden="true"></span>
   {{- end }}
-  {{ with $title }}<h3>{{ if $link }}<a class="card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</h3>{{ end }}
+  {{ with $title }}<h3>{{ if $cover }}<a class="card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}{{ . }}{{ end }}</h3>{{ end }}
   <div class="lp-feature-body prose">{{ $body }}</div>
 {{- else }}
   {{- if or (.Get "icon") $title }}
@@ -53,15 +57,17 @@
     {{- with .Get "icon" }}
     <span class="icon icon-{{ . }}" aria-hidden="true"></span>
     {{- end }}
-    {{ with $title }}{{ if $link }}<a class="card-title card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}<span class="card-title">{{ . }}</span>{{ end }}{{ end }}
+    {{ with $title }}{{ if $cover }}<a class="card-title card-cover" href="{{ $link }}">{{ . }}</a>{{ else }}<span class="card-title">{{ . }}</span>{{ end }}{{ end }}
   </span>
   {{- end }}
   <div class="card-body prose">{{ $body }}</div>
 {{- end }}
+{{- /* ボタンの字は、カードごとに同じになりやすい（「申し込みへ」が並ぶ）。読み上げには、見出しを添えて渡す
+     （リンクの一覧で、どのカードのボタンかが分かるように。見える字で始めるので、声で押すときも合う）。 */ -}}
 {{- with $button }}
-  <span class="card-foot"><span class="btn card-btn">{{ . }}<span class="icon icon-arrow-right" aria-hidden="true"></span></span></span>
+  <span class="card-foot"><a class="btn card-btn" href="{{ $link }}"{{ with $title }} aria-label="{{ printf "%s: %s" $button . }}"{{ end }}>{{ . }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a></span>
 {{- end }}
-{{- if and $link (not $title) }}
+{{- if and $cover (not $title) }}
   <a class="card-cover card-cover--bare" href="{{ $link }}" aria-label="{{ $body | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 80 | default $href }}"></a>
 {{- end }}
 </article>

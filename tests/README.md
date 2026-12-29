@@ -74,6 +74,12 @@ a link; every card must be one box that holds its own text and links; a click
 on the text of the card opens the page of the card and a click on the inner
 link opens the page of that link; the Tab key reaches both, and the card shows
 the focus around itself; a card without a title still has a link with a name.
+A second page holds cards with lists, a badge and a heading in their text: a
+click on an item of a list, on its bullet, on the badge or on the heading opens
+the page of the card as well (until 2026-12-29 the items of a list, which are
+positioned to carry their bullets, lay above the link of the card, and a click
+on them did nothing), and a link inside an item opens its own page. A card
+with `button` is no link as a whole: only its button opens the page.
 
 The landing check has two parts. `python3 scripts/check-landing.py` needs only
 Hugo and Python. It builds sites in one language at the root and in two under
@@ -84,15 +90,16 @@ its own, and a folder with the layout lists nothing by itself; a `section`
 without the new arguments is written exactly as before, `icon` and `more` add
 the heading row, `variant="band"` makes it a band, and a call-to-action shows
 neither; a `card` with `button` shows the button once, after its text, and
-the button is no link of its own; `button` without `href` stops the build and
-names the mistake; links lead to the page in the language of the reader.
+the button is its only link (the card is no link as a whole); `button` without
+`href` stops the build and names the mistake; links lead to the page in the language of the reader.
 `node scripts/check-landing.cjs` looks at such a page in a browser, in the
 light and the dark theme: the width of the home page and no sidebar; the icon,
 the heading and the link of a band on one line; cards of a row equally high
 with their buttons level at the bottom right, however much text a card has;
-the icon at the left of the title and the text; clicks on the button, the text
-and the edge of a card, on a link in the text and on the link of the band; the
-order of the Tab key, which never stops at the button; readable words on the
+the icon at the left of the title and the text; a click on the button opens
+the page while clicks on the text and the edge of the card do nothing, and a
+link in the text and the link of the band open their own pages; the order of
+the Tab key, which stops at the button; readable words on the
 button, the band and the labels; and a narrow screen, where the cards stand
 below each other and the menu button opens the list of the site.
 

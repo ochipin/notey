@@ -75,7 +75,7 @@ Add Notey to a Hugo site
 ```
 
 - `variant="band"` of `section` turns the heading row into a colored band. `icon` is the icon before the heading; `more` and `moreText` are the link at the right of the band.
-- `button` of `card` is the text of the button at the bottom right. Write it together with `href`. The button, like every other place on the card, leads to `href`; a link written in the text leads where it says.
+- `button` of `card` is the text of the button at the bottom right. Write it together with `href`. A card with a button leads to `href` only when the button is pressed (a card without `button` leads there from every place on it); a link written in the text leads where it says.
 - The buttons of the cards in a row stay level, however much text a card has.
 - `layout: landing` also works for a folder (`_index.md`). The pages in it are not listed automatically.
 

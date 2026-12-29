@@ -33,15 +33,21 @@
    its clickable area is stretched over the whole card. A link written in the
    text of the card stands above that area and leads where it says. Until
    2026-12-28 the card itself was the <a>; a second link inside it is not valid
-   HTML, and the browser split the card in two. */
-.card--link, .lp-feature--link { position: relative; }
+   HTML, and the browser split the card in two.
+   The area has a level of its own inside the card (z-index 1; the card keeps
+   the levels to itself with isolation). Text that is positioned for its own
+   reasons, such as the items of a list, which carry their bullets, stays under
+   the area: a click on it opens the page of the card, as a click on a
+   paragraph does. Until 2026-12-29 the area had no level; positioned text that
+   follows the title lay above it, and a click on an item of a list did nothing. */
+.card--link, .lp-feature--link { position: relative; isolation: isolate; }
 .card-cover { color: inherit; }
 .card-cover:hover { text-decoration: none; }
 .card--link:hover .card-cover, .lp-feature--link:hover .card-cover { color: var(--accent-hover); }
-.card-cover::after, .card-cover--bare { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-cover::after, .card-cover--bare { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .card-cover:focus-visible { outline: none; }
 .card-cover:focus-visible::after, .card-cover--bare:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-:is(.card--link, .lp-feature--link) :is(.card-body, .lp-feature-body) :is(a, button, summary, input, select, textarea, label, audio, video, iframe, [tabindex]) { position: relative; z-index: 1; }
+:is(.card--link, .lp-feature--link) :is(.card-body, .lp-feature-body) :is(a, button, summary, input, select, textarea, label, audio, video, iframe, [tabindex]) { position: relative; z-index: 2; }
 .card-head { display: flex; align-items: center; gap: 0.5rem; }
 .card-head .icon { color: var(--accent); font-size: 1.05em; }
 .card-title { font-weight: 600; font-size: var(--step-1); letter-spacing: -0.01em; }
@@ -52,9 +58,9 @@
    each one large enough to say what it is for. The button stands at the bottom
    right, level with the buttons of the other cards in the row, and the icon of
    an ordinary card stands large at the left of the title and the text. The
-   button is no link of its own: the link of the title already covers the whole
-   card (.card-cover above), so a click on the button opens the page of the
-   card. A grid of such cards gets wider columns. The cards for the home page
+   button is the only link of such a card: the card is not a link as a whole
+   (no .card--link, no .card-cover), and only a click on the button opens the
+   page. A grid of such cards gets wider columns. The cards for the home page
    (variant="feature") get the button too: .lp-feature--action in 90.home.css. */
 .card--action { display: flex; flex-direction: column; padding: 1.1rem 1.2rem; }
 .card--action > * { min-width: 0; }
@@ -65,7 +71,6 @@
 .card-foot { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 0.5rem; }
 .card--action-icon > .card-foot { grid-column: 1 / -1; align-self: end; }
 .card-btn { padding: 0.4rem 0.95rem; font-size: var(--step--1); }
-:is(.card--link, .lp-feature--link):hover .card-btn { background: var(--accent-hover); }
 .cards:has(> .card--action) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 /* The labels in such a card say whom the entrance is for: a little larger,
    and in the color of the site unless the page chose another (kind="new"). */

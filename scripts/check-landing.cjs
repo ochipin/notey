@@ -12,10 +12,10 @@
 //   - the cards of a row are equally high, and their buttons stand at the
 //     bottom right, level with each other, however much text a card has;
 //   - the icon of such a card stands at the left of its title and its text;
-//   - a click on the button, on the text or on the edge of a card opens the
-//     page of the card; a link in the text and the link of the band open their
-//     own pages; the Tab key stops at the card and at the links, never at the
-//     button;
+//   - a card with a button is no link as a whole: only a click on the button
+//     opens the page, a click on the title, the text or the edge of the card
+//     does nothing; a link in the text and the link of the band open their own
+//     pages; the Tab key stops at the links and at the buttons;
 //   - the words of the button, the heading of the band and the labels can be
 //     read on what is painted behind them;
 //   - on a narrow screen the cards stand below each other, nothing is wider
@@ -137,7 +137,10 @@ const read = () => {
           textBottom: text.getBoundingClientRect().bottom,
           edgePoint: [node.getBoundingClientRect().left + 5, node.getBoundingClientRect().bottom - 5],
           innerPoint: inner ? center(inner) : null,
-          buttonTag: button.tagName, buttonFocusable: button.tabIndex >= 0 || foot.tabIndex >= 0,
+          titlePoint: node.querySelector('.card-title, h3') ? center(node.querySelector('.card-title, h3')) : null,
+          cover: !!node.querySelector('.card-cover'), linked: node.classList.contains('card--link') || node.classList.contains('lp-feature--link'),
+          color: behind(node).join(',') + ' / ' + style.borderTopColor, cursor: style.cursor,
+          buttonTag: button.tagName, buttonFocusable: button.tabIndex >= 0, buttonHref: button.getAttribute('href'),
           contrast: Math.min(...[...body.querySelectorAll('.badge--default')].map(contrast), 99), buttonContrast: contrast(button),
           buttonColor: behind(button).join(',')
         };
@@ -229,12 +232,14 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
           near(item.button.right, item.box.right - item.padding[0] - 1, 'The button stands at the right', 1.5);
           near(item.button.bottom, item.box.bottom - item.padding[1] - 1, 'The button stands at the bottom', 1.5);
           assert(item.button.top >= item.body.bottom, 'The button stands below the text' + about);
-          assert.equal(item.buttonTag, 'SPAN', 'The button is no link and no button of its own');
-          assert(!item.buttonFocusable, 'The Tab key does not stop at the button' + about);
+          assert.equal(item.buttonTag, 'A', 'The button is a link');
+          assert.equal(item.buttonHref, '/target/', 'The button leads to the page' + about);
+          assert(item.buttonFocusable, 'The Tab key stops at the button' + about);
+          assert(!item.cover && !item.linked, 'The card is no link as a whole' + about);
           assert(item.contrast >= 4.5, 'The labels can be read' + about);
           // The button has the colors of the theme's buttons (.btn): bold words on the color of the site.
           assert(item.buttonContrast >= 4, 'The button can be read' + about);
-          checks += 10;
+          checks += 12;
           if (item.icon) {
             assert(item.icon.right <= item.title.left && item.icon.right <= item.body.left, 'The icon stands at the left of the title and the text' + about);
             near(item.title.left, item.body.left, 'The text starts below the title');
@@ -250,9 +255,11 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
       // Clicks.
       const places = seen.grids.flatMap((grid, g) => grid.cards.map((item, c) => [g, c, item.name]));
       for (const [g, c, name] of places) {
-        for (const point of ['buttonPoint', 'textPoint', 'edgePoint']) {
+        // Only the button opens the page: the title, the text and the edge of the card are no links.
+        for (const point of ['buttonPoint', 'textPoint', 'edgePoint', 'titlePoint']) {
           seen = await open();
-          assert.equal(await clickTo(seen.grids[g].cards[c][point]), '/target/', 'A click on the card (' + name + ', ' + point + ')');
+          if (!seen.grids[g].cards[c][point]) continue; // a card without a title
+          assert.equal(await clickTo(seen.grids[g].cards[c][point]), point === 'buttonPoint' ? '/target/' : '/menu/', 'A click on the card (' + name + ', ' + point + ')');
           checks++;
         }
       }
@@ -260,17 +267,24 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
       assert.equal(await clickTo(seen.grids[0].cards[0].innerPoint), '/inner/', 'A link in the text opens its own page');
       checks++;
 
-      // A card under the mouse shows it on its button too.
+      // The mouse over the card changes nothing (the card is no link); over the button, the button shows it.
       seen = await open();
       const still = seen.grids[0].cards[1];
       await page.mouse.move(...still.textPoint);
       await page.waitForTimeout(400); // the colors of the theme change over a moment
-      const hovered = (await page.evaluate(read)).grids[0].cards[1];
-      assert.notEqual(hovered.buttonColor, still.buttonColor, 'The button changes with the card under the mouse');
+      let hovered = (await page.evaluate(read)).grids[0].cards[1];
+      assert.equal(hovered.buttonColor, still.buttonColor, 'The button does not change with the mouse over the text of the card');
+      assert.equal(hovered.color, still.color, 'The card does not change under the mouse');
+      assert.notEqual(hovered.cursor, 'pointer', 'The card does not show the hand of a link');
+      await page.mouse.move(...still.buttonPoint);
+      await page.waitForTimeout(400);
+      hovered = (await page.evaluate(read)).grids[0].cards[1];
+      assert.notEqual(hovered.buttonColor, still.buttonColor, 'The button changes under the mouse');
+      assert.equal(hovered.color, still.color, 'The card does not change with the mouse over its button');
       await page.mouse.move(0, 0);
-      checks++;
+      checks += 5;
 
-      // Keyboard: the cards and the links, in the order of the page.
+      // Keyboard: the links and the buttons, in the order of the page. A button is named with the title of its card.
       const reached = [];
       for (let step = 0; step < 60; step++) {
         await page.keyboard.press('Tab');
@@ -283,7 +297,7 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
         reached.push(now);
       }
       // The first stop is the link that every heading of the text has (here the title, written as "# …").
-      assert.deepEqual(reached, ['Link to this heading', 'New account', 'Inner of long', 'Renewal', 'Text of bare.', 'See the limits', 'Quota', 'No icon', 'Feature', 'Feature short'], 'The order of the Tab key');
+      assert.deepEqual(reached, ['Link to this heading', 'Inner of long', 'Apply: New account', 'Apply: Renewal', 'Apply', 'See the limits', 'Apply: Quota', 'Apply: No icon', 'Open: Feature', 'Open: Feature short'], 'The order of the Tab key');
       checks++;
 
       // A narrow screen.
