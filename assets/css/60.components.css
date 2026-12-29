@@ -48,6 +48,30 @@
 .card-body { color: var(--ink-soft); font-size: var(--step--1); }
 .card-body > * + * { margin-top: 0.6rem; }
 .card-body :where(pre, .code) { margin: 0.6rem 0; }
+/* A card with a button (button="…"): for pages that are a row of entrances,
+   each one large enough to say what it is for. The button stands at the bottom
+   right, level with the buttons of the other cards in the row, and the icon of
+   an ordinary card stands large at the left of the title and the text. The
+   button is no link of its own: the link of the title already covers the whole
+   card (.card-cover above), so a click on the button opens the page of the
+   card. A grid of such cards gets wider columns. The cards for the home page
+   (variant="feature") get the button too: .lp-feature--action in 90.home.css. */
+.card--action { display: flex; flex-direction: column; padding: 1.1rem 1.2rem; }
+.card--action > * { min-width: 0; }
+.card--action-icon { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 0.9rem; }
+.card--action-icon > .card-head { display: contents; }
+.card--action-icon > .card-head > .icon { grid-row: 1 / span 2; align-self: start; margin-top: 0.1rem; font-size: 1.9rem; line-height: 1; }
+.card--action-icon > .card-head > .card-title, .card--action-icon > .card-body { grid-column: 2; }
+.card-foot { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 0.5rem; }
+.card--action-icon > .card-foot { grid-column: 1 / -1; align-self: end; }
+.card-btn { padding: 0.4rem 0.95rem; font-size: var(--step--1); }
+:is(.card--link, .lp-feature--link):hover .card-btn { background: var(--accent-hover); }
+.cards:has(> .card--action) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+/* The labels in such a card say whom the entrance is for: a little larger,
+   and in the color of the site unless the page chose another (kind="new"). */
+.card--action .card-body > * + * { margin-top: 0.45rem; }
+.card--action .card-body .badge { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: var(--radius-sm); }
+.card--action .card-body .badge--default { background: var(--accent-wash); color: var(--accent-ink); border-color: transparent; }
 
 .code {
   min-width: 0; margin: 1.5rem 0;

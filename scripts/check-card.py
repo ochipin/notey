@@ -11,6 +11,16 @@ reads the generated HTML:
   - a card with `icon` shows that icon, also `icon="tips"`;
   - the title and the text are unchanged by all this.
 
+It also builds cards with several badges and icons in one line of their text.
+Hugo puts the white space that stands before a shortcode without inner text in
+front of every further line that the shortcode prints, when nothing else stands
+before it on its line or since the shortcode before it. Until 2026-12-29 the
+second of two badges with a space between them was therefore not recognized as
+a part of the card: it stayed in the Markdown as raw HTML between two comments,
+and with Goldmark's default (unsafe=false) Hugo dropped it with a warning. The
+site of this check uses that default and stops at warnings; every badge and
+icon must stand in its line, and nothing of the marks may be left.
+
 Requires Python 3 and Hugo 0.173.0 or later. Set NOTEY_HUGO to select Hugo.
 Uses only local files and Python's standard library; no browser or packages.
 """
@@ -65,6 +75,39 @@ def fixture(work):
     write(work, "plain.md", "Plain", cards)
     write(work, "grid.md", "Grid", "{{< card-grid >}}\n" + cards + "{{< /card-grid >}}\n")
     write(work, "feature.md", "Feature", '{{< card-grid variant="feature" >}}\n' + cards + "{{< /card-grid >}}\n")
+    inline = "".join("{{< card title=\"Title\" >}}\n%s\n{{< /card >}}\n" % text for text, _ in INLINE.values())
+    write(work, "inline.md", "Inline", "{{< card-grid >}}\n" + inline + "{{< /card-grid >}}\n")
+
+
+# Several shortcodes without inner text in one line of a card: name: (text, classes expected in the line, in order).
+INLINE = {
+    "two-badges": ('text-of-two-badges {{< badge text="X" >}} {{< badge text="Y" kind="new" >}}', ["badge badge--default", "badge badge--new"]),
+    "three-badges": ('{{< badge "X" >}} {{< badge "Y" >}} {{< badge "Z" >}} text-of-three-badges', ["badge badge--default"] * 3),
+    "same-badges": ('text-of-same-badges {{< badge "X" >}} {{< badge "X" >}}', ["badge badge--default"] * 2),
+    "touching": ('text-of-touching {{< badge "X" >}}{{< badge "Y" >}}', ["badge badge--default"] * 2),
+    "dollar": ('text-of-dollar {{< badge "$1" >}} {{< badge "a$0b" >}}', ["badge badge--default"] * 2),
+    "icons": ('text-of-icons {{< icon name="book" >}} {{< icon name="search" >}}', ["icon icon-book", "icon icon-search"]),
+    "mixed": ('text-of-mixed {{< icon name="book" >}} {{< badge "X" >}} and {{< badge "Y" >}}', ["icon icon-book", "badge badge--default", "badge badge--default"]),
+    "list": ('- text-of-list\n  {{< icon name="book" >}} {{< badge "X" >}}', ["icon icon-book", "badge badge--default"]),
+}
+
+
+def check_inline(work):
+    """Badges and icons beside each other are parts of the card's text, also after a space."""
+    html = (work / "public" / "inline" / "index.html").read_text(encoding="utf-8")
+    for left in ("notey-child", "NOTEYCHILD", "raw HTML omitted"):
+        assert left not in html, "%s is left in the page" % left
+    cards, checks = cards_of(html), 0
+    assert set(cards) == set(INLINE), "inline: cards %s" % sorted(cards)
+    for name, (_, wanted) in INLINE.items():
+        source = cards[name]
+        line = re.search(r"<(p|li)>(?:(?!</\1>).)*text-of-%s(?:(?!</\1>).)*</\1>" % name, source, re.S)
+        assert line, "the line of the text (%s): %s" % (name, source)
+        found = re.findall(r'<span class="((?:badge|icon)[^"]*)"', line.group(0))
+        assert found == wanted, "the line holds %s, not %s (%s): %s" % (found, wanted, name, source)
+        checks += 2
+    assert ">$1<" in cards["dollar"] and ">a$0b<" in cards["dollar"], "the text of a badge is kept as written: " + cards["dollar"]
+    return checks + 2
 
 
 def cards_of(html):
@@ -107,6 +150,7 @@ def main():
         assert built.returncode == 0, built.stdout + built.stderr
         total = sum(check_page(work, page, feature) for page, feature in (("plain", False), ("grid", False), ("feature", True)))
         print("PASS card: %d checks of icons, titles and heading rows" % total)
+        print("PASS card: %d checks of badges and icons in one line" % check_inline(work))
     except BaseException:
         print("kept for inspection:", work)
         raise

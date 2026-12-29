@@ -206,6 +206,55 @@ hugo server
 
 以前のメタデータ中心のトップページから移行する場合、`hero` の `title`・`eyebrow`・`lead`・`image`・`imageAlt` は `params.hero` に移します。`hero.buttons`・`hero.install` は `actions` / `button` / `command`、`specs` は `specs` / `spec`、`features` は `section` / `card-grid` / `card`、`showcase` は `columns` / `column` と Markdown、`cta` は `section variant="cta"` として本文に書き直してください。旧メタデータのブロックは自動描画しません。
 
+## 1 ページをまるごと使う
+
+トップページ以外でも、フロントマターに `layout: landing` を書くと、トップページと同じ作りのページになります。サイドバー・パンくず・ページのタイトル・更新日・目次・前後のページへのリンクを表示せず、**本文だけ**を、画面の幅いっぱいに表示します。記事（`*.md`）にも、フォルダ（`_index.md`）にも書けます。手続きの入り口やサービスの一覧のように、カードを並べたページに向いています。実例は [exampleSite/content/reference/landing.ja.md](exampleSite/content/reference/landing.ja.md) を参照してください。
+
+````markdown
+---
+title: "各種の手続き"
+layout: landing
+---
+
+# 各種の手続き
+
+目的に合った手続きを選んでください。
+
+{{< section title="アカウントを作る・続ける" icon="user" variant="band" >}}
+{{< card-grid >}}
+{{< card title="新しく申し込む" icon="user-add" href="/guides/getting-started/" button="申し込みへ" >}}
+アカウントを新しく作る
+
+{{< badge "これから使う方" >}} {{< badge text="受付中" kind="new" >}}
+
+[外部から使う場合](/guides/search/)
+{{< /card >}}
+{{< card title="年度末の継続" icon="calendar" href="/guides/search/" button="申し込みへ" >}}
+次の年度も同じアカウントを使う
+
+{{< badge "アカウントのある方" >}}
+{{< /card >}}
+{{< /card-grid >}}
+{{< /section >}}
+
+{{< section title="保存できる量を変える" icon="database" variant="band" more="/reference/storage/" moreText="上限を確かめる" >}}
+{{< card-grid >}}
+{{< card title="容量の変更" icon="database" href="/reference/storage/" button="申し込みへ" >}}
+上限の範囲で容量を変える
+{{< /card >}}
+{{< /card-grid >}}
+{{< /section >}}
+````
+
+- **タイトル**: レイアウトは、ページのタイトルを表示しません。本文に `# 各種の手続き` と書くか、`hero` を置きます。フロントマターの `title` は、ブラウザーのタブ・サイドバー・検索・前後のページへのリンクで使います。
+- **フォルダ**: `_index.md` に書いたときも、中のページの一覧は、自動では表示しません。必要な行き先を、本文にカードで書きます。中のページは、今までどおりの表示です。
+- **ほかのページへ**: サイドバーが無いので、ヘッダと、本文のリンクから移ります。画面の狭い端末では、メニューボタンで、サイトの一覧を開けます（トップページと同じ）。
+- **`section` の見出しの行**: `variant="band"` は、見出しの行を色の付いた帯にして、節の間を詰めます。`icon` は見出しの前のアイコン、`more` は見出しの行の右に出すリンクの行き先、`moreText` はその文字です（省略すると「詳しく見る」）。`icon`・`more` は、帯にしない節でも使えます。`variant="cta"` の節では、表示しません。
+- **`card` のボタン**: `button="申し込みへ"` と書くと、カードの右下に、ボタンを表示します。`href` と一緒に書きます（`href` が無いと、ビルドを止めて知らせます）。ボタンを押しても、カードのどこを押しても、`href` の行き先へ進みます。本文に書いたリンクは、そのリンクの行き先へ進みます。カードの文の量が違っても、同じ行のカードのボタンは、下にそろいます。通常のカードでは、アイコンを、見出しと本文の左に大きく表示し、本文の `badge` を、サイトの色で、少し大きく表示します（`kind` を書いた `badge` は、その色のまま）。
+- `section`・`card` の新しい引数は、`layout: landing` のページでなくても（サイドバーのあるページ・トップページでも）使えます。書かなければ、今までと同じ表示です。
+
+`badge` を 1 行に並べるときは、`{{< badge "A" >}} {{< badge "B" >}}` のように、間に空白を入れて書けます。名前を付けない書き方（`"A"`）と、名前を付けた引数（`kind="new"`）は、1 つの `badge` の中で混ぜられません。色を変えるときは、`text="A" kind="new"` と書いてください（Hugo の決まり）。
+
 ## お知らせ
 
 日付の順に並べる記事（お知らせ・更新情報など）を、一覧・カテゴリ・新着として表示できます。
@@ -655,7 +704,7 @@ HuPongo の本文で `{{<` を入力し、候補の詳細を開くと確認で�
 
 HuPongo の「ページの設定」→「表示・一覧」の「レイアウト」に出す名前と説明を、同梱しています。
 
-- 対象: `news`（新しい順の一覧（お知らせ・記事）。`layouts/news.section.html`）、`faq`（よくある質問（FAQ）。`layouts/faq.section.html`）
+- 対象: `news`（新しい順の一覧（お知らせ・記事）。`layouts/news.section.html`）、`faq`（よくある質問（FAQ）。`layouts/faq.section.html`）、`landing`（1 ページをまるごと使う（サイドバー・目次なし）。`layouts/landing.html`。記事にもフォルダにも出ます）
 - `hupongo/layouts/<名前>.yaml`: `schema_version: 1`、画面に出す名前の `label`、マウスを載せたときに出す 1 行の説明の `description`。
 
 `<名前>` は、フロントマターの `layout` に書く名前（レイアウトのファイル名の、最初の「.」より前）です。ファイルを置いていないレイアウトは、HuPongo では、ファイル名のまま表示されます。ショートコードの説明用ファイルと同じく、Hugo のテンプレート領域の外にあるので、通常の Hugo ビルドには影響しません。

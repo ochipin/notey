@@ -2,8 +2,13 @@
      Mark only nested output, so literal HTML in code is never mistaken for a
      rendered child. These boundaries are removed before publishing. */ -}}
 {{- $html := printf "%s" .html -}}
-{{- range .shortcode.Store.Get "notey-child-html" | default dict -}}
-  {{- $html = replace $html .source .html -}}
+{{- range $id, $child := .shortcode.Store.Get "notey-child-html" | default dict -}}
+  {{- $html = replace $html $child.source $child.html -}}
+  {{- /* A child that Hugo has indented is not where it was recorded (see
+       render.html): take it by its marks. "$" would name a group here. */ -}}
+  {{- if strings.Contains $html (printf "<!--notey-child-start-%s-->" $id) -}}
+    {{- $html = replaceRE (printf `(?s)<!--notey-child-start-%s-->.*?<!--notey-child-end-%s-->` $id $id) (replace $child.html "$" "$$") $html -}}
+  {{- end -}}
 {{- end -}}
 {{- with .shortcode.Parent -}}
   {{- $inline := in (slice "icon" "badge" "button") $.shortcode.Name -}}

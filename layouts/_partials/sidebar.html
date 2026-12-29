@@ -7,7 +7,7 @@
 
   {{ partial "main-menu.html" (dict "page" . "class" "sidebar-mobile sidebar-nav" "linkClass" "sidebar-link") }}
 
-  {{ if and (ne .Kind "404") (not .IsHome) (ne .Kind "term") }}
+  {{ if partial "with-sidebar.html" . }}
   {{ with .Page.FirstSection }}
     {{ partial "sidebar/tree.html" (dict "Node" . "Current" $.Page "Depth" 0) }}
   {{ end }}

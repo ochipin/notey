@@ -1,8 +1,11 @@
 {{/*
-本文をひとまとまりの節にします。Markdown と入れ子のショートコードを使えます。
+本文をひとまとまりの節にします。Markdown と入れ子のショートコードを使えます。見出しの行には、アイコンと、右に寄せたリンクを置けます。
 
 @param {string} [title] 節の見出し。
-@param {string} [variant] cta にすると背景付きの中央揃えの案内になります。
+@param {string} [icon] 見出しの前に出す、Notey のアイコン名。例: user、settings、database。省略すると、アイコンを表示しません。
+@param {string} [variant] band にすると、見出しの行を色の付いた帯にして、節の間を詰めます（カードを並べたページ向け）。cta にすると背景付きの中央揃えの案内になります。
+@param {string} [more] 見出しの行の右に出すリンクの行き先。/guides/ のようなページのパスは現在の言語の公開 URL に解決します。省略すると、リンクを表示しません。
+@param {string} [moreText] more のリンクに出す文字。省略すると「詳しく見る」です。
 */}}
 {{- $inner := .InnerDeindent -}}
 {{- $html := partial "shortcodes/blocks/section.html" . -}}

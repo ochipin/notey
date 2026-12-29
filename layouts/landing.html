@@ -1,0 +1,24 @@
+{{- /*
+A page that uses the whole width: "layout: landing" in the front matter of a
+page or of a folder's _index.md. It is written like the home page (home.html):
+only the text of the page is shown, built from Markdown and shortcodes
+(section, card-grid, card, columns, hero …). The layout adds no breadcrumbs,
+title, date, table of contents, list of pages or previous/next links, and
+baseof.html leaves out the sidebar (_partials/with-sidebar.html). Write the
+title in the text ("# Title") or with the hero shortcode.
+
+The file name has no kind in it (".page", ".section"), so that the layout
+applies to pages and to folders alike. No "aside" block: there is no table of
+contents.
+
+The home page keeps home.html; when it also says "layout: landing", the result
+is the same.
+*/ -}}
+{{ define "main" }}
+<div class="lp">
+  <div class="prose lp-content">
+    {{ partial "render-content.html" . }}
+  </div>
+  {{ partial "footer.html" . }}
+</div>
+{{ end }}

@@ -1,5 +1,36 @@
-{{- $cta := eq (.Get "variant") "cta" -}}
-<section class="{{ if $cta }}lp-cta{{ else }}lp-section{{ end }}">
-  {{ with .Get "title" }}<h2 class="lp-h2">{{ . | $.Page.RenderString }}</h2>{{ end }}
+{{- /* variant は、cta・band のほかは、どれも、ふつうの節（それまでと同じ。知らない名前でも、止めない）。 */ -}}
+{{- $variant := .Get "variant" -}}
+{{- $cta := eq $variant "cta" -}}
+{{- $band := eq $variant "band" -}}
+{{- /* 見出しの行に、アイコン（icon）と、右に寄せたリンク（more・moreText）を置ける（2026-12-29。1 ページをまるごと使う
+     ページ＝layout: landing で、手続きの入り口のような「節ごとにカードを並べたページ」を書くため）。variant="band" は、
+     見出しの行を、色の付いた帯にして、節の間を詰める。icon も more も書かず、band でもない節は、それまでと同じ HTML
+     （見出しの h2 だけ）のまま。cta（中央にそろえた案内）は、見出しを帯にしない：icon・more を書いても、出さない。 */ -}}
+{{- $title := .Get "title" -}}
+{{- $icon := "" -}}
+{{- $more := "" -}}
+{{- if not $cta -}}
+  {{- $icon = .Get "icon" -}}
+  {{- with .Get "more" }}{{ $more = partial "page-url.html" (dict "page" $.Page "href" .) }}{{ end -}}
+{{- end -}}
+{{- $moreText := .Get "moreText" | default (i18n "ui.read_more") -}}
+<section class="{{ if $cta }}lp-cta{{ else }}lp-section{{ if $band }} lp-section--band{{ end }}{{ end }}">
+  {{- if and (not $cta) (or $band $icon $more) }}
+  {{- if or $title $icon $more }}
+  <div class="lp-head{{ if $band }} lp-head--band{{ end }}">
+    {{- with $icon }}
+    <span class="lp-head-icon icon icon-{{ . }}" aria-hidden="true"></span>
+    {{- end }}
+    {{- with $title }}
+    <h2 class="lp-h2">{{ . | $.Page.RenderString }}</h2>
+    {{- end }}
+    {{- with $more }}
+    <a class="lp-head-more" href="{{ . }}">{{ $moreText }}<span class="icon icon-arrow-right" aria-hidden="true"></span></a>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- else }}
+  {{ with $title }}<h2 class="lp-h2">{{ . | $.Page.RenderString }}</h2>{{ end }}
+  {{- end }}
   {{ partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) }}
 </section>

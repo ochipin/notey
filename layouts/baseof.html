@@ -3,12 +3,13 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body class="{{ .Kind }}">
+{{- /* "landing": a page with "layout: landing" (layouts/landing.html) gets the frame of the home page. */}}
+<body class="{{ .Kind }}{{ if eq .Layout "landing" }} landing{{ end }}">
   <a class="skip-link" href="#main">{{ i18n "ui.skip_to_content" }}</a>
 
   <header class="hdr">{{ partial "header.html" . }}</header>
 
-  {{ $withSidebar := and (ne .Kind "404") (not .IsHome) (ne .Kind "term") }}
+  {{ $withSidebar := partial "with-sidebar.html" . }}
   <div class="shell{{ if not $withSidebar }} shell--plain{{ end }}">
     <aside id="sidebar" class="sidebar{{ if not $withSidebar }} sidebar--mobile-only{{ end }}" aria-label="{{ if $withSidebar }}{{ i18n "ui.docs_nav" }}{{ else }}{{ i18n "ui.site_nav" }}{{ end }}">
       {{ partial "sidebar.html" . }}

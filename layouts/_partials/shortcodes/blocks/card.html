@@ -25,6 +25,18 @@
 {{- $title := .Get "title" -}}
 {{- $body := partial "shortcodes/render.html" (dict "shortcode" . "inner" .InnerDeindent) -}}
 {{- if $link }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--link" "card--link") }}{{ end -}}
+{{- /* button（2026-12-29）：リンクのカードの右下に、ボタンの形の字を出す（「申し込みへ →」のように、押す所だと分かる
+     ようにする。手続きの入り口のような、大きなカードを並べたページ向け）。ボタンは、リンクにしない：カード全体が、
+     もう、見出しのリンクの押せる範囲なので（上の .card-cover）、ボタンの上で押しても、カードの行き先へ進む。もう 1 つ
+     リンクにすると、同じ行き先のリンクが、Tab キーで 2 回止まる。
+     通常のカードは、button を書くと、アイコンを、見出しと本文の左に、大きく出す（CSS の .card--action）。
+     行き先（href）の無いカードに button を書いたら、止める：押しても何も起きないボタンを、黙って出さない。 */ -}}
+{{- $button := .Get "button" -}}
+{{- if and $button (not $link) -}}
+  {{- errorf "card: button needs href, the page the card leads to (%s)" .Position -}}
+{{- end -}}
+{{- if $button }}{{ $class = printf "%s %s" $class (cond $feature "lp-feature--action" "card--action") }}{{ end -}}
+{{- if and $button (not $feature) (.Get "icon") }}{{ $class = printf "%s card--action-icon" $class }}{{ end -}}
 <article class="{{ $class }}">
 {{- /* icon を書かなければ、アイコンを出さない（2026-12-27。それまでは、省略すると tips＝ロケットの絵を出していて、
      アイコンの無いカードを作れなかった）。通常のカードは、icon も title も無ければ、見出しの行ごと出さない
@@ -45,6 +57,9 @@
   </span>
   {{- end }}
   <div class="card-body prose">{{ $body }}</div>
+{{- end }}
+{{- with $button }}
+  <span class="card-foot"><span class="btn card-btn">{{ . }}<span class="icon icon-arrow-right" aria-hidden="true"></span></span></span>
 {{- end }}
 {{- if and $link (not $title) }}
   <a class="card-cover card-cover--bare" href="{{ $link }}" aria-label="{{ $body | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 80 | default $href }}"></a>

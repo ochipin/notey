@@ -14,6 +14,7 @@ node scripts/check-fragment.cjs
 node scripts/check-tasklist.cjs
 node scripts/check-table-in-box.cjs
 node scripts/check-card-links.cjs
+node scripts/check-landing.cjs
 node scripts/check-credits.cjs
 ```
 
@@ -74,6 +75,27 @@ on the text of the card opens the page of the card and a click on the inner
 link opens the page of that link; the Tab key reaches both, and the card shows
 the focus around itself; a card without a title still has a link with a name.
 
+The landing check has two parts. `python3 scripts/check-landing.py` needs only
+Hugo and Python. It builds sites in one language at the root and in two under
+`/docs/` and reads the generated HTML: a page and a folder with
+`layout: landing` get the frame of the home page (no sidebar, breadcrumbs,
+title, table of contents or previous/next links) while every other page keeps
+its own, and a folder with the layout lists nothing by itself; a `section`
+without the new arguments is written exactly as before, `icon` and `more` add
+the heading row, `variant="band"` makes it a band, and a call-to-action shows
+neither; a `card` with `button` shows the button once, after its text, and
+the button is no link of its own; `button` without `href` stops the build and
+names the mistake; links lead to the page in the language of the reader.
+`node scripts/check-landing.cjs` looks at such a page in a browser, in the
+light and the dark theme: the width of the home page and no sidebar; the icon,
+the heading and the link of a band on one line; cards of a row equally high
+with their buttons level at the bottom right, however much text a card has;
+the icon at the left of the title and the text; clicks on the button, the text
+and the edge of a card, on a link in the text and on the link of the band; the
+order of the Tab key, which never stops at the button; readable words on the
+button, the band and the labels; and a narrow screen, where the cards stand
+below each other and the menu button opens the list of the site.
+
 The storage link check (`python3 scripts/check-storage-links.py`) needs only
 Hugo and Python. It builds small sites and checks that paths starting with
 `params.storage.prefix` get `params.storage.base` in front (from the site
@@ -116,7 +138,12 @@ The card check (`python3 scripts/check-card.py`) needs only Hugo and Python.
 It builds cards with and without `icon` and `title`, alone, in a `card-grid`
 and as cards for the home page (`variant="feature"`), and reads the generated
 HTML: a card shows an icon only when the page asks for one, and a card with
-neither an icon nor a title has no heading row.
+neither an icon nor a title has no heading row. It also builds cards with
+several badges and icons in one line of their text, with Goldmark's default
+`unsafe=false`: Hugo indents what a shortcode without inner text prints when
+only white space stands before it, and until 2026-12-29 the second of two
+badges with a space between them was dropped with a warning. Every badge and
+icon must stand in its line, and no mark of the theme may be left in the page.
 
 The alert check (`python3 scripts/check-alerts.py`) needs only Hugo and
 Python. It builds pages with note boxes written as alerts (`> [!NOTE]`,

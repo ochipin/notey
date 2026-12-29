@@ -4,10 +4,25 @@
 {{- $source := .shortcode.Inner -}}
 {{- $children := slice -}}
 {{- range $id, $child := .shortcode.Store.Get "notey-child-html" | default dict -}}
-  {{- $children = $children | append (dict "token" (printf "NOTEYCHILD%sEND" $id) "source" $child.source "html" $child.html "inline" $child.inline "length" (len $child.source)) -}}
+  {{- $children = $children | append (dict "token" (printf "NOTEYCHILD%sEND" $id) "id" $id "source" $child.source "html" $child.html "inline" $child.inline "length" (len $child.source)) -}}
 {{- end -}}
 {{- range sort $children "length" "desc" -}}
   {{- $source = replace $source .source .token -}}
+{{- end -}}
+{{- /* What is left: a child that Hugo has indented. Hugo puts the white space
+     that stands before a shortcode without inner text in front of every further
+     line the shortcode prints, when nothing else stands before it on its line
+     or since the shortcode before it: the second of two badges with a space
+     between them, an icon at the start of an indented line. The end mark of
+     such a child is then no longer where emit.html recorded it, and the child
+     stayed in the Markdown as raw HTML between two comments (found 2026-12-29:
+     with Goldmark's unsafe=false the second badge was dropped, with a warning).
+     Take these by their marks alone; what is put back is the child as it was
+     printed. Children that were found above never get here. */ -}}
+{{- range $children -}}
+  {{- if strings.Contains $source (printf "<!--notey-child-start-%s-->" .id) -}}
+    {{- $source = replaceRE (printf `(?s)<!--notey-child-start-%s-->.*?<!--notey-child-end-%s-->` .id .id) .token $source -}}
+  {{- end -}}
 {{- end -}}
 
 {{- /* .Inner has already evaluated real children and unescaped literal
