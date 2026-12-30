@@ -2,10 +2,15 @@
 A page that uses the whole width: "layout: landing" in the front matter of a
 page or of a folder's _index.md. It is written like the home page (home.html):
 only the text of the page is shown, built from Markdown and shortcodes
-(section, card-grid, card, columns, hero …). The layout adds no breadcrumbs,
-title, date, table of contents, list of pages or previous/next links, and
-baseof.html leaves out the sidebar (_partials/with-sidebar.html). Write the
-title in the text ("# Title") or with the hero shortcode.
+(section, card-grid, card, columns, hero …). The layout adds no title, date,
+table of contents, list of pages or previous/next links, and baseof.html
+leaves out the sidebar (_partials/with-sidebar.html). Write the title in the
+text ("# Title") or with the hero shortcode.
+
+The breadcrumbs are shown, above the text (2026-12-30; until then the layout
+left them out as well): the page looks like the home page, but it is not the
+home page, and without the sidebar the breadcrumbs are the only sign of where
+the page is and the only way up. The home page has none.
 
 The file name has no kind in it (".page", ".section"), so that the layout
 applies to pages and to folders alike. No "aside" block: there is no table of
@@ -16,6 +21,9 @@ is the same.
 */ -}}
 {{ define "main" }}
 <div class="lp">
+  {{- if not .IsHome }}
+  {{ partial "breadcrumbs.html" . }}
+  {{- end }}
   <div class="prose lp-content">
     {{ partial "render-content.html" . }}
   </div>

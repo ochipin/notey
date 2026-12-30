@@ -10,7 +10,7 @@ params:
 
 # A page of cards
 
-This page has `layout: landing` in its front matter. It shows no sidebar and no table of contents, only its text, across the whole width. Use it for a page of entrances that leads readers to where they want to go.
+This page has `layout: landing` in its front matter. It shows no sidebar and no table of contents, only its text, across the whole width. Above the text stand only the breadcrumbs, which tell where the page is. Use it for a page of entrances that leads readers to where they want to go.
 
 {{< section title="Get started" icon="guide" variant="band" >}}
 {{< card-grid >}}

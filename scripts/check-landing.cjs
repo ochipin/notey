@@ -7,6 +7,13 @@
 //
 //   - the page has no sidebar and no table of contents and uses the width of
 //     the home page; an ordinary page beside it keeps its sidebar;
+//   - the breadcrumbs stand between the header and the text, start where the
+//     text starts, and look as on an ordinary page; a click on one of them
+//     opens that page. On a page that starts with the hero they stand above
+//     the hero. The home page has none (2026-12-30; until then such a page
+//     had none either). On every page their words can be read on the page
+//     behind them (4.5:1 or more; until 2026-12-30 the links stood at 4.2:1
+//     in the light theme), and the page itself stands out from the links;
 //   - the icon, the heading and the link of a band stand on one line, the link
 //     at the right end, and the band is painted in another color than the page;
 //   - the cards of a row are equally high, and their buttons stand at the
@@ -71,6 +78,8 @@ write('inner.md', 'title: Inner', 'Inner.');
 write('more.md', 'title: More', 'More.');
 write('docs/_index.md', 'title: Docs', '');
 write('docs/one.md', 'title: One', '## Part\n\nOne.');
+// A page with the layout in a folder, which starts with the hero.
+write('docs/gate.md', 'title: Gate\nlayout: landing', '{{< hero >}}\n{{< actions >}}\n{{< button href="/target/" primary=true >}}Start{{< /button >}}\n{{< /actions >}}\n{{< /hero >}}\n\nText of gate.');
 fs.writeFileSync(path.join(work, 'hugo.json'), JSON.stringify({
   baseURL: origin + '/', title: 'Landing', theme: path.basename(theme), themesDir: path.dirname(theme),
   params: { fonts: { google: false } }
@@ -108,10 +117,20 @@ const read = () => {
   const center = element => { const r = element.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   // On a narrow screen the sidebar is the drawer: it is there, hidden until the menu button opens it.
   const shown = element => !!element && getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden' && element.getClientRects().length > 0;
+  const content = document.querySelector('.lp-content') || document.querySelector('.prose');
+  const crumbs = document.querySelector('.crumbs'), hero = document.querySelector('.lp-hero');
   return {
     sidebar: shown(document.querySelector('#sidebar')), toc: shown(document.querySelector('.toc-col')),
     width: document.documentElement.clientWidth, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    content: box(document.querySelector('.lp-content') || document.querySelector('.prose')),
+    content: box(content), first: box(content.firstElementChild), header: box(document.querySelector('.hdr')), hero: hero ? box(hero) : null,
+    crumbs: crumbs && shown(crumbs) ? {
+      box: box(crumbs), inFrame: crumbs.parentElement.classList.contains('lp'),
+      items: [...crumbs.querySelectorAll('li')].map(item => item.textContent.trim()),
+      links: [...crumbs.querySelectorAll('a')].map(link => ({ href: link.getAttribute('href'), point: center(link), right: box(link).right })),
+      contrast: Math.min(...[...crumbs.querySelectorAll('a, [aria-current]')].map(contrast)),
+      linkColors: [...new Set([...crumbs.querySelectorAll('a')].map(link => getComputedStyle(link).color))],
+      pageColor: getComputedStyle(crumbs.querySelector('[aria-current]')).color
+    } : null,
     page: behind(document.body).join(','),
     bands: [...document.querySelectorAll('.lp-head--band')].map(band => {
       const icon = band.querySelector('.lp-head-icon'), title = band.querySelector('h2'), more = band.querySelector('.lp-head-more');
@@ -193,6 +212,32 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
       const article = await open('/docs/one/');
       assert(article.sidebar && article.content.width < seen.content.width, 'An ordinary page keeps its sidebar');
       checks += 5;
+
+      // The breadcrumbs: between the header and the text, starting where the text starts. The home page has none.
+      assert(seen.crumbs && seen.crumbs.inFrame, 'The page has its breadcrumbs');
+      assert.deepEqual(seen.crumbs.items, ['Home', 'Menu']);
+      assert(seen.crumbs.box.top > seen.header.bottom && seen.crumbs.box.bottom <= seen.first.top, 'The breadcrumbs stand between the header and the text ' + JSON.stringify([seen.header, seen.crumbs.box, seen.first]));
+      assert(seen.first.top - seen.crumbs.box.bottom <= 32, 'The text starts close below the breadcrumbs: ' + (seen.first.top - seen.crumbs.box.bottom));
+      near(seen.crumbs.box.left, seen.content.left, 'The breadcrumbs start where the text starts');
+      // The colors are those of the breadcrumbs of every page. Small text needs 4.5:1 against the page (until
+      // 2026-12-30 the links stood at 4.2:1 in the light theme); the page itself stands out from the way to it.
+      near(seen.crumbs.contrast, article.crumbs.contrast, 'The breadcrumbs look as on an ordinary page', 0.05);
+      for (const [name, crumbs] of [['a page with the layout', seen.crumbs], ['an ordinary page', article.crumbs]]) {
+        assert(crumbs.contrast >= 4.5, 'The breadcrumbs of ' + name + ' can be read: ' + crumbs.contrast);
+        assert(crumbs.linkColors.length === 1 && crumbs.linkColors[0] !== crumbs.pageColor, 'The page stands out from the links in the breadcrumbs of ' + name + ': ' + JSON.stringify([crumbs.linkColors, crumbs.pageColor]));
+      }
+      assert.equal(home.crumbs, null, 'The home page has no breadcrumbs');
+      assert(article.crumbs && !article.crumbs.inFrame, 'An ordinary page keeps its breadcrumbs where they were');
+      // A page that starts with the hero: the breadcrumbs stand above it, and name the folder of the page.
+      let gate = await open('/docs/gate/');
+      assert.deepEqual(gate.crumbs.items, ['Home', 'Docs', 'Gate']);
+      assert(gate.hero && gate.crumbs.box.top > gate.header.bottom && gate.crumbs.box.bottom <= gate.hero.top, 'The breadcrumbs stand above the hero ' + JSON.stringify([gate.header, gate.crumbs.box, gate.hero]));
+      near(gate.crumbs.box.left, seen.crumbs.box.left, 'The breadcrumbs start at the same place on every such page');
+      assert.deepEqual(gate.crumbs.links.map(link => link.href), ['/', '/docs/']);
+      assert.equal(await clickTo(gate.crumbs.links[1].point), '/docs/', 'A click on a folder in the breadcrumbs opens it');
+      gate = await open('/docs/gate/');
+      assert.equal(await clickTo(gate.crumbs.links[0].point), '/', 'A click on the house in the breadcrumbs opens the home page');
+      checks += 17;
 
       // The bands.
       seen = await open();
@@ -307,6 +352,8 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
       assert.deepEqual(seen.grids.map(grid => grid.columns), [1, 1, 1], 'The cards stand below each other');
       assert(!seen.sidebar, 'The list of the site is closed');
       for (const band of seen.bands) assert(band.box.right <= seen.width && (!band.more || band.more.right <= band.box.right), 'The band stays on the screen');
+      assert(seen.crumbs && seen.crumbs.box.right <= seen.width && seen.crumbs.box.bottom <= seen.first.top, 'The breadcrumbs stay on the screen, above the text');
+      near(seen.crumbs.box.left, seen.content.left, 'The breadcrumbs start where the text starts on a narrow screen');
       for (const item of seen.grids.flatMap(grid => grid.cards)) near(item.button.right, item.box.right - item.padding[0] - 1, 'The button stands at the right on a narrow screen', 1.5);
       await page.click('#menu-btn');
       await page.waitForTimeout(100);
@@ -317,7 +364,7 @@ const near = (a, b, about, tolerance = 1) => assert(Math.abs(a - b) <= tolerance
       });
       assert(drawer.open && drawer.visible === 'visible' && drawer.left >= 0, 'The menu button opens the list of the site ' + JSON.stringify(drawer));
       assert(drawer.links.includes('Docs'), 'The list names the sections of the site ' + JSON.stringify(drawer.links));
-      checks += 6;
+      checks += 8;
 
       assert.deepEqual(errors, []);
       assert.deepEqual(missing, []);

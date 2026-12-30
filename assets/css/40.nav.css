@@ -101,16 +101,21 @@ html[data-login="check"] .hdr-login { visibility: hidden; }
   .hdr-search .search-btn-label, .hdr-search .search-kbd { display: none; }
 }
 
+/* The breadcrumbs. The links have the color of the softer text, and the page itself, at the end, that of the text
+   (2026-12-30). Until then the links had the color of the faintest text (--ink-muted) and the page that of the
+   softer text: in the light theme the links stood at 4.2:1 against the page, a little under the 4.5:1 that small
+   text needs to be read with ease. Now they stand at about 7:1 in the light theme and more in the dark one, and
+   the page still stands out from the way to it. scripts/check-landing.cjs measures both. */
 .crumbs { margin-bottom: 0.75rem; }
 .crumbs ol {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
   margin: 0; padding: 0; list-style: none;
-  font-size: var(--step--1); color: var(--ink-muted);
+  font-size: var(--step--1); color: var(--ink-soft);
 }
 .crumbs li + li::before { content: "/"; margin-right: 0.4rem; color: var(--border-strong); }
-.crumbs a { color: var(--ink-muted); }
+.crumbs a { color: var(--ink-soft); }
 .crumbs a:hover { color: var(--accent-ink); }
-.crumbs [aria-current="page"] { color: var(--ink-soft); }
+.crumbs [aria-current="page"] { color: var(--ink); }
 
 .toc-title {
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;

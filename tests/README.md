@@ -84,16 +84,24 @@ with `button` is no link as a whole: only its button opens the page.
 The landing check has two parts. `python3 scripts/check-landing.py` needs only
 Hugo and Python. It builds sites in one language at the root and in two under
 `/docs/` and reads the generated HTML: a page and a folder with
-`layout: landing` get the frame of the home page (no sidebar, breadcrumbs,
-title, table of contents or previous/next links) while every other page keeps
-its own, and a folder with the layout lists nothing by itself; a `section`
+`layout: landing` get the frame of the home page (no sidebar, title, table of
+contents or previous/next links) while every other page keeps its own, and a
+folder with the layout lists nothing by itself; every page but the home page
+has the breadcrumbs, link by link in the language of the reader, and on a page
+with the layout they stand above the text (until 2026-12-30 such a page had
+none: it looks like the home page, but it is not the home page); a `section`
 without the new arguments is written exactly as before, `icon` and `more` add
 the heading row, `variant="band"` makes it a band, and a call-to-action shows
 neither; a `card` with `button` shows the button once, after its text, and
 the button is its only link (the card is no link as a whole); `button` without
 `href` stops the build and names the mistake; links lead to the page in the language of the reader.
 `node scripts/check-landing.cjs` looks at such a page in a browser, in the
-light and the dark theme: the width of the home page and no sidebar; the icon,
+light and the dark theme: the width of the home page and no sidebar; the
+breadcrumbs between the header and the text (above the hero, when the page
+starts with one), starting where the text starts, and none on the home page;
+the words of the breadcrumbs, here and on an ordinary page, readable on the
+page behind them (4.5:1 or more; until 2026-12-30 the links stood at 4.2:1 in
+the light theme), with the page itself in another color than the links; the icon,
 the heading and the link of a band on one line; cards of a row equally high
 with their buttons level at the bottom right, however much text a card has;
 the icon at the left of the title and the text; a click on the button opens

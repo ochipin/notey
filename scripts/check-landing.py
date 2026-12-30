@@ -2,15 +2,22 @@
 """Check a page that uses the whole width, and the parts written for it.
 
 "layout: landing" (2026-12-29) gives a page or a folder the frame of the home
-page: no sidebar, breadcrumbs, title, date, table of contents or previous/next
-links, only the text of the page. With it came a heading row for `section`
+page: no sidebar, title, date, table of contents or previous/next links, only
+the text of the page, under the breadcrumbs (2026-12-30; until then the layout
+left the breadcrumbs out as well: the page looks like the home page, but it is
+not the home page, and nothing else on it tells where it is). With it came a
+heading row for `section`
 (an icon, a link at its right, and the row as a colored band) and a button at
 the bottom right of a `card`. This check builds small sites, in one language at
 the root and in two under /docs/, and reads the generated HTML:
 
   - a page and a folder with the layout get the frame of the home page, and
-    every other page keeps its own: the sidebar with the tree, the title, the
-    breadcrumbs. A folder with the layout does not list its pages by itself;
+    every other page keeps its own: the sidebar with the tree and the title.
+    A folder with the layout does not list its pages by itself;
+  - every page but the home page has the breadcrumbs: the way up, link by
+    link, in the language of the reader, and the name of the page at the end.
+    On a page with the layout they stand above the text; the home page has
+    none, with the layout or without;
   - a `section` without the new arguments is written exactly as before; `icon`
     and `more` add the heading row, `variant="band"` makes it a band, and a
     call-to-action (`variant="cta"`) shows neither;
@@ -200,7 +207,33 @@ def by_text(nodes):
     return found
 
 
-def check_frame(root, kind, landing, about):
+def check_crumbs(root, landing, trail, about):
+    """The breadcrumbs. `trail` is the way to the page: (name, address) of every folder above it, then the name of
+    the page itself; None for the home page, which has none."""
+    found = root.find("nav", "crumbs")
+    if trail is None:
+        assert not found, "the home page has no breadcrumbs" + about
+        return 1
+    assert len(found) == 1, "one nav.crumbs, found %d%s" % (len(found), about)
+    nav = found[0]
+    assert nav.attrs.get("aria-label"), "the breadcrumbs have a name" + about
+    items = nav.one("ol").find("li")
+    # The first item is the home page (an icon, and its name for a screen reader), the last the page itself.
+    home, above, here = items[0], items[1:-1], items[-1]
+    assert home.one("a").attrs["href"] == trail[0] and home.one("span", "icon-home") and home.text(), "the home page in the breadcrumbs" + about
+    got = [(li.text(), li.one("a").attrs["href"]) for li in above]
+    assert got == trail[1:-1], "the way to the page is %s, not %s%s" % (got, trail[1:-1], about)
+    assert here.attrs.get("aria-current") == "page" and not here.find("a") and here.text() == trail[-1], "the page in the breadcrumbs is %s%s" % (here.text(), about)
+    if landing:
+        # Above the text, inside the frame that sets the width: they start where the text starts.
+        lp = root.one("div", "lp")
+        assert nav.parent is lp and lp.children.index(nav) < lp.children.index(lp.one("div", "lp-content")), "the breadcrumbs stand above the text" + about
+    else:
+        assert not root.find("div", "lp") and nav.inside("article"), "the breadcrumbs of an ordinary page" + about
+    return 6
+
+
+def check_frame(root, kind, landing, trail, about):
     """The frame of a page: that of the home page, or the sidebar with the tree and the title."""
     body = root.one("body")
     assert body.classes() == [kind] + (["landing"] if landing else []), "the classes of the body are %s%s" % (body.classes(), about)
@@ -210,14 +243,15 @@ def check_frame(root, kind, landing, about):
     sidebar = root.one("aside", "sidebar")
     assert ("sidebar--mobile-only" in sidebar.classes()) == plain, "the sidebar" + about
     assert bool(root.find("ul", "tree")) == (not plain), "the tree of the section" + about
-    for cls, tag in (("crumbs", "nav"), ("doc-title", "h1"), ("doc", "article")):
+    for cls, tag in (("doc-title", "h1"), ("doc", "article")):
         assert bool(root.find(tag, cls)) == (not plain), "%s.%s%s" % (tag, cls, about)
+    checks = check_crumbs(root, landing, trail, about)
     if plain:
         for cls in ("toc-col", "toc-inline", "pager", "page-meta", "doc-lead"):
             assert not root.find(None, cls), "no .%s%s" % (cls, about)
         root.one("div", "lp").one("div", "lp-content")
     root.one("footer", "foot")
-    return 8 + (6 if plain else 0)
+    return 7 + checks + (6 if plain else 0)
 
 
 def check_sections(root, lang, prefix, about):
@@ -328,15 +362,19 @@ def check_site(languages):
             prefix = ("/docs/" + lang) if many else ""
             about = " (%s, %s)" % ("two languages" if many else "one language", lang)
 
-            # The frames.
+            # The frames, and the breadcrumbs: the home page of the language, the folders above, the page.
+            mark = "" if lang == "ja" else " " + lang
+            top = prefix + "/"
+            guide, gate = ("Guide" + mark, prefix + "/guide/"), ("Portal" + mark, prefix + "/portal/")
             menu = page(base / "guide" / "menu" / "index.html")
-            checks += check_frame(menu, "page", True, about + " menu")
-            checks += check_frame(page(base / "portal" / "index.html"), "section", True, about + " portal")
-            checks += check_frame(page(base / "index.html"), "home", many, about + " home")
-            for file, kind in (("guide/first", "page"), ("guide/parts", "page"), ("guide", "section"), ("portal/child", "page")):
-                checks += check_frame(page(base / file / "index.html"), kind, False, about + " " + file)
+            checks += check_frame(menu, "page", True, [top, guide, "Menu" + mark], about + " menu")
+            checks += check_frame(page(base / "portal" / "index.html"), "section", True, [top, "Portal" + mark], about + " portal")
+            checks += check_frame(page(base / "index.html"), "home", many, None, about + " home")
+            for file, kind, trail in (("guide/first", "page", [top, guide, "First" + mark]), ("guide/parts", "page", [top, guide, "Parts" + mark]),
+                                      ("guide", "section", [top, "Guide" + mark]), ("portal/child", "page", [top, gate, "Child of portal" + mark])):
+                checks += check_frame(page(base / file / "index.html"), kind, False, trail, about + " " + file)
 
-            # The page with the layout shows its text and nothing of its own front matter.
+            # The page with the layout shows its text; of its front matter, only the title, in the breadcrumbs.
             main = menu.one("main")
             assert main.one("h1").text() == "Menu written in the text", "the title is the one in the text" + about
             assert "About the menu." not in main.text(), "the description is not shown" + about
@@ -362,6 +400,9 @@ def check_site(languages):
         for rule in (".landing .main", ".lp-head--band", ".lp-section--band", ".card--action-icon", ".card-foot", ".card-btn"):
             assert rule in css, "the stylesheet has no %s" % rule
             checks += 1
+        # The place of the breadcrumbs on a page with the layout (written with or without spaces around ">").
+        assert re.search(r"\.lp\s*>\s*\.crumbs", css), "the stylesheet has no .lp > .crumbs"
+        checks += 1
     except BaseException:
         print("kept for inspection:", work)
         raise

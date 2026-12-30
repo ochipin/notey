@@ -15,7 +15,7 @@ layouts:
     description: "Turns the pages in this folder into a list of questions and short answers. A page with more to read gets a link to it."
   landing:
     label: "Use the whole page (no sidebar or table of contents)"
-    description: "Shows only the body, across the full width of the screen, without the sidebar, breadcrumbs, title or table of contents. Lay out cards and sections as on the home page."
+    description: "Shows only the body, across the full width of the screen, without the sidebar, title or table of contents (only the breadcrumbs stay above it). Lay out cards and sections as on the home page."
   news:
     label: "List, newest first (news and articles)"
     description: "Lists the pages in this folder from the newest, under a heading for each year."

@@ -4,6 +4,11 @@
 .lp { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem) 5rem; }
 .lp-content.prose { margin-top: 0; }
 .lp-content > :first-child:not(.lp-hero) { margin-top: 3rem; }
+/* The breadcrumbs of a page with "layout: landing" (layouts/landing.html; the home page has none): at the top, above
+   the text. They take part of the space that the first block of the text keeps above itself. */
+.lp > .crumbs { margin: 1.5rem 0 0; }
+.lp > .crumbs + .lp-content > :first-child:not(.lp-hero) { margin-top: 1.5rem; }
+.lp > .crumbs + .lp-content > .lp-hero:first-child { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
 
 .lp-hero {
   position: relative;
