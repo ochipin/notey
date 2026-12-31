@@ -192,6 +192,14 @@ fails the check.
 The navigation check builds a multilingual site with many categories and a long
 site title. It checks header overflow, mouse-wheel and keyboard navigation,
 localized links, and the mobile drawer on home, article, taxonomy, and 404 pages.
+It also checks what the menu of the header lists: the folders and the pages at
+the top of the site by weight, none of what says `params.navigation.main: false`
+(a page and a folder, which are published as before), a page that `menus.main`
+names once, and that any other value of `navigation.main` stops the build. An
+article at the top of the site has no tree and no previous / next links, its
+text stands in the middle of the page (with and without "On this page"), and the
+drawer of a narrow screen lists the menu only; an article in a folder keeps its
+tree and those links.
 
 The pager check needs only Python 3 and Hugo 0.173.0 or later:
 

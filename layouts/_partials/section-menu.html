@@ -1,13 +1,18 @@
+{{- /* The menu of the header, and the same list in the drawer of a narrow
+screen: what stands directly at the top of the site, the folders and the pages
+(menu-roots.html says which). A folder is marked as the current one on every
+page in it; a page, on itself. */ -}}
 {{- $page := .page -}}
 {{- $top := $page.FirstSection -}}
-{{- with $page.Site.Sections -}}
+{{- with partial "menu-roots.html" $page -}}
 <nav class="{{ $.class }}" aria-label="{{ i18n "ui.sections" }}">
   <ul class="{{ $.listClass }}">
-    {{- range .ByWeight -}}
-      {{- $current := and $top (eq .RelPermalink $top.RelPermalink) -}}
+    {{- range . -}}
+      {{- $current := eq .RelPermalink $page.RelPermalink -}}
+      {{- if .IsSection }}{{ $current = and $top (eq .RelPermalink $top.RelPermalink) }}{{ end -}}
       <li>
         <a class="{{ $.linkClass }}{{ if $current }} is-current{{ end }}" href="{{ .RelPermalink }}"{{ if $current }} aria-current="{{ if eq .RelPermalink $page.RelPermalink }}page{{ else }}location{{ end }}"{{ end }}>
-          {{- if $.icons }}<span class="icon icon-{{ .Params.icon | default "book" }}" aria-hidden="true"></span>{{ end -}}
+          {{- if $.icons }}<span class="icon icon-{{ .Params.icon | default (cond .IsSection "book" "docs") }}" aria-hidden="true"></span>{{ end -}}
           <span>{{ .LinkTitle }}</span>
         </a>
       </li>

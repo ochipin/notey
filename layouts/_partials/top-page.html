@@ -1,0 +1,17 @@
+{{- /* Whether the page is an article that stands directly at the top of the
+site (content/about.md): a regular page whose parent is the home page.
+
+Such an article belongs to no folder, and the menu of the header lists it (see
+menu-roots.html). The tree beside the text would list the top of the site: the
+folders and the article itself, that is, the menu of the header once more. So
+the article has no tree (with-sidebar.html) and stands in the middle of the
+page (baseof.html, ".shell--solo"). It has no links to "the previous / the next
+page" either (prev-next.html): they follow the order of the tree, and here the
+neighbours would be pages inside the folders.
+
+Until 0.23 such an article had the tree of the whole top of the site and those
+links. An article that says "navigation.main: false" is one of these as well:
+it is in no list, and is reached through links and the search. */ -}}
+{{- $top := false -}}
+{{- if .IsPage }}{{ with .Parent }}{{ $top = .IsHome }}{{ end }}{{ end -}}
+{{- return $top -}}

@@ -1,5 +1,8 @@
-{{- /* Only regular pages participate in the flattened reading order. */ -}}
-{{- if .IsPage }}
+{{- /* Only regular pages participate in the flattened reading order. An article
+     directly at the top of the site (top-page.html) is in no folder: it has no
+     tree, and no neighbours in a reading order (until 0.23 these links led
+     from it into the folders). */ -}}
+{{- if and .IsPage (not (partial "top-page.html" .)) }}
 {{- $root := .FirstSection }}
 {{- with $root }}
   {{- $all := partialCached "flatten-pages.html" . .RelPermalink }}

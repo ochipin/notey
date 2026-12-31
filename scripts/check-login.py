@@ -103,6 +103,10 @@ def build(name, extra, site_prefix="/", english=False, secret=True, fixed_url=Fa
         (guide / "open.en.md").write_text("---\ntitle: open\n---\nfor everyone\n", encoding="utf-8")
     if secret:
         (guide / "secret.md").write_text("---\ntitle: %s\n%s---\n%s\n" % (SECRET_TITLE, LOCK, SECRET_BODY), encoding="utf-8")
+        # A login-only page at the top of the site. The menu of the header lists
+        # what stands at the top (menu-roots.html), on every page: the public
+        # edition must not name this one there.
+        (work / "content" / "locked.md").write_text("---\ntitle: %s (top)\n%s---\n%s\n" % (SECRET_TITLE, LOCK, SECRET_BODY), encoding="utf-8")
     if fixed_url:
         # A URL fixed with a leading "/" is written once, at the same place for every edition.
         (work / "content" / "about.md").write_text("---\ntitle: about\nurl: /about/\n---\nfor everyone\n", encoding="utf-8")
@@ -147,8 +151,12 @@ def main():
         no_traces(site)
         assert SECRET_BODY in site.read("member/guide/secret/index.html") and not site.read("guide/secret/index.html"), "roles only: editions"
         assert not site.outside("member"), "roles only: login-only text outside /member/: %s" % site.outside("member")
+        menu = re.compile(r'<nav class="hdr-sections".*?</nav>', re.S)
+        full, public = menu.search(site.read("member/guide/open/index.html")), menu.search(site.read("guide/open/index.html"))
+        assert full and 'href="/member/locked/"' in full.group(0), "roles only: the full edition's menu lacks the login-only page at the top"
+        assert public and "locked" not in public.group(0) and 'href="/guide/"' in public.group(0), "roles only: the public edition's menu: %r" % (public and public.group(0))
         assert not site.read("member/search/index.ja.json"), "roles only: pointer written without showLogin"
-        print("PASS roles without showLogin: no link, login-only text stays under /member/")
+        print("PASS roles without showLogin: no link, login-only text stays under /member/ (a page at the top is in the full edition's menu only)")
 
         # 3. Roles + showLogin, at the root and under a sub-path.
         for prefix in ("/", "/docs/"):

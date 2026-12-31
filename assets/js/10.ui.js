@@ -64,19 +64,26 @@
 
   /* ---- ヘッダーのカテゴリーナビゲーション ---- */
   var headerNav = doc.querySelector(".hdr-nav-scroll");
-  function revealHeaderCurrent() {
-    if (!headerNav || !headerNav.clientWidth) return;
-    var currentLink = headerNav.querySelector('a[aria-current]:not([aria-current="false"]), a.is-current');
-    if (!currentLink) return;
+  function revealHeaderLink(link) {
+    if (!headerNav || !headerNav.clientWidth || !link) return;
     var navRect = headerNav.getBoundingClientRect();
-    var linkRect = currentLink.getBoundingClientRect();
+    var linkRect = link.getBoundingClientRect();
     var left = navRect.left + headerNav.clientLeft;
     var right = left + headerNav.clientWidth;
     // Adjust only this container; scrollIntoView could also move the page.
     if (linkRect.left < left) headerNav.scrollLeft += linkRect.left - left;
     else if (linkRect.right > right) headerNav.scrollLeft += linkRect.right - right;
   }
+  function revealHeaderCurrent() {
+    if (!headerNav) return;
+    revealHeaderLink(headerNav.querySelector('a[aria-current]:not([aria-current="false"]), a.is-current'));
+  }
   if (headerNav) {
+    // A link that the keyboard moves to while an end of the strip cuts it off:
+    // the browser brings a focused link into view only when none of it shows.
+    headerNav.addEventListener("focusin", function (e) {
+      if (e.target && e.target.tagName === "A") revealHeaderLink(e.target);
+    });
     headerNav.addEventListener("wheel", function (e) {
       // Keep zoom, Shift-wheel and horizontal trackpad gestures native.
       if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.shiftKey || e.deltaX || !e.deltaY) return;

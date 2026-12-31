@@ -9,7 +9,7 @@
     {{ end }}
   </a>
 
-  {{ if or site.Sections site.Menus.main }}
+  {{ if or (partial "menu-roots.html" .) site.Menus.main }}
   <div class="hdr-nav-scroll">
     {{ partial "section-menu.html" (dict "page" . "class" "hdr-sections" "listClass" "hdr-section-list" "linkClass" "hdr-link") }}
     {{ partial "main-menu.html" (dict "page" . "class" "hdr-nav" "linkClass" "hdr-link") }}

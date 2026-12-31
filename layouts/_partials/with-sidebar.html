@@ -2,6 +2,8 @@
 
 The home page, the 404 page and a term page have no tree. Neither has a page
 with "layout: landing" (see layouts/landing.html): it uses the whole width, the
-way the home page does. baseof.html (the frame) and sidebar.html (what the
-drawer of a narrow screen lists) ask here, so that the two cannot disagree. */ -}}
-{{- return (and (ne .Kind "404") (not .IsHome) (ne .Kind "term") (ne .Layout "landing")) -}}
+way the home page does. Neither has an article directly at the top of the site
+(see top-page.html): its tree would repeat the menu of the header. baseof.html
+(the frame) and sidebar.html (what the drawer of a narrow screen lists) ask
+here, so that the two cannot disagree. */ -}}
+{{- return (and (ne .Kind "404") (not .IsHome) (ne .Kind "term") (ne .Layout "landing") (not (partial "top-page.html" .))) -}}

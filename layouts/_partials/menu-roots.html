@@ -1,0 +1,45 @@
+{{- /*
+Returns the pages that the menu of the header lists (section-menu.html): what
+stands directly at the top of the site, a folder or a page, in the order of the
+pages (weight). Nothing needs to be set for it.
+
+  params.navigation.main: false   takes a folder or a page out of the menu
+                                  (the page itself is published as before)
+  params.navigation.main: true    says what is the case anyway
+  params.navigation.main: (a map) the same as true: Notey reads nothing in it
+
+Any other value stops the build, so that a "false" written as text is not
+taken for "in the menu".
+
+A page at the top that the site names in Hugo's own menu (menus.main) is
+written there (main-menu.html), and not a second time here.
+
+Until 0.23 the menu listed the folders only: a page at the top of the site was
+in no menu unless the site added it to menus.main.
+
+Call with the page that is being rendered: the pages of its site (its language
+and its role) are the ones that are listed.
+*/ -}}
+{{- $named := dict -}}
+{{- range .Site.Menus.main -}}
+  {{- with .Page }}{{ $named = merge $named (dict .Path true) }}{{ end -}}
+{{- end -}}
+{{- $roots := slice -}}
+{{- range $entry := .Site.Home.Pages.ByWeight -}}
+  {{- if or $entry.IsSection $entry.IsPage -}}
+    {{- $on := true -}}
+    {{- $navigation := $entry.Params.navigation -}}
+    {{- if and (reflect.IsMap $navigation) (isset $navigation "main") -}}
+      {{- $main := index $navigation "main" -}}
+      {{- if eq (printf "%T" $main) "bool" -}}
+        {{- $on = $main -}}
+      {{- else if not (reflect.IsMap $main) -}}
+        {{- errorf "navigation.main on %s must be true, false, or a map" $entry.Path -}}
+        {{- $on = false -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and $on $entry.IsPage (isset $named $entry.Path) }}{{ $on = false }}{{ end -}}
+    {{- if $on }}{{ $roots = $roots | append $entry }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $roots -}}

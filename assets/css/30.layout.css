@@ -82,11 +82,20 @@
 .doc { max-width: var(--prose-w); }
 .doc--center { max-width: 34rem; margin: 3rem auto; text-align: center; }
 
+/* An article directly at the top of the site (layouts/_partials/top-page.html) has no tree beside it: the
+   text stands in the middle of the page, and "On this page" keeps its column at the right. The column at
+   the left is as wide and stays empty, so that the text is in the middle with and without "On this page". */
+.shell--solo { grid-template-columns: var(--toc-w) minmax(0, 1fr) var(--toc-w); }
+.shell--solo > .main { grid-column: 2; }
+.shell--solo .doc { margin-inline: auto; }
+
 .toc-col { position: sticky; top: var(--hdr-h); padding: 2.25rem 1.25rem 3rem 0; }
 .toc { max-height: calc(100dvh - var(--hdr-h) - 4rem); overflow-y: auto; scrollbar-width: thin; }
 
 @media (max-width: 1180px) {
   .shell:not(.shell--plain) { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .shell--solo { grid-template-columns: minmax(0, 1fr); }
+  .shell--solo > .main { grid-column: auto; }
   .toc-col { display: none; }
   .hdr-search .search-btn { width: 12rem; }
   .hdr-tools .picker-btn > span:not(.icon) { max-width: 5rem; }

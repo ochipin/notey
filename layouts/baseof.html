@@ -10,7 +10,10 @@
   <header class="hdr">{{ partial "header.html" . }}</header>
 
   {{ $withSidebar := partial "with-sidebar.html" . }}
-  <div class="shell{{ if not $withSidebar }} shell--plain{{ end }}">
+  {{- /* "shell--solo": an article directly at the top of the site (_partials/top-page.html) has no tree, and
+       stands in the middle; it keeps "On this page" at the right. With "layout: landing" it is a landing page. */}}
+  {{ $solo := and (partial "top-page.html" .) (ne .Layout "landing") }}
+  <div class="shell{{ if not $withSidebar }} shell--plain{{ end }}{{ if $solo }} shell--solo{{ end }}">
     <aside id="sidebar" class="sidebar{{ if not $withSidebar }} sidebar--mobile-only{{ end }}" aria-label="{{ if $withSidebar }}{{ i18n "ui.docs_nav" }}{{ else }}{{ i18n "ui.site_nav" }}{{ end }}">
       {{ partial "sidebar.html" . }}
     </aside>
